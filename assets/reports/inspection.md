@@ -13,6 +13,8 @@
 | cochlear_nerve | CochlearNerve.ply | 15992 | 12.7 x 15.8 x 18.3 | vertex_colour | True | 1 | 0 |
 | carotid_artery | Carotis.ply | 19996 | 15.2 x 9.6 x 12.8 | vertex_colour | True | 1 | 0 |
 | dura | Dura.obj | 49948 | 65.9 x 72.0 x 49.2 | uv | True | 1 | 0 |
+| external_auditory_canal | External_Auditory_Canal.ply | 55526 | 14.2 x 8.9 x 21.6 | none | False | 16 | None |
+| temporal_bone | 12_Bone.ply | 3329230 | 75.2 x 75.6 x 59.5 | none | False | 408 | None |
 
 ## Neighbour gaps
 
@@ -28,5 +30,7 @@
 | scala_tympani / cochlear_nerve | 0.011 | True |
 | cochlear_nerve / dura | 0.023 | True |
 | dura / carotid_artery | 0.037 | True |
+| tympanic_membrane / external_auditory_canal | 0.004 | True |
+| external_auditory_canal / temporal_bone | 0.002 | True |
 
 Missing files: none

@@ -30,17 +30,18 @@ const { ids, manifest, registry } = await page.evaluate(() => window.info)
 const LODS = ['original', 'medium', 'low']
 const small = { width: 520, height: 400 }
 const large = { width: 800, height: 600 }
-const inner = ids.filter(id => id !== 'dura')
+const inner = ids.filter(id => id !== 'dura' && !registry[id].source_set)
 const sheets = {}
 for (const id of ids) {
   const entry = manifest.structures[id]
   const note = version => version === 'original'
     ? `Original file, ${entry.source_triangles} triangles`
-    : `${version}, ${entry.lods[version].triangles} triangles, max deviation ${entry.lods[version].sampled_deviation.max_mm} mm`
+    : registry[id].crop_margin_mm !== undefined ? `${version}, cropped, ${entry.lods[version].triangles} triangles, mean deviation ${entry.lods[version].sampled_deviation.mean_mm} mm`
+    : `${version}, ${entry.lods[version].triangles} triangles, max deviation ${entry.lods[version].sampled_deviation.max_mm ?? entry.lods[version].sampled_deviation.lost_surface_max_mm} mm`
   sheets[`compare-${id}`] = {
     title: `${registry[id].label}: ${entry.source_file} against the built GLB`, columns: 3,
     views: [['light', false], ['dark', false], ['dark', true]].flatMap(([theme, wire]) =>
-      LODS.map(version => ({ ids: [id], version, theme, wire, caption: note(version), ...small }))),
+      (registry[id].crop_margin_mm === undefined ? LODS : ['high', 'medium', 'low']).map(version => ({ ids: [id], version, theme, wire, caption: note(version), ...small }))),
   }
 }
 const pair = (extra, caption) => ['light', 'dark'].flatMap(theme => ['original', 'medium'].map(version =>
@@ -60,6 +61,23 @@ sheets['check-scala-vestibuli'] = { title: 'What is in ScalaVestibuli.ply? Six d
 sheets['check-dura'] = { title: 'What is in Dura.obj? Six directions, original file', columns: 3,
   views: [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(dir =>
     ({ ids: ['dura'], version: 'original', theme: 'light', dir, caption: `From ${dir.join(', ')}`, ...small })) }
+
+// Seen along the ear canal, from the outside. "up" runs from the malleus handle to its head.
+const OUTSIDE = [-0.36, 0.53, -0.77]
+const UP = [0.94, 0.09, -0.34]
+const ear = [...inner, 'external_auditory_canal']
+const block = ['temporal_bone', ...ear]
+sheets['check-canal'] = { title: 'Ear canal from DELTA.zip with the colour set, same coordinates, nothing moved', columns: 2,
+  views: [[OUTSIDE, UP], [[0.8, 0.5, -0.3], UP], [[-0.8, -0.5, -0.3], UP], [[0.36, -0.53, 0.77], UP]].map(([dir, up], n) =>
+    ({ ids: ear, version: 'medium', theme: 'light', look: 'study', ghost: ['external_auditory_canal'], dir, up, tags: n === 0,
+      caption: n ? `Direction ${n + 1}` : 'From outside, along the canal', ...large })) }
+sheets['check-bone'] = { title: 'Temporal bone, cropped. The flat outer sides are our cut, not anatomy', columns: 2,
+  views: [
+    { ids: ['temporal_bone'], dir: OUTSIDE, up: UP, caption: 'From outside' },
+    { ids: ['temporal_bone'], dir: OUTSIDE.map(v => -v), up: UP, caption: 'From inside' },
+    ...[[0.72, 0.68, 0.13], [-0.72, -0.68, -0.13]].map((dir, n) => ({ ids: block, dir, up: UP, focus: ['temporal_bone'],
+      cut: { ids: ['temporal_bone'], normal: dir.map(v => -v), at: 'tympanic_membrane' }, caption: `Cut through the eardrum, side ${n + 1}` })),
+  ].map(view => ({ version: 'medium', theme: 'dark', ...large, ...view })) }
 
 mkdirSync(OUT, { recursive: true })
 const wanted = process.argv[2] ?? ''

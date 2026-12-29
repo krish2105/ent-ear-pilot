@@ -7,3 +7,4 @@ requests
 rtree
 scipy
 trimesh
+manifold3d

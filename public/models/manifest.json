@@ -1,7 +1,7 @@
 {
   "scene_unit": "millimetre",
   "vertex_colour_encoding": "linear (converted from assumed sRGB source)",
-  "unit_status": "assumed until checked against the source documentation",
+  "unit_status": "millimetre: DELTA.zip stores the CT with a 0.1252 spacing, and the paper gives 125 micrometre voxels",
   "shared_transform_row_major": [
     [
       1.0,
@@ -332,7 +332,7 @@
       }
     },
     "cochlear_nerve": {
-      "label": "Cochlear nerve",
+      "label": "Cochleovestibular nerve",
       "source_file": "CochlearNerve.ply",
       "source_sha256": "3c97a401f9d1afbd2585cdab2e016525d92366c08c7c39bcd941acfe51e26446",
       "source_triangles": 15992,
@@ -408,7 +408,7 @@
       }
     },
     "dura": {
-      "label": "Dura",
+      "label": "Dura and sigmoid sinus",
       "source_file": "Dura.obj",
       "source_sha256": "a3bd78c48b07c716ae3a03efcdc376332d3a4a90a21aec4cad17a275854b2a5a",
       "source_triangles": 49948,
@@ -439,6 +439,113 @@
             "note": "UV mesh kept at full resolution"
           }
         }
+      }
+    },
+    "external_auditory_canal": {
+      "label": "External auditory canal",
+      "source_file": "External_Auditory_Canal.ply",
+      "source_sha256": "463475af9f7bb7b09cfef46148268845d45e0ff023a840959c2a77e402284f55",
+      "source_triangles": 55526,
+      "lods": {
+        "high": {
+          "file": "external_auditory_canal.high.glb",
+          "triangles": 54894,
+          "bytes": 1318524,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "external_auditory_canal.medium.glb",
+          "triangles": 27446,
+          "bytes": 659768,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00042,
+            "p95_mm": 0.00141,
+            "max_mm": 0.00493
+          }
+        },
+        "low": {
+          "file": "external_auditory_canal.low.glb",
+          "triangles": 27446,
+          "bytes": 659768,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00042,
+            "p95_mm": 0.00141,
+            "max_mm": 0.00493
+          }
+        }
+      },
+      "cleaning": {
+        "specks_dropped": 16,
+        "specks_volume_mm3": 0.014
+      }
+    },
+    "temporal_bone": {
+      "label": "Temporal bone",
+      "source_file": "12_Bone.ply",
+      "source_sha256": "8bbeb7c782adca6c27bcf6b3b1f5660fd3e9d574d0d07868cbec825065194acc",
+      "source_triangles": 3329230,
+      "lods": {
+        "high": {
+          "file": "temporal_bone.high.glb",
+          "triangles": 288896,
+          "bytes": 6972344,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00334,
+            "added_surface_max_mm": 0.01905,
+            "lost_surface_max_mm": 0.08385,
+            "lost_surface_over_0.2_mm_percent": 0.0,
+            "volume_change_percent": -0.0063
+          }
+        },
+        "medium": {
+          "file": "temporal_bone.medium.glb",
+          "triangles": 123592,
+          "bytes": 2987312,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.0086,
+            "added_surface_max_mm": 0.04625,
+            "lost_surface_max_mm": 0.65927,
+            "lost_surface_over_0.2_mm_percent": 0.01,
+            "volume_change_percent": -0.0193
+          }
+        },
+        "low": {
+          "file": "temporal_bone.low.glb",
+          "triangles": 82340,
+          "bytes": 1992568,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.01301,
+            "added_surface_max_mm": 0.07088,
+            "lost_surface_max_mm": 0.95546,
+            "lost_surface_over_0.2_mm_percent": 0.065,
+            "volume_change_percent": -0.0152
+          }
+        }
+      },
+      "cleaning": {
+        "duplicate_triangles_dropped": 68,
+        "triangles_turned": 3224,
+        "knots_rejoined": 1,
+        "widest_knot_mm": 0.076,
+        "crop_box_source_mm": [
+          [
+            7.365,
+            4.238,
+            14.11
+          ],
+          [
+            35.514,
+            32.658,
+            57.185
+          ]
+        ]
       }
     }
   }

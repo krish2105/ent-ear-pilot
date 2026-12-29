@@ -20,7 +20,7 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
-from common import ROOT, load_mesh, load_structures, sha256, visual_kind
+from common import ROOT, load_mesh, load_structures, sha256, source_path, visual_kind
 
 # Structures that touch or nearly touch in a real ear. A large gap here means
 # the files do not share a frame, or a file is mislabelled.
@@ -35,6 +35,8 @@ NEIGHBOURS = [
     ("scala_tympani", "cochlear_nerve"),
     ("cochlear_nerve", "dura"),
     ("dura", "carotid_artery"),
+    ("tympanic_membrane", "external_auditory_canal"),
+    ("external_auditory_canal", "temporal_bone"),
 ]
 GAP_WARNING_MM = 1.5   # screening value chosen for this project, not a clinical figure
 
@@ -66,14 +68,13 @@ def describe(path: Path) -> tuple[dict, np.ndarray]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--source", type=Path, default=ROOT / "assets" / "source" / "delta-colour")
+    parser.add_argument("--source", type=Path, default=ROOT / "assets" / "source")
     parser.add_argument("--reports", type=Path, default=ROOT / "assets" / "reports")
     args = parser.parse_args()
 
     results, points, missing = {}, {}, []
     for item in load_structures():
-        name = item.get("source_file")
-        path = args.source / name if name else None
+        path = source_path(item, args.source)
         if path and path.exists():
             results[item["id"]], points[item["id"]] = describe(path)
         elif item["status"] == "available":

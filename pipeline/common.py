@@ -22,6 +22,12 @@ def load_structures(path: Path = STRUCTURES_FILE) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))["structures"]
 
 
+def source_path(item: dict, base: Path) -> Path | None:
+    """Where the published file of a structure sits: base/<source_set>/<file>."""
+    name = item.get("source_file")
+    return base / item.get("source_set", "delta-colour") / name if name else None
+
+
 def load_mesh(path: Path) -> trimesh.Trimesh:
     """Load a mesh without merging or reordering vertices.
 

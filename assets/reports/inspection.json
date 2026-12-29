@@ -274,6 +274,56 @@
       "watertight": true,
       "loose_parts": 1,
       "through_holes": 0
+    },
+    "external_auditory_canal": {
+      "file": "External_Auditory_Canal.ply",
+      "sha256": "463475af9f7bb7b09cfef46148268845d45e0ff023a840959c2a77e402284f55",
+      "vertices": 27793,
+      "triangles": 55526,
+      "size_mm": [
+        14.166,
+        8.94,
+        21.596
+      ],
+      "min_mm": [
+        13.036,
+        21.719,
+        16.11
+      ],
+      "max_mm": [
+        27.201,
+        30.658,
+        37.707
+      ],
+      "surface_colour": "none",
+      "watertight": false,
+      "loose_parts": 16,
+      "through_holes": null
+    },
+    "temporal_bone": {
+      "file": "12_Bone.ply",
+      "sha256": "8bbeb7c782adca6c27bcf6b3b1f5660fd3e9d574d0d07868cbec825065194acc",
+      "vertices": 1663369,
+      "triangles": 3329230,
+      "size_mm": [
+        75.222,
+        75.645,
+        59.509
+      ],
+      "min_mm": [
+        -9.764,
+        -13.37,
+        -3.363
+      ],
+      "max_mm": [
+        65.458,
+        62.274,
+        56.145
+      ],
+      "surface_colour": "none",
+      "watertight": false,
+      "loose_parts": 408,
+      "through_holes": null
     }
   },
   "neighbour_gaps": [
@@ -355,6 +405,22 @@
         "carotid_artery"
       ],
       "nearest_vertex_gap_mm": 0.037,
+      "ok": true
+    },
+    {
+      "pair": [
+        "tympanic_membrane",
+        "external_auditory_canal"
+      ],
+      "nearest_vertex_gap_mm": 0.004,
+      "ok": true
+    },
+    {
+      "pair": [
+        "external_auditory_canal",
+        "temporal_bone"
+      ],
+      "nearest_vertex_gap_mm": 0.002,
       "ok": true
     }
   ],
