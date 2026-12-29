@@ -1,0 +1,109 @@
+{
+  "comment": "Short text shown beside the model, taken from the draft lessons and the sources read. Every entry needs faculty review. model_note says what a viewer must know about our model.",
+  "explanations": {
+    "tympanic_membrane": {
+      "text": "The tympanic membrane is the thin wall between the outer and the middle ear. Everything you see behind it sits in the middle ear or deeper.",
+      "source_ids": [
+        "S5"
+      ],
+      "review_status": "draft_needs_faculty_review"
+    },
+    "malleus": {
+      "text": "The malleus is attached to the eardrum. It has a head, a neck, a short process and a handle.",
+      "source_ids": [
+        "S5",
+        "S6"
+      ],
+      "model_note": "The parts are not marked on this model yet. Faculty must confirm their positions first.",
+      "review_status": "draft_needs_faculty_review"
+    },
+    "incus": {
+      "text": "The incus has a body with a short process and a long process. Its joint with the malleus is a saddle joint.",
+      "source_ids": [
+        "S6"
+      ],
+      "review_status": "draft_needs_faculty_review"
+    },
+    "stapes": {
+      "text": "The stapes has a head, two legs and a footplate. It fits against the oval window of the inner ear. Its joint with the incus is a synovial joint.",
+      "source_ids": [
+        "S5",
+        "S6"
+      ],
+      "review_status": "draft_needs_faculty_review"
+    },
+    "chorda_tympani": {
+      "text": "The chorda tympani passes between the malleus and the incus. This position is why it can be stretched or injured during ear surgery.",
+      "source_ids": [
+        "S6"
+      ],
+      "review_status": "draft_needs_faculty_review"
+    },
+    "facial_nerve": {
+      "text": "The facial nerve passes through the middle ear region. Follow it past the stapes.",
+      "source_ids": [
+        "S6",
+        "S2"
+      ],
+      "model_note": "The nerve may look thinner than in life, because the tissue was dried during preparation. The vessels on its surface look painted.",
+      "review_status": "draft_needs_faculty_review"
+    },
+    "scala_vestibuli": {
+      "text": "There is no lesson text for this one yet. Faculty must first confirm what the model shows.",
+      "source_ids": [
+        "S2"
+      ],
+      "model_note": "The data file is named scala vestibuli, but it also holds a chamber beside the stapes and three loops. They look like the vestibule and the semicircular canals.",
+      "review_status": "draft_needs_faculty_review"
+    },
+    "scala_tympani": {
+      "text": "The scala tympani is one of the fluid channels of the cochlea. The channel that holds the organ of Corti is not in this dataset.",
+      "source_ids": [
+        "S5",
+        "S2"
+      ],
+      "review_status": "draft_needs_faculty_review"
+    },
+    "cochlear_nerve": {
+      "text": "The cochlear part of this nerve carries the signal from the hair cells towards the brain.",
+      "source_ids": [
+        "S5",
+        "S2"
+      ],
+      "model_note": "The data does not separate the cochlear and the vestibular parts.",
+      "review_status": "draft_needs_faculty_review"
+    },
+    "carotid_artery": {
+      "text": "A major artery that runs very close to the ear. Show it with the ossicles and notice how little space lies between them.",
+      "source_ids": [
+        "S2"
+      ],
+      "model_note": "The data file is named only Carotis. Faculty must confirm which segment this is.",
+      "review_status": "draft_needs_faculty_review"
+    },
+    "dura": {
+      "text": "The covering of the brain, close to the ear, together with a large vein channel.",
+      "source_ids": [
+        "S2"
+      ],
+      "model_note": "The data holds dura and sigmoid sinus as one solid block with flat cut sides. Its surface colours look painted.",
+      "review_status": "draft_needs_faculty_review"
+    },
+    "external_auditory_canal": {
+      "text": "The outer ear guides sound down this canal to the eardrum.",
+      "source_ids": [
+        "S5"
+      ],
+      "model_note": "This is the shape of the air space, not the wall or the skin. The file has no specimen colour.",
+      "review_status": "draft_needs_faculty_review"
+    },
+    "temporal_bone": {
+      "text": "The bone that surrounds the ear in this specimen. Cut through it to see how the small structures sit inside.",
+      "source_ids": [
+        "S2"
+      ],
+      "model_note": "We cropped the bone around the ear. The flat outer sides are our cut, not anatomy. The file has no specimen colour.",
+      "review_status": "draft_needs_faculty_review"
+    }
+  }
+}
