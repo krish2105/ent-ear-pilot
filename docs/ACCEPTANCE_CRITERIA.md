@@ -38,10 +38,10 @@ Checked on 29 December 2026 in installed Chrome on macOS: `npm run test:e2e`, 33
 - [x] Every MCQ has one correct answer, an explanation and a source. 25 questions checked by test for four different options, one marked answer, explanation and source link. That no other option could also be right was judged by Claude from the sources, and needs faculty
 
 ## Phase 5: demo
-- [ ] Runs with Wi-Fi off, and no request leaves the machine
-- [ ] Frame rate and load time measured on the demo machine and written down
-- [ ] Keyboard-only run completed; axe shows no serious issues
-- [ ] Credits page matches `LICENSING.md`
-- [ ] Prototype label visible; no words such as certified, validated or approved without a named reviewer
+- [x] Runs with Wi-Fi off, and no request leaves the machine. Tested with every outside address blocked by macOS (`demo/offline.sb`). In the same block, two outside addresses could not be reached. Still try it once with Wi-Fi really off on the demo laptop
+- [ ] Frame rate and load time measured on the demo machine and written down. **Partly:** 60 frames/s and 1.5 s on a MacBook Pro M4 Pro, 30 Dec 2026. The owner has not said yet if this is the demo laptop
+- [x] Keyboard-only run completed; axe shows no serious issues. The whole demo path by keyboard in `demo.spec.ts`. Axe finds nothing in dark and light mode. No screen reader was tried
+- [x] Credits page matches `LICENSING.md`. Checked by test, photograph by photograph. Font and software licences were missing and are now shipped with the app
+- [x] Prototype label visible; no words such as certified, validated or approved without a named reviewer. All 54 lesson steps and each main screen read by test
 - [ ] Build and all tests pass from a clean checkout
-- [ ] Open medical questions listed for the dean
+- [x] Open medical questions listed for the dean. In `DEMO_SCRIPT.md`

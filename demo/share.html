@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ear explorer</title>
+<meta name="claude:search" content="An interactive 3D model of one real scanned human ear for medical students, with an overview page. Readers open the 3D explorer, read lessons on seven ear diseases with photographs, follow the journey of sound, look at each scanned part and answer practice questions. Dark theatre look or light. An educational prototype awaiting faculty validation; also an anatomy atlas, ENT teaching module or ear viewer.">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Literata;src:url(literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#E3E7E5,#070A0A);--glow:light-dark(#F0F3F1,#16201E);--panel:light-dark(#F4F6F5,#131A19);--ink:light-dark(#16211F,#EDF1EF);--muted:light-dark(#4C5B57,#A9B6B2);--accent:light-dark(#0F6B5E,#7FD6C3);--on:light-dark(#fff,#070A0A);--line:light-dark(#B9C3BF,#2B3634);--warn:light-dark(#8A4B08,#EDB971)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,b,summary,nav,button,.btn,figcaption,.fine,.facts,dt{font-family:Archivo,system-ui,sans-serif}
+h1,h2{font-stretch:80%;font-weight:640;line-height:1.05;text-wrap:balance;margin:0}h1{font-size:clamp(40px,7.2vw,76px)}h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:22px;margin:36px 0 10px}.lesson h3,.parts h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:66ch}a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}img,video{max-width:100%;display:block}
+.fine{font-size:14px;line-height:1.45;color:var(--muted)}.warn{color:var(--warn)}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}.band.up{background:var(--glow)}.band>h2+p{margin-top:12px;margin-bottom:24px}.band>p{padding-right:max(0px,calc(100% - 66ch))}
+button,.btn{font-size:16px;font-weight:600;min-height:46px;padding:10px 18px;border:1px solid var(--muted);border-radius:5px;background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.main{background:var(--accent);color:var(--on);border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{position:relative;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:flex-end;padding:20px max(5vw,16px) 44px;overflow:hidden;isolation:isolate}
+.hero{background:var(--bg)}.hero img{position:absolute;z-index:-2;right:-3%;top:0;height:100%;width:68%;object-fit:cover}.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 32%,transparent 62%)}
+.hero h1{max-width:9.5ch}.hero p{max-width:40ch;margin:16px 0 20px;font-size:18px}.hero .state{position:absolute;top:18px;left:max(5vw,16px);right:max(5vw,16px);margin:0;max-width:none;font:600 14px/1.4 Archivo,system-ui,sans-serif}
+.hero .who{font-size:14px;margin:14px 0 0}.go{display:flex;flex-wrap:wrap;gap:10px}
+.light{display:none}:root[data-theme=light] .light{display:block}:root[data-theme=light] .dark{display:none}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .light{display:block}:root:not([data-theme]) .dark{display:none}}
+nav{display:flex;gap:4px;overflow-x:auto;padding:4px max(5vw,12px);background:var(--bg);border-block:1px solid var(--line);position:sticky;top:0;z-index:5}nav a{flex:none;padding:12px 10px;text-decoration:none;font-weight:600;font-size:15px}nav a:hover{color:var(--accent)}
+.lesson{border-top:1px solid var(--line)}.lesson:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;gap:16px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;margin-left:auto;width:10px;height:10px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-right:6px}[open]>summary::after{transform:rotate(225deg)}
+summary img{width:84px;height:84px;flex:none;object-fit:cover;border-radius:50%;background:#0b100f}summary b{font-size:20px;display:block;line-height:1.25;margin-bottom:3px}summary .fine{display:block}
+.lesson ol{margin:8px 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 40px}
+.shots{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}.shots figure{flex:1 1 150px;max-width:300px}figure{margin:0}figcaption{font-size:14px;line-height:1.4;margin-top:8px}figcaption .fine{display:block}.round img{border-radius:50%;width:100%;aspect-ratio:1;object-fit:cover}.plain img{border-radius:5px;max-height:420px}
+.drawn{margin:12px 0}.drawn img{border-radius:5px;width:100%;max-width:440px}
+.parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,258px),1fr));gap:30px 24px}.parts img{width:100%;aspect-ratio:13/10;object-fit:cover;border-radius:5px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px 56px}.two h3{margin-top:0}
+.two.plainlist{gap:9px 56px}.plainlist{margin:0;padding-left:20px}.plainlist li{margin-bottom:9px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 34px}.card h3{margin:4px 0 14px;font-size:24px;line-height:1.2}
+.card>img{width:min(280px,34vw);aspect-ratio:1;border-radius:50%;object-fit:cover}#options{display:grid;gap:8px;margin-bottom:14px}#options button{text-align:left;justify-content:space-between;gap:12px;font-weight:500;width:100%}#options button:disabled{color:var(--muted);cursor:default}#options .good{border:2px solid var(--accent);color:var(--ink)!important}#options .bad{border:2px solid var(--warn);color:var(--ink)!important}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 44px}dt{font-weight:650;margin-bottom:3px}dd{margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-block:26px!important;border-bottom:1px solid var(--line)}.facts p{margin:0;font-size:15px;line-height:1.3}.facts b{display:block;font-size:38px;font-stretch:80%;line-height:1.1}
+video{width:100%;border-radius:7px;background:#000}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);flex-direction:column}dialog[open]{display:flex}dialog iframe{flex:1;border:0;width:100%}dialog div{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-bottom:1px solid var(--line);font:600 15px Archivo,system-ui,sans-serif}
+@media(max-width:700px){.hero{min-height:88vh;padding-bottom:28px}.hero img{width:100%;height:62%;right:0;top:44px;object-fit:cover}.hero::before{background:linear-gradient(0deg,var(--bg) 36%,transparent 62%)}.hero p{font-size:17px;margin:12px 0 16px}.facts{grid-template-columns:1fr 1fr}.parts{gap:22px}.parts li{display:grid;grid-template-columns:118px 1fr;column-gap:16px;align-content:start}.parts li>*{grid-column:2}.parts img{grid-column:1;grid-row:1/9;aspect-ratio:1;margin:0}.card{grid-template-columns:1fr}.card>img{width:min(250px,70vw);order:-1;justify-self:center}summary{gap:12px}summary img{width:64px;height:64px}summary b{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<header class="hero"><img class="dark" src="img/hero-dark.jpg" alt="Scan of a real middle and inner ear: eardrum, three ossicles, facial nerve and cochlea"><img class="light" src="img/hero-light.jpg" alt="Scan of a real middle and inner ear: eardrum, three ossicles, facial nerve and cochlea">
+<p class="state warn">Educational prototype awaiting faculty validation. No faculty member has reviewed it yet.</p>
+<h1>One real human ear, in 3D</h1><p>For MBBS students. Turn it, take it apart, see seven diseases and test yourself.</p>
+<div class="go"><button class="main" id="launch">Open the 3D ear</button><a class="btn" href="#video">Watch the video</a></div><p class="fine who">The 3D view opens for people invited to this page. Everything else works for every visitor.</p></header>
+<nav aria-label="Sections"><a href="#diseases">Diseases</a><a href="#hearing">Hearing</a><a href="#anatomy">Anatomy</a><a href="#parts">Parts</a><a href="#quiz">Quiz</a><a href="#video">Video</a><a href="#limits">Limits</a><a href="#sources">Sources</a></nav>
+<main>
+<div class="band facts" style="max-width:1180px;margin-inline:auto"><p><b>{{nparts}}</b>scanned parts from one specimen</p><p><b>7</b>diseases, with real photographs</p><p><b>{{nsteps}}</b>lesson steps in {{nlessons}} lessons</p><p><b>{{nquestions}}</b>practice questions, plus 3D spotters</p></div>
+<section class="band" id="diseases"><h2>Seven diseases, step by step</h2><p>The model always shows a healthy ear. The disease itself is shown in photographs of real patients and in our own drawings. Management steps are general principles for students, not advice for a patient.</p>{{diseases}}</section>
+<section class="band up" id="hearing"><h2>The journey of sound</h2><p>In the 3D app the eardrum and the ossicles move. The movement is greatly enlarged, and the app says so.</p>{{hearing}}</section>
+<section class="band" id="anatomy"><h2>Anatomy lessons</h2><p>Four short lessons on the scan itself.</p>{{anatomy}}</section>
+<section class="band up" id="parts"><h2>Every part in the scan</h2><p>All from OpenEar Delta, one human temporal bone. Colours come from a prepared specimen, not from living tissue. The bone and the ear canal have no colour of their own.</p><ul class="parts">{{parts}}</ul>
+<h3>Not in the scan as a part of its own</h3><ul class="plainlist two">{{without}}</ul></section>
+<section class="band" id="quiz"><h2>Test yourself</h2><p>Practice only. This does not certify a skill. The app also has two spotters on the 3D model: name a marked part, and find a named part.</p>
+<div class="card"><div><p class="fine" id="count"></p><h3 id="ask"></h3><div id="options"></div><div id="why" role="status"></div><button id="next" class="main">Next question</button></div><img id="shot" alt="Photograph for this question" hidden></div></section>
+<section class="band up" id="video"><h2>The app in under two minutes</h2><p>A silent recording of the working app, with captions.</p><video controls playsinline preload="metadata" poster="img/hero-dark.jpg" src="ear-demo.mp4"></video></section>
+<section class="band" id="limits"><h2>What is not settled yet</h2><p>Every medical text here is a draft. These questions need a faculty member.</p>
+<div class="two"><div><h3>For ENT and anatomy faculty</h3><ol class="plainlist">{{open}}</ol></div>
+<div><h3>What was tested</h3><ul class="plainlist"><li>{{unit}} logic tests, {{pipeline}} model pipeline tests and {{inbrowser}} tests in Chrome passed on {{date}}.</li><li>60 frames per second on an Apple M4 Pro laptop.</li><li>The app itself needs no internet when it runs from a laptop. This shared page does.</li><li>It can be used with the keyboard alone, and an automatic accessibility check found no faults.</li></ul>
+<h3 style="margin-top:28px">Not tested</h3><p>Safari, Firefox, Windows, a real phone, a screen reader, and the effect on learning.</p></div></div>
+<h3>Questions people ask</h3><dl>{{answers}}</dl></section>
+<section class="band up" id="sources"><h2>Sources and credit</h2>
+<p>3D anatomy adapted from “OpenEar color example from Visible Ear Simulator anatomy Delta” by D. M. Sieber, S. A. W. Andersen, M. S. Sørensen and P. T. Mikkelsen, <a href="https://doi.org/10.5281/zenodo.4362584" target="_blank" rel="noreferrer">doi.org/10.5281/zenodo.4362584</a>, and from “The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing” by D. M. Sieber et al., Scientific Data 2019, <a href="https://doi.org/10.1038/sdata.2018.297" target="_blank" rel="noreferrer">doi.org/10.1038/sdata.2018.297</a>. Both <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. We converted, centred and simplified the meshes, and cropped the bone.</p>
+<p>Photographs come from Wikimedia Commons, credited beside each one. We cropped and resized them. The SA licences also apply to our cropped copies. We hold no record of patient consent.</p>
+<ul class="plainlist two">{{sources}}</ul></section>
+</main>
+<dialog id="stage" aria-label="3D ear"><div><span>Ear explorer</span><button id="close">Close</button></div></dialog>
+<script>{
+const $=i=>document.getElementById(i),stage=$('stage')
+$('launch').onclick=()=>{if(!stage.querySelector('iframe')){try{const own=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');if(!localStorage.getItem('theme'))localStorage.setItem('theme',own)}catch{}
+const f=document.createElement('iframe');f.src='app.html';f.title='3D ear explorer';stage.append(f)}stage.showModal()}
+$('close').onclick=()=>stage.close()
+const Q={{quiz}}
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order=mix(Q.map((_,i)=>i)),at=0,right=0
+const show=()=>{const q=Q[order[at]];$('count').textContent=`Question ${at+1} of ${Q.length}. ${right} right so far.`;$('ask').textContent=q.q;$('why').replaceChildren();$('next').hidden=true
+$('shot').hidden=!q.p;if(q.p)$('shot').src='photos/'+q.p.f
+$('options').replaceChildren(...mix(q.o.map((_,i)=>i)).map(i=>{const b=document.createElement('button');b.textContent=q.o[i];b.dataset.i=i;b.onclick=()=>answer(i);return b}))}
+const line=(cls,...x)=>{const p=document.createElement('p');p.className=cls;p.append(...x);return p}
+const answer=i=>{const q=Q[order[at]];if(i===q.a)right++
+for(const b of $('options').children){b.disabled=true;const n=+b.dataset.i,s=document.createElement('span');if(n===q.a){b.className='good';s.textContent='Right answer'}else if(n===i){b.className='bad';s.textContent='Your answer'}b.append(s)}
+const strong=document.createElement('b');strong.textContent=i===q.a?'Right. ':'Not quite. '
+const src=q.s.flatMap(([t,u],k)=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noreferrer';a.textContent=t;return k?['; ',a]:[a]})
+$('why').append(line('',strong,q.w),line('fine','Source: ',...src,q.p?`. Photo: ${q.p.by}, ${q.p.l}, cropped and resized`:'','. Draft, needs faculty review.'))
+$('next').hidden=false;$('next').textContent=at+1<Q.length?'Next question':`${right} of ${Q.length} right. Start again`;$('count').textContent=`Question ${at+1} of ${Q.length}. ${right} right so far.`}
+$('next').onclick=()=>{if(++at>=Q.length){at=0;right=0;order=mix(order)}show()}
+show()
+}</script></body></html>

@@ -64,3 +64,12 @@ test('phone: nothing sticks out, and the tools work', async ({ page }) => {
   await expect(button(page, 'Other side of cut Z')).toBeInViewport()
   await button(page, 'Reset').click()
 })
+
+test('a browser that refuses storage still gets the whole app', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('refused', 'SecurityError') } }))
+  await open(page)
+  await button(page, 'Light mode').click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await button(page, 'Quiz').click()
+  await expect(page.getByRole('heading', { name: 'Quiz' })).toBeVisible()
+})

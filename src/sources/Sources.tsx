@@ -49,6 +49,9 @@ export default function Sources() {
       <p>From Wikimedia Commons. We cropped and resized them and changed nothing else. The SA licences also apply to our cropped copies.</p>
       <ul>{photos.map(p => <li key={p.id}>{p.title}: <a href={p.page}>{p.author}</a>, <a href={p.licence_url}>{p.licence}</a>.</li>)}</ul>
 
+      <h2>Fonts and software</h2>
+      <p>The fonts are Archivo and Literata, SIL Open Font License 1.1. <a href="./licences/software.txt">All licences of the fonts and the open source software</a> come with the app.</p>
+
       <h2>No model of their own</h2>
       <dl>{missing.map(s => <div key={s.id}><dt>{s.label}</dt><dd>{whyMissing(s)}</dd></div>)}</dl>
 

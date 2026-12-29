@@ -9,7 +9,7 @@ npm ci
 npm run build
 npm run preview
 ```
-Then open the address it prints. Nothing is loaded from the internet.
+Then open the address it prints. Nothing is loaded from the internet. On a Mac you can also double-click `start-demo.command`. The five-minute demo is in [DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
 ![Explorer in dark mode](docs/screenshots/phase2/dark-1440.png)
 

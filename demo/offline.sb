@@ -1,0 +1,7 @@
+; Runs a program with every network address blocked except this machine itself.
+(version 1)
+(allow default)
+(deny network*)
+(allow network-bind network-inbound (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))
+(allow network* (remote unix-socket) (local unix-socket))

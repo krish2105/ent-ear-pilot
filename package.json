@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "demo:record": "node demo/record.mjs",
+    "demo:packet": "node demo/packet.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "assets:inspect": "python pipeline/inspect_meshes.py",

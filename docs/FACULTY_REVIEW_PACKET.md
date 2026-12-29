@@ -2,17 +2,15 @@
 
 Thank you for reviewing this prototype. It uses one real scanned human temporal bone (OpenEar, specimen "Delta"). Please mark anything wrong or unclear. Nothing will be described as approved without your name and date.
 
-Time needed: please review sections A to C first. Section D can follow.
+If time is short, please start with section D, the diseases. The printed PDF holds every text and photograph at the end.
 
 ## A. Model identity
 | Question | Answer |
 |---|---|
-| Left or right ear? | |
-| Are superior, anterior and lateral marked correctly? | |
 | The scala vestibuli mesh shows a chamber and three loops. Are they the vestibule and semicircular canals? Picture: `check-scala-vestibuli.jpg` | |
-| Is this a right or a left ear? Pictures: `check-canal.jpg`, `check-bone.jpg` | |
+| Is this a right or a left ear? No side is shown as certain in the app. Pictures: `check-canal.jpg`, `check-bone.jpg` | |
 | On screen, "up" follows the malleus from handle to head. Is that acceptable? | |
-| What does the cochlear nerve mesh include? Picture: `compare-cochlear_nerve.jpg` | |
+| The source calls this mesh both cochlear nerve and cochleovestibular nerve. What does it include? Picture: `compare-cochlear_nerve.jpg` | |
 | Which carotid segment is shown? | |
 | Is the dark blue tube on the dura mesh the sigmoid sinus? Picture: `check-dura.jpg` | |
 
@@ -27,7 +25,7 @@ Time needed: please review sections A to C first. Section D can follow.
 | Facial nerve | | | | |
 | Scala vestibuli | | | | |
 | Scala tympani | | | | |
-| Cochlear nerve | | | | |
+| Cochleovestibular nerve | | | | |
 | Carotid artery | | | | |
 | Dura | | | | |
 | External auditory canal | | | | |
@@ -46,7 +44,7 @@ Time needed: please review sections A to C first. Section D can follow.
 Which figures do you teach for the area ratio and the lever ratio, and from which reference?
 
 ## D. Disease lessons (please review these first)
-Open "Lessons" in the app, or read `data/lessons.draft.json`.
+Open "Lessons" in the app, or read the texts at the end of the PDF.
 
 | Lesson | Text correct | Photograph fits | Drawing acceptable | Management principles correct for your college | Comment |
 |---|---|---|---|---|---|
@@ -59,13 +57,13 @@ Open "Lessons" in the app, or read `data/lessons.draft.json`.
 | Facial nerve palsy | | | | | |
 
 Questions we could not settle:
-1. The photographs of chronic otitis media carry only the words "chronic mesotympanic otitis media". Are they good examples of the mucosal type?
+1. The photographs of chronic otitis media carry only the photographer's words "chronic mesotympanic otitis media". Are they good examples of the mucosal type?
 2. The course of the chorda tympani and the nerve supply of the two muscles rest on one source (StatPearls). Do you agree?
 3. In the hearing animation the turning axis of the malleus and incus was chosen from the shapes, for illustration. Is it acceptable?
 4. Are these photographs of real patients acceptable for use in the college?
 
 ## E. Other text and questions
-The short text shown for each structure is in `data/explanations.draft.json`. Please check these first: the app already shows them, marked as drafts.
+The short text shown for each structure is at the end of the PDF. The app already shows these texts, marked as drafts.
 
 ## F. Quiz questions
 The right answer is in bold. Please check that no other option could also be right.

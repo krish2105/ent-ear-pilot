@@ -8,14 +8,17 @@ import { useEar } from './state/store'
 import './ui/style.css'
 
 const Sources = lazy(() => import('./sources/Sources'))
-const saved = localStorage.getItem('theme')
-if (saved === 'light' || saved === 'dark') useEar.setState({ theme: saved })
+// A browser may refuse to store anything. The app still works then.
+try {
+  const saved = localStorage.getItem('theme')
+  if (saved === 'light' || saved === 'dark') useEar.setState({ theme: saved })
+} catch { /* starts dark */ }
 
 function App() {
   const theme = useEar(s => s.theme)
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
+    try { localStorage.setItem('theme', theme) } catch { /* not remembered */ }
   }, [theme])
   return (
     <HashRouter>

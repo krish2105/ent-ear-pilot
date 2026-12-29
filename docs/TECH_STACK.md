@@ -40,7 +40,7 @@ Rules: `engine` never imports lessons. Lessons refer to structures by ID only. E
    Node names survived this step in testing, and names are how the app finds structures. Quantisation puts a scale on the node, so use world matrices for measuring.
 
 ## Performance
-Measured on 29 December 2026 on an Apple M4 Pro, in Chrome run by the test tool, from a server on the same machine: `SPEED=1 npx playwright test --project speed --workers 1`. The demo laptop still has to be measured.
+Measured on 29 and 30 December 2026 on an Apple M4 Pro, in Chrome run by the test tool, from a server on the same machine: `SPEED=1 npx playwright test --project speed --workers 1`. The demo laptop still has to be measured.
 
 | Target | Value |
 |---|---|

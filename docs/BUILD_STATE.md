@@ -1,7 +1,7 @@
 # Build state
 
-Last updated: 29 December 2026
-Current phase: 4 complete, all 3 exit checks passed. Phase 1 still has one check only partly met (names, needs faculty). Next: Phase 5, after the owner's go-ahead.
+Last updated: 30 December 2026
+Current phase: 5. Two checks are only partly met: names (Phase 1, needs faculty) and speed on the demo laptop (Phase 5, laptop not named yet). Next: the owner tries the demo and sends the packet to faculty.
 
 ## Done and tested
 - Setup on macOS: Node 26.10, Python 3.14.7, `npm ci`, 16 of 16 pipeline tests.
@@ -15,8 +15,10 @@ Current phase: 4 complete, all 3 exit checks passed. Phase 1 still has one check
 - 12 lessons with 54 steps: 7 diseases, the journey of sound, 4 anatomy lessons. 12 photographs of real patients and healthy ears, 10 drawings of our own.
 - Hearing movement on the real scans, computed from their shape. Pitch slider drives only the drawing.
 - Quiz: two spotters on the real scan (name a marked part, find a named part) and 25 MCQs, 17 of them on the seven diseases, four with photographs. Rounds of up to 10. Wrong answers link to the lesson or the part.
-- Tests: 34 unit, 16 pipeline, 74 browser. All passed. No request leaves the machine.
-- Speed on an Apple M4 Pro, see `TECH_STACK.md`. Not measured on the demo laptop.
+- Demo: `docs/DEMO_SCRIPT.md`, `start-demo.command`, `npm run demo:record` (silent video), `npm run demo:packet` (faculty PDF, 20 pages), `node demo/share.mjs` (page for phones). Results go to `demo/out/`, which is not in git.
+- Shared page: a private claude.ai artifact made on 30 December 2026. Only the owner can share it. The host gives the 3D files only to invited people, not to visitors of a public link.
+- Tests: 36 unit, 16 pipeline, 78 browser. All passed. No request leaves the machine.
+- Speed on an Apple M4 Pro, see `TECH_STACK.md`. Not known yet if this is the demo laptop.
 
 ## Found in the data
 - ScalaVestibuli.ply also shows a chamber and three loops, which look like the vestibule and semicircular canals. Label now says "name under review".
@@ -53,6 +55,11 @@ Current phase: 4 complete, all 3 exit checks passed. Phase 1 still has one check
 - The 17 new questions use only facts already given in the lessons, with the same sources.
 - Results hold the quiz, the score and the time. No name. They stay in the browser until cleared.
 - On a phone, "Find the structure" works by pressing the part. The letters are left out, because they cover each other.
+
+## Choices made in Phase 5
+- Vite allows one preview at a time for this folder. Stop an old one before the demo or the tests.
+- `demo/tested.json` holds the test numbers shown on the shared page. Change it only after a real run.
+- The faculty packet was not sent. The owner sends it.
 
 ## Not tested
 - Safari, Firefox, Windows, a real phone, a real projector, a screen reader.
@@ -97,3 +104,4 @@ Current phase: 4 complete, all 3 exit checks passed. Phase 1 still has one check
 | 29 Dec 2026 | Phase 2: explorer app | `src/`, `tests/`, screenshots |
 | 29 Dec 2026 | Phase 3: lessons, diseases, hearing journey | `src/lessons/`, `public/photos/`, screenshots |
 | 29 Dec 2026 | Phase 4: spotters and MCQs | `src/assessment/`, screenshots |
+| 30 Dec 2026 | Phase 5: demo script, video, faculty PDF, shared page, final checks | `demo/`, `docs/DEMO_SCRIPT.md` |

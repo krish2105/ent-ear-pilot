@@ -10,3 +10,5 @@ playwright-report/
 assets/source/
 # Other companies' images: look, never ship
 reference/
+# Made by demo/record.mjs and demo/packet.mjs
+demo/out/
