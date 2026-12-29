@@ -43,5 +43,5 @@ Checked on 29 December 2026 in installed Chrome on macOS: `npm run test:e2e`, 33
 - [x] Keyboard-only run completed; axe shows no serious issues. The whole demo path by keyboard in `demo.spec.ts`. Axe finds nothing in dark and light mode. No screen reader was tried
 - [x] Credits page matches `LICENSING.md`. Checked by test, photograph by photograph. Font and software licences were missing and are now shipped with the app
 - [x] Prototype label visible; no words such as certified, validated or approved without a named reviewer. All 54 lesson steps and each main screen read by test
-- [ ] Build and all tests pass from a clean checkout
+- [x] Build and all tests pass from a clean checkout. 30 Dec 2026, fresh clone with `npm ci` and a new Python environment: 36 unit, 16 pipeline, 78 browser
 - [x] Open medical questions listed for the dean. In `DEMO_SCRIPT.md`
