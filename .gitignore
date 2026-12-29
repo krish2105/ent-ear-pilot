@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+test-results/
+playwright-report/
+# Large source data: keep locally, never commit
+assets/source/
+# Other companies' images: look, never ship
+reference/

@@ -1,0 +1,99 @@
+"""Inspect source meshes before using them. Changes nothing.
+
+  python pipeline/inspect_meshes.py
+Writes assets/reports/inspection.json and inspection.md.
+
+It answers three questions:
+  1. What is really in each file (size, colour, holes, loose parts)?
+  2. Do neighbouring structures sit close together, so the files share one
+     coordinate frame?
+  3. Which registry structures have no file?
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.spatial import cKDTree
+
+from common import ROOT, load_mesh, load_structures, sha256, visual_kind
+
+# Structures that touch or nearly touch in a real ear. A large gap here means
+# the files do not share a frame, or a file is mislabelled.
+NEIGHBOURS = [
+    ("tympanic_membrane", "malleus"),
+    ("malleus", "incus"),
+    ("incus", "stapes"),
+    ("stapes", "scala_vestibuli"),
+    ("scala_vestibuli", "scala_tympani"),
+]
+GAP_WARNING_MM = 1.5   # screening value chosen for this project, not a clinical figure
+
+
+def describe(path: Path) -> tuple[dict, np.ndarray]:
+    mesh = load_mesh(path)
+    low, high = mesh.bounds
+    return {
+        "file": path.name,
+        "sha256": sha256(path),
+        "vertices": len(mesh.vertices),
+        "triangles": len(mesh.faces),
+        "size_mm": [round(float(v), 3) for v in high - low],
+        "min_mm": [round(float(v), 3) for v in low],
+        "max_mm": [round(float(v), 3) for v in high],
+        "surface_colour": visual_kind(mesh),
+        "watertight": bool(mesh.is_watertight),
+        "loose_parts": int(mesh.body_count),
+    }, np.asarray(mesh.vertices)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--source", type=Path, default=ROOT / "assets" / "source" / "delta-colour")
+    parser.add_argument("--reports", type=Path, default=ROOT / "assets" / "reports")
+    args = parser.parse_args()
+
+    results, points, missing = {}, {}, []
+    for item in load_structures():
+        name = item.get("source_file")
+        path = args.source / name if name else None
+        if path and path.exists():
+            results[item["id"]], points[item["id"]] = describe(path)
+        elif item["status"] == "available":
+            missing.append(item["id"])
+
+    gaps = []
+    for a, b in NEIGHBOURS:
+        if a in points and b in points:
+            gap = float(cKDTree(points[a]).query(points[b])[0].min())
+            gaps.append({"pair": [a, b], "nearest_vertex_gap_mm": round(gap, 3),
+                         "ok": gap <= GAP_WARNING_MM})
+
+    args.reports.mkdir(parents=True, exist_ok=True)
+    (args.reports / "inspection.json").write_text(
+        json.dumps({"meshes": results, "neighbour_gaps": gaps,
+                    "missing_files": missing}, indent=2), encoding="utf-8")
+
+    lines = ["# Mesh inspection", "",
+             "| Structure | File | Triangles | Size (mm) | Colour | Watertight | Loose parts |",
+             "|---|---|---|---|---|---|---|"]
+    for key, r in results.items():
+        size = " x ".join(f"{v:.1f}" for v in r["size_mm"])
+        lines.append(f"| {key} | {r['file']} | {r['triangles']} | {size} | "
+                     f"{r['surface_colour']} | {r['watertight']} | {r['loose_parts']} |")
+    lines += ["", "## Neighbour gaps", "", "| Pair | Gap (mm) | OK |", "|---|---|---|"]
+    lines += [f"| {g['pair'][0]} / {g['pair'][1]} | {g['nearest_vertex_gap_mm']} | {g['ok']} |"
+              for g in gaps]
+    lines += ["", f"Missing files: {', '.join(missing) if missing else 'none'}", ""]
+    (args.reports / "inspection.md").write_text("\n".join(lines), encoding="utf-8")
+    print("\n".join(lines))
+
+    return 1 if missing or not all(g["ok"] for g in gaps) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

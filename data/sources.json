@@ -1,0 +1,15 @@
+{
+  "comment": "Short register used by the app. Details and limits are in docs/RESEARCH.md. read: how much was read on 29 Dec 2026.",
+  "sources": [
+    {"id": "S1", "title": "OpenEar color example from Visible Ear Simulator anatomy Delta", "url": "https://doi.org/10.5281/zenodo.4362584", "licence": "CC BY 4.0", "read": "record page"},
+    {"id": "S2", "title": "The OpenEar library of 3D models of the human temporal bone", "url": "https://doi.org/10.1038/sdata.2018.297", "licence": "CC BY 4.0", "read": "paper summary"},
+    {"id": "S3", "title": "The HUTUBS HRTF database, 3D head meshes", "url": "https://doi.org/10.14279/depositonce-8487", "licence": "CC BY 4.0", "read": "search extract"},
+    {"id": "S4", "title": "SPL Inner Ear Atlas", "url": "https://www.openanatomy.org/atlas-pages/atlas-spl-inner-ear.html", "licence": "3D Slicer licence, Part B", "read": "page"},
+    {"id": "S5", "title": "OpenStax Biology, 36.4 Hearing and Vestibular Sensation", "url": "https://openstax.org/books/biology/pages/36-4-hearing-and-vestibular-sensation", "licence": "Creative Commons, non-commercial terms; no AI ingestion without permission", "read": "page"},
+    {"id": "S6", "title": "StatPearls: Anatomy, Head and Neck, Ear Ossicles", "url": "https://www.ncbi.nlm.nih.gov/books/NBK570549/", "licence": "CC BY-NC-ND 4.0", "read": "page summary"},
+    {"id": "S7", "title": "StatPearls, external ear chapter", "url": "https://www.ncbi.nlm.nih.gov/books/NBK557588/", "licence": "check on page", "read": "search extract"},
+    {"id": "S8", "title": "Middle ear impedance review, Frontiers in Bioengineering and Biotechnology, 2022", "url": "https://www.frontiersin.org/articles/10.3389/fbioe.2022.983510/full", "licence": "check on page", "read": "search extract"},
+    {"id": "S9", "title": "NMC Competency Based Medical Education Curriculum 2024", "url": "https://nmc.org.in/storage/cms/rules-regulation-nmc/YTW423v3EsCFdtPv3I5qZkaNNhuXfub42UZITDRM.pdf", "licence": "government document", "read": "ear entries"},
+    {"id": "S10", "title": "Dhingra, Diseases of Ear, Nose and Throat and Head and Neck Surgery, 9th edition", "url": "https://shop.elsevier.com/books/diseases-of-ear-nose-and-throat-and-head-and-neck-surgery/dhingra/978-81-312-7113-1", "licence": "all rights reserved", "read": "contents list only"}
+  ]
+}

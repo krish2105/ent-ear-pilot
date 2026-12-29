@@ -1,0 +1,9 @@
+fast-simplification
+networkx
+numpy
+pillow
+pytest
+requests
+rtree
+scipy
+trimesh

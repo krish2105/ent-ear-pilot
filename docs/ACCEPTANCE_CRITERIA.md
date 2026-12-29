@@ -1,0 +1,44 @@
+# Acceptance criteria
+
+Mark each: passed, failed, or not tested. Add evidence (test name, screenshot path, or measurement).
+
+## Phase 1: assets
+- [ ] Pipeline tests pass on the owner's machine
+- [ ] Every downloaded file matches its published MD5
+- [ ] Every file was opened and looked at; its name matches what it shows
+- [ ] Neighbour gaps are plausible, so the files share one frame
+- [ ] Units checked against overall size and the source documents
+- [ ] Simplified meshes stay inside the deviation limit, and side-by-side renders were compared
+- [ ] Original files are unchanged and kept in `assets/source`
+- [ ] Provenance table filled in, side marked unknown unless confirmed
+
+## Phase 2: explorer
+- [ ] Clicking each available structure selects the right one (automated test for every ID)
+- [ ] Model, tree, label and explanation always show the same selection
+- [ ] Every visible control does something, tested one by one
+- [ ] Changing look does not change geometry, scale or camera
+- [ ] Unavailable structures are listed as unavailable, with the reason
+- [ ] Exploded view shows its label the whole time
+- [ ] Light, dark, phone (390 px) and projector (1920 x 1080) screenshots reviewed
+- [ ] Works without WebGL as tree and text
+- [ ] One missing model file does not break the page
+
+## Phase 3: learning
+- [ ] Each lesson has an objective, NMC code, source and review status
+- [ ] "Schematic motion" label is visible throughout the animation
+- [ ] No number or claim without a source
+- [ ] Reduced-motion version works
+
+## Phase 4: assessment
+- [ ] Spotters never ask about an unavailable structure
+- [ ] Scoring tested, including all wrong and all right
+- [ ] Every MCQ has one correct answer, an explanation and a source
+
+## Phase 5: demo
+- [ ] Runs with Wi-Fi off, and no request leaves the machine
+- [ ] Frame rate and load time measured on the demo machine and written down
+- [ ] Keyboard-only run completed; axe shows no serious issues
+- [ ] Credits page matches `LICENSING.md`
+- [ ] Prototype label visible; no words such as certified, validated or approved without a named reviewer
+- [ ] Build and all tests pass from a clean checkout
+- [ ] Open medical questions listed for the dean

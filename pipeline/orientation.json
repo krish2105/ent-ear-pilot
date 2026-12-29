@@ -1,0 +1,7 @@
+{
+  "comment": "One rotation shared by every structure. Keep identity until the anatomical axes are confirmed. A mirror (determinant -1) is refused by build_assets.py.",
+  "rotation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+  "verified": false,
+  "verified_by": null,
+  "laterality": "unknown"
+}

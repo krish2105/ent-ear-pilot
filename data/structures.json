@@ -1,0 +1,31 @@
+{
+  "comment": "Single source of truth for structure IDs. status: available = file listed in the 17.4 MB Delta colour set; needs_full_specimen = listed for OpenEar, expected in DELTA.zip; separate_specimen = other person, composite label required; unavailable = not in the OpenEar structure list, never invent it.",
+  "structures": [
+    {"id": "tympanic_membrane", "label": "Tympanic membrane", "region": "middle_ear", "layer": 2, "status": "available", "source_file": "TympanicMembrane.ply", "source_id": "S1", "study_colour": "#C98BA0", "review": "pending"},
+    {"id": "malleus", "label": "Malleus", "region": "middle_ear", "layer": 3, "status": "available", "source_file": "Malleus.ply", "source_id": "S1", "study_colour": "#E2A03F", "review": "pending"},
+    {"id": "incus", "label": "Incus", "region": "middle_ear", "layer": 3, "status": "available", "source_file": "Incus.ply", "source_id": "S1", "study_colour": "#4E9A6B", "review": "pending"},
+    {"id": "stapes", "label": "Stapes", "region": "middle_ear", "layer": 3, "status": "available", "source_file": "Stapes.ply", "source_id": "S1", "study_colour": "#B5533C", "review": "pending"},
+    {"id": "chorda_tympani", "label": "Chorda tympani", "region": "middle_ear", "layer": 4, "status": "available", "source_file": "ChordaTympani.ply", "source_id": "S1", "study_colour": "#F0D34A", "review": "pending"},
+    {"id": "facial_nerve", "label": "Facial nerve (CN VII)", "region": "nerves", "layer": 4, "status": "available", "source_file": "FacialisT.obj", "texture_file": "Facialis.png", "source_id": "S1", "study_colour": "#D9B400", "review": "pending", "note": "Source paper warns that dehydration may shrink the nerve so it does not fill its canal."},
+    {"id": "scala_vestibuli", "label": "Scala vestibuli", "region": "inner_ear", "layer": 5, "status": "available", "source_file": "ScalaVestibuli.ply", "source_id": "S1", "study_colour": "#3F7FBF", "review": "pending", "note": "Inspect whether this mesh also contains part of the vestibule before labelling."},
+    {"id": "scala_tympani", "label": "Scala tympani", "region": "inner_ear", "layer": 5, "status": "available", "source_file": "ScalaTympani.ply", "source_id": "S1", "study_colour": "#7CC0DE", "review": "pending"},
+    {"id": "cochlear_nerve", "label": "Cochlear nerve", "region": "nerves", "layer": 5, "status": "available", "source_file": "CochlearNerve.ply", "source_id": "S1", "study_colour": "#A8A032", "review": "pending"},
+    {"id": "carotid_artery", "label": "Internal carotid artery", "region": "vessels", "layer": 6, "status": "available", "source_file": "Carotis.ply", "source_id": "S1", "study_colour": "#C0282D", "review": "pending", "note": "File is named only Carotis. Faculty to confirm the segment."},
+    {"id": "dura", "label": "Dura", "region": "surroundings", "layer": 7, "status": "available", "source_file": "Dura.obj", "texture_file": "Dura.png", "source_id": "S1", "study_colour": "#9C8F86", "review": "pending", "note": "The OpenEar paper segments sigmoid sinus and dura together. Check whether the sinus is part of this mesh."},
+
+    {"id": "external_auditory_canal", "label": "External auditory canal", "region": "external_ear", "layer": 1, "status": "needs_full_specimen", "source_file": null, "source_id": "S2", "study_colour": "#C9A48C", "review": "pending"},
+    {"id": "temporal_bone", "label": "Temporal bone", "region": "surroundings", "layer": 0, "status": "needs_full_specimen", "source_file": null, "source_id": "S2", "study_colour": "#D8CFBB", "review": "pending"},
+    {"id": "sigmoid_sinus", "label": "Sigmoid sinus", "region": "vessels", "layer": 6, "status": "needs_full_specimen", "source_file": null, "source_id": "S2", "study_colour": "#3A4F9B", "review": "pending"},
+
+    {"id": "auricle", "label": "Auricle (pinna)", "region": "external_ear", "layer": 0, "status": "separate_specimen", "source_file": null, "source_id": "S3", "study_colour": "#D9A88F", "review": "pending", "note": "From a different person. Show only with the composite-model label. Not registered to the temporal bone."},
+
+    {"id": "semicircular_canals", "label": "Semicircular canals", "region": "inner_ear", "layer": 5, "status": "unavailable", "source_file": null, "source_id": null, "study_colour": null, "review": "pending", "note": "Not in the OpenEar structure list. SPL Inner Ear Atlas (S4) is a candidate for a separate, clearly labelled scene."},
+    {"id": "vestibule", "label": "Vestibule", "region": "inner_ear", "layer": 5, "status": "unavailable", "source_file": null, "source_id": null, "study_colour": null, "review": "pending"},
+    {"id": "scala_media", "label": "Scala media (cochlear duct)", "region": "inner_ear", "layer": 5, "status": "unavailable", "source_file": null, "source_id": null, "study_colour": null, "review": "pending", "note": "Teach with a 2D schematic."},
+    {"id": "basilar_membrane", "label": "Basilar membrane and organ of Corti", "region": "inner_ear", "layer": 5, "status": "unavailable", "source_file": null, "source_id": null, "study_colour": null, "review": "pending", "note": "Teach with a 2D schematic."},
+    {"id": "round_window_membrane", "label": "Round window membrane", "region": "middle_ear", "layer": 4, "status": "unavailable", "source_file": null, "source_id": null, "study_colour": null, "review": "pending"},
+    {"id": "stapedius", "label": "Stapedius muscle and tendon", "region": "middle_ear", "layer": 4, "status": "unavailable", "source_file": null, "source_id": null, "study_colour": null, "review": "pending"},
+    {"id": "tensor_tympani", "label": "Tensor tympani", "region": "middle_ear", "layer": 4, "status": "unavailable", "source_file": null, "source_id": null, "study_colour": null, "review": "pending"},
+    {"id": "eustachian_tube", "label": "Eustachian (auditory) tube", "region": "middle_ear", "layer": 4, "status": "unavailable", "source_file": null, "source_id": null, "study_colour": null, "review": "pending"}
+  ]
+}

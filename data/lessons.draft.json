@@ -1,0 +1,64 @@
+{
+  "comment": "Original draft text. Every lesson needs faculty review. source_ids match data/sources.json. structures match data/structures.json.",
+  "lessons": [
+    {
+      "id": "L1", "title": "Finding your way in the middle ear",
+      "objective": "Identify the tympanic membrane, the three ossicles and the chorda tympani, and state their order from lateral to medial.",
+      "nmc_codes": ["AN40.2", "EN1.1"], "further_reading": "Dhingra, 9th edition, Chapter 1",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {"title": "The eardrum", "structures": ["tympanic_membrane"], "source_ids": ["S5"], "text": "Start here. The tympanic membrane is the thin wall between the outer and the middle ear. Everything you see behind it sits in the middle ear or deeper."},
+        {"title": "Three small bones", "structures": ["malleus", "incus", "stapes"], "source_ids": ["S5", "S6"], "text": "The malleus is attached to the eardrum. The incus is in the middle. The stapes fits against the oval window of the inner ear. Isolate them one at a time and see how each touches the next."},
+        {"title": "A nerve between the bones", "structures": ["chorda_tympani", "malleus", "incus"], "source_ids": ["S6"], "text": "The chorda tympani passes between the malleus and the incus. Turn the model until you can see it cross. This position is why it can be stretched or injured during ear surgery."}
+      ]
+    },
+    {
+      "id": "L2", "title": "The ossicles up close",
+      "objective": "Name the main parts of each ossicle and the two joints between them.",
+      "nmc_codes": ["AN40.2"], "further_reading": "Dhingra, 9th edition, Chapter 1",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {"title": "Malleus", "structures": ["malleus"], "source_ids": ["S6"], "text": "Look for the head, neck, short process and handle. Faculty must confirm the marker positions on this specimen before they are shown."},
+        {"title": "Incus", "structures": ["incus"], "source_ids": ["S6"], "text": "The incus has a body with a short process and a long process. Its joint with the malleus is a saddle joint."},
+        {"title": "Stapes", "structures": ["stapes"], "source_ids": ["S6"], "text": "The stapes has a head, two legs and a footplate. The joint between incus and stapes is a synovial joint."},
+        {"title": "Two muscles you cannot see here", "structures": ["malleus", "stapes"], "source_ids": ["S6"], "text": "The tensor tympani attaches to the malleus and is supplied by the mandibular nerve. The stapedius attaches to the stapes and is supplied by the facial nerve. This dataset has no model of either muscle."}
+      ]
+    },
+    {
+      "id": "L3", "title": "Inside the cochlea",
+      "objective": "Tell the two scalae apart and state which window relates to each end of the pathway.",
+      "nmc_codes": ["AN40.3", "PY11.3"], "further_reading": "Dhingra, 9th edition, Chapters 1 and 2",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {"title": "Two fluid channels", "structures": ["scala_vestibuli", "scala_tympani"], "source_ids": ["S2", "S5"], "text": "These two meshes are the upper and lower fluid channels of the cochlea. A third channel lies between them. It holds the organ of Corti and is not in this dataset, so it is shown as a drawing."},
+        {"title": "Two windows", "structures": ["stapes", "scala_vestibuli", "scala_tympani"], "source_ids": ["S5"], "text": "Vibration enters at the oval window, where the stapes sits. Pressure is released at the round window. The round window membrane is not modelled here."}
+      ]
+    },
+    {
+      "id": "L4", "title": "Important neighbours",
+      "objective": "Describe the relation of the facial nerve, the carotid artery and the dura to the ear.",
+      "nmc_codes": ["AN40.2"], "further_reading": "Dhingra, 9th edition, Chapter 1",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {"title": "Facial nerve", "structures": ["facial_nerve", "stapes"], "source_ids": ["S6", "S2"], "text": "The facial nerve passes through the middle ear region. Follow it past the stapes. In this specimen the nerve may look thinner than in life, because the tissue was dried during preparation."},
+        {"title": "Carotid artery and dura", "structures": ["carotid_artery", "dura"], "source_ids": ["S2"], "text": "Show both, then hide everything except the ossicles and scalae. Notice how little space separates the ear from a major artery and the covering of the brain."}
+      ]
+    },
+    {
+      "id": "L5", "title": "The journey of sound",
+      "objective": "Explain, in order, how sound in air becomes a signal in the cochlear nerve.",
+      "nmc_codes": ["PY11.3", "PY11.4", "EN1.1"], "further_reading": "Dhingra, 9th edition, Chapter 2",
+      "review_status": "draft_needs_faculty_review",
+      "label": "Schematic motion, greatly exaggerated",
+      "steps": [
+        {"title": "Sound arrives", "structures": ["tympanic_membrane"], "source_ids": ["S5"], "text": "The outer ear guides sound down the canal to the eardrum."},
+        {"title": "The eardrum moves", "structures": ["tympanic_membrane", "malleus"], "source_ids": ["S5"], "text": "Pressure changes make the eardrum vibrate, and the malleus moves with it."},
+        {"title": "The chain carries the movement", "structures": ["malleus", "incus", "stapes"], "source_ids": ["S5", "S6"], "text": "The movement passes from malleus to incus to stapes."},
+        {"title": "From air to fluid", "structures": ["stapes", "scala_vestibuli"], "source_ids": ["S5", "S8"], "text": "The stapes pushes at the oval window and moves the fluid of the inner ear. Sound does not pass easily from air to fluid. The middle ear helps by matching the two. Textbooks give different figures for this effect, so your teacher will tell you which to learn."},
+        {"title": "A wave along the membrane", "structures": ["scala_vestibuli", "scala_tympani"], "source_ids": ["S5"], "text": "Fluid movement makes the basilar membrane flex like a wave. See the drawing beside the model."},
+        {"title": "Pitch has a place", "structures": ["scala_vestibuli", "scala_tympani"], "source_ids": ["S5"], "text": "High notes act most near the base, close to the oval window. Low notes travel further towards the apex. Move the slider and watch the drawing."},
+        {"title": "The nerve signal", "structures": ["cochlear_nerve"], "source_ids": ["S5"], "text": "Where the membrane moves, hair cells bend and signal. The cochlear nerve carries that signal towards the brain."}
+      ]
+    }
+  ]
+}

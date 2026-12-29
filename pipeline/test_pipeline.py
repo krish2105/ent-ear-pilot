@@ -1,0 +1,147 @@
+"""Pipeline tests. Run: python -m pytest pipeline -q
+
+The shapes below are plain geometric test objects. They are NOT anatomy and
+must never be copied into public/models or shown in the app.
+"""
+import hashlib
+import json
+import subprocess
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+import numpy as np
+import pytest
+import trimesh
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from common import load_structures, surface_deviation  # noqa: E402
+
+CHAIN = ["tympanic_membrane", "malleus", "incus", "stapes", "scala_vestibuli", "scala_tympani"]
+
+
+def run(script, *args, env=None):
+    return subprocess.run([sys.executable, str(HERE / script), *map(str, args)],
+                          capture_output=True, text=True, env=env)
+
+
+@pytest.fixture
+def source(tmp_path):
+    """Coloured test spheres standing in for the source files, 1 mm apart."""
+    folder = tmp_path / "source"
+    folder.mkdir()
+    files = {s["id"]: s["source_file"] for s in load_structures() if s.get("source_file")}
+    for index, (key, name) in enumerate(files.items()):
+        place = CHAIN.index(key) if key in CHAIN else index + 10
+        ball = trimesh.creation.icosphere(subdivisions=4, radius=0.5)
+        ball.apply_translation([place * 1.0 + 40, 5, -7])
+        colours = np.full((len(ball.vertices), 4), [200, 180, 150, 255], dtype=np.uint8)
+        ball.visual.vertex_colors = colours
+        ball.export(folder / name)
+    return folder
+
+
+def test_registry_is_consistent():
+    items = load_structures()
+    ids = [i["id"] for i in items]
+    assert len(ids) == len(set(ids))
+    for item in items:
+        assert (item["status"] == "available") == bool(item.get("source_file"))
+
+
+def test_inspection_passes_on_shared_frame(source, tmp_path):
+    result = run("inspect_meshes.py", "--source", source, "--reports", tmp_path / "r")
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_inspection_flags_a_displaced_structure(source, tmp_path):
+    name = next(s["source_file"] for s in load_structures() if s["id"] == "stapes")
+    mesh = trimesh.load(source / name, process=False)
+    mesh.apply_translation([0, 30, 0])
+    mesh.export(source / name)
+    result = run("inspect_meshes.py", "--source", source, "--reports", tmp_path / "r")
+    assert result.returncode == 1
+
+
+def test_build_keeps_relative_positions_and_limits(source, tmp_path):
+    out = tmp_path / "models"
+    result = run("build_assets.py", "--source", source, "--out", out)
+    assert result.returncode == 0, result.stdout + result.stderr
+    manifest = json.loads((out / "manifest.json").read_text())
+    centres = {}
+    for key in ("malleus", "incus"):
+        scene = trimesh.load(out / f"{key}.high.glb", process=False)
+        assert key in scene.graph.nodes_geometry
+        centres[key] = scene.bounds.mean(axis=0)
+        for lod, limit in (("medium", 0.05), ("low", 0.12)):
+            info = manifest["structures"][key]["lods"][lod]
+            assert info["sampled_deviation"]["max_mm"] <= limit
+            assert info["triangles"] < manifest["structures"][key]["source_triangles"]
+            small = trimesh.load(out / info["file"], process=False, force="mesh")
+            assert small.visual.kind == "vertex"      # colour survived
+    # sRGB 200,180,150 must arrive as linear light, about 147,116,78.
+    high = trimesh.load(out / "malleus.high.glb", process=False, force="mesh")
+    assert np.allclose(high.visual.vertex_colors[0][:3], [147, 116, 78], atol=2)
+    assert np.allclose(centres["incus"] - centres["malleus"], [1, 0, 0], atol=1e-4)
+
+
+def test_mirror_transform_is_refused(source, tmp_path):
+    bad = tmp_path / "orientation.json"
+    bad.write_text(json.dumps({"rotation": [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                               "verified": False, "laterality": "unknown"}))
+    result = run("build_assets.py", "--source", source, "--out", tmp_path / "m",
+                 "--orientation", bad)
+    assert result.returncode != 0
+    assert "mirrors" in result.stderr
+
+
+def test_deviation_measures_a_known_offset():
+    a = trimesh.creation.icosphere(subdivisions=4, radius=1.0)
+    b = trimesh.creation.icosphere(subdivisions=4, radius=1.1)
+    assert surface_deviation(a, b, samples=2000)["mean_mm"] == pytest.approx(0.1, abs=0.005)
+
+
+@pytest.mark.parametrize("ending", ["good", "corrupt"])
+def test_download_resumes_and_verifies(tmp_path, ending):
+    """Uses a local stand-in for Zenodo; no internet needed."""
+    import os
+    payload = b"x" * 300_000 + b"end"
+    listed = hashlib.md5(payload if ending == "good" else b"other").hexdigest()
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/api/4362584":
+                body = json.dumps({"files": [{
+                    "key": "Malleus.ply", "size": len(payload), "checksum": f"md5:{listed}",
+                    "links": {"self": f"http://127.0.0.1:{port}/file"}}]}).encode()
+                self.send_response(200)
+            else:
+                start = int(self.headers.get("Range", "bytes=0-")[6:-1])
+                body = payload[start:]
+                self.send_response(206 if start else 200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    port = server.server_port
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    folder = tmp_path / "delta-colour"
+    folder.mkdir()
+    (folder / "Malleus.ply.part").write_bytes(payload[:1000])   # interrupted download
+    env = {**os.environ, "ZENODO_API": f"http://127.0.0.1:{port}/api",
+           "NO_PROXY": "127.0.0.1", "no_proxy": "127.0.0.1"}
+    result = run("download_assets.py", "delta-colour", "--out", tmp_path, env=env)
+    server.shutdown()
+    target = folder / "Malleus.ply"
+    if ending == "good":
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert target.read_bytes() == payload
+    else:
+        assert result.returncode != 0
+        assert not target.exists()
