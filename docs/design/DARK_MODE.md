@@ -1,6 +1,6 @@
 # Dark mode: proposal
 
-Status: **waiting for the owner's choice.** These are pictures on the real specimen, not a working app. The app starts in Phase 2.
+Status: **the owner chose option 1, Theatre stage, on 29 December 2026.** It is built, see `docs/screenshots/phase2/`. One change: soft focus was dropped, because it painted the background black. The pictures below are the mockups.
 
 ## Options
 | | Picture | Character |

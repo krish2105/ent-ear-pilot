@@ -6,17 +6,16 @@ An anatomy plate you can turn, under theatre light. The background is a cool gre
 ## Colour tokens
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | `#E3E7E5` | `#0E1514` | Page and stage |
-| `panel` | `#F4F6F5` | `#18211F` | Panels |
-| `ink` | `#16211F` | `#E6ECEA` | Text |
-| `muted` | `#4C5B57` | `#A3B1AD` | Secondary text |
-| `accent` | `#0F6B5E` | `#6FC3B2` | Selection, primary button |
-| `line` | `#B9C3BF` | `#34423F` | Dividers |
-| `warn` | `#8A4B08` | `#E8B26A` | Prototype and schematic labels |
+| `bg` | `#E3E7E5` | `#070A0A` | Page and stage |
+| `panel` | `#F4F6F5` | `#131A19` | Panels |
+| `ink` | `#16211F` | `#EDF1EF` | Text |
+| `muted` | `#4C5B57` | `#A9B6B2` | Secondary text |
+| `accent` | `#0F6B5E` | `#7FD6C3` | Selection, primary button |
+| `line` | `#B9C3BF` | `#2B3634` | Dividers only |
+| `edge` | `#6C7A75` | `#6B7D78` | Borders of buttons and inputs |
+| `warn` | `#8A4B08` | `#EDB971` | Prototype and schematic labels |
 
-Calculated contrast for ink, muted, accent and warn on `bg` and `panel` is at least 5.1 to 1 in both modes. Text on the accent button: white in light mode (6.4 to 1), `#0E1514` in dark mode (8.9 to 1).
-
-**Dark column under review.** New proposals with screenshots are in `docs/design/DARK_MODE.md`. The dark `line` colour has only 1.6 to 1 contrast on `panel`, so use it for dividers, never for a button or input border.
+Dark column: option 1 in `docs/design/DARK_MODE.md`, chosen by the owner. The automated accessibility check (axe, WCAG 2.2 AA) finds no contrast problem in either mode. It cannot judge text that lies over the 3D picture, so that text has its own backing.
 
 Structure colours for study mode are in `data/structures.json`. Colour is never the only cue: a selected structure also gets a label and leader line.
 
@@ -27,11 +26,11 @@ Structure colours for study mode are in `data/structures.json`. Colour is never 
 - Sentence case everywhere. Import `@fontsource-variable/archivo` and `@fontsource-variable/literata` so fonts load offline.
 
 ## Layout
-- Desktop: model fills the window. Structure tree on the left, explanation on the right; both fold away. Tools sit in one row under the model.
-- Phone: model on top, one bottom sheet for tree or explanation.
+- Desktop: model fills the window. Structure tree top left, name and explanation bottom left, tools in one row bottom right, status top right.
+- Phone: model and tools stay on top, explanation and tree scroll below.
 - Classroom: model, one large label, previous and next. Nothing else.
 
-No card grids, gradients, glass panels, glow, particles or decorative toolbars.
+The stage gets slightly lighter behind the model, and darker behind the words so they stay readable. Otherwise: no card grids, gradients, glass panels, glow, particles or decorative toolbars.
 
 ## Two looks, one geometry
 | | Realistic | Study |

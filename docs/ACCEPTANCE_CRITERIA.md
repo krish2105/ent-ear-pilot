@@ -14,15 +14,17 @@ Checked on 29 December 2026.
 - [x] Provenance table filled in, side marked unknown unless confirmed. **Passed**
 
 ## Phase 2: explorer
-- [ ] Clicking each available structure selects the right one (automated test for every ID)
-- [ ] Model, tree, label and explanation always show the same selection
-- [ ] Every visible control does something, tested one by one
-- [ ] Changing look does not change geometry, scale or camera
-- [ ] Unavailable structures are listed as unavailable, with the reason
-- [ ] Exploded view shows its label the whole time
-- [ ] Light, dark, phone (390 px) and projector (1920 x 1080) screenshots reviewed
-- [ ] Works without WebGL as tree and text
-- [ ] One missing model file does not break the page
+Checked on 29 December 2026 in installed Chrome on macOS: `npm run test:e2e`, 33 of 33 passed. Pictures: `docs/screenshots/phase2/`.
+
+- [x] Clicking each available structure selects the right one (automated test for every ID). `selection.spec.ts` clicks the 3D picture for all 13
+- [x] Model, tree, label and explanation always show the same selection. Checked in the same 13 tests, and from label, list and search
+- [x] Every visible control does something, tested one by one. `controls.spec.ts` also fails if a button appears that the tests do not list
+- [x] Changing look does not change geometry, scale or camera. Every label point stays within 0.01 pixel
+- [x] Unavailable structures are listed as unavailable, with the reason. All 10 checked
+- [x] Exploded view shows its label the whole time. Checked after 11 other actions, classroom included
+- [x] Light, dark, phone (390 px) and projector (1920 x 1080) screenshots reviewed. Reviewed by Claude, not yet by the owner. The phone was an emulated size, not a real phone
+- [x] Works without WebGL as tree and text. Chrome was started with 3D switched off
+- [x] One missing model file does not break the page. Also checked with all model files missing
 
 ## Phase 3: learning
 - [ ] Each lesson has an objective, NMC code, source and review status

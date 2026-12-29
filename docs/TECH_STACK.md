@@ -15,7 +15,8 @@ Exact versions are in `package.json` and `package-lock.json`. On 29 December 202
 | Blender | Optional, for UV or normal-map baking | Not needed for Phase 1 |
 | 3D Slicer | Needed only if we open the CT volumes | Not needed for Phase 1 |
 
-## Code layout to create
+## Code layout
+`lessons/` and `assessment/` come in Phase 3 and later.
 ```
 src/
   engine/       canvas, lighting, materials, quality levels
@@ -38,13 +39,15 @@ Rules: `engine` never imports lessons. Lessons refer to structures by ID only. E
    `npx gltf-transform optimize in.glb out.glb --compress meshopt --simplify false --join false --flatten false --instance false --palette false`
    Node names survived this step in testing, and names are how the app finds structures. Quantisation puts a scale on the node, so use world matrices for measuring.
 
-## Performance targets (not measured yet)
+## Performance
+Measured on 29 December 2026 on an Apple M4 Pro, in Chrome run by the test tool, from a server on the same machine: `SPEED=1 npx playwright test --project speed --workers 1`. The demo laptop still has to be measured.
+
 | Target | Value |
 |---|---|
-| First view of the model on local network | Under 3 s |
+| First view of the model on local network | Under 3 s. **Measured about 1.5 s**, same machine, no network |
 | Total model download, Delta colour set, medium detail | Under 8 MB. **Measured 7.16 MB**, of which the bone is 2.99 MB |
-| Orbit on the demo laptop | 60 fps |
-| Orbit on a mid-range phone | 30 fps |
+| Orbit on the demo laptop | 60 fps. **On the M4 Pro: 60 fps**, also with all 13 structures and one cut, at 1440 x 900 (double density) and 1920 x 1080 |
+| Orbit on a mid-range phone | 30 fps. Not measured |
 
 Use `frameloop="demand"`, `dpr={[1, 2]}`, lazy routes, and dispose of unused geometry. Always write measured results next to these targets.
 

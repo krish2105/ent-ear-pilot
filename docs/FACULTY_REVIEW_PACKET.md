@@ -11,6 +11,7 @@ Time needed: please review sections A to C first. Section D can follow.
 | Are superior, anterior and lateral marked correctly? | |
 | The scala vestibuli mesh shows a chamber and three loops. Are they the vestibule and semicircular canals? Picture: `check-scala-vestibuli.jpg` | |
 | Is this a right or a left ear? Pictures: `check-canal.jpg`, `check-bone.jpg` | |
+| On screen, "up" follows the malleus from handle to head. Is that acceptable? | |
 | What does the cochlear nerve mesh include? Picture: `compare-cochlear_nerve.jpg` | |
 | Which carotid segment is shown? | |
 | Is the dark blue tube on the dura mesh the sigmoid sinus? Picture: `check-dura.jpg` | |
@@ -29,6 +30,8 @@ Time needed: please review sections A to C first. Section D can follow.
 | Cochlear nerve | | | | |
 | Carotid artery | | | | |
 | Dura | | | | |
+| External auditory canal | | | | |
+| Temporal bone | | | | |
 
 ## C. Hearing journey
 | Step | Accurate | Safe to show as schematic | Comment |
@@ -43,6 +46,8 @@ Time needed: please review sections A to C first. Section D can follow.
 Which figures do you teach for the area ratio and the lever ratio, and from which reference?
 
 ## D. Lesson text and questions
+The short text shown for each structure is in `data/explanations.draft.json`. Please check these first: the app already shows them, marked as drafts.
+
 Attach a printout of `data/lessons.draft.json` and `data/questions.draft.json` from the app's review page.
 
 ## Decision
