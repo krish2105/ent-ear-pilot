@@ -182,6 +182,111 @@
       "url": "https://doi.org/10.1002/14651858.CD013052.pub2",
       "licence": "all rights reserved or not stated; cite and link only",
       "read": "abstract; a newer version exists, PMID 40484405"
+    },
+    {
+      "id": "S37",
+      "title": "Clinical Practice Guideline (Update): Earwax (Cerumen Impaction), Otolaryngology Head and Neck Surgery, 2017",
+      "url": "https://doi.org/10.1177/0194599816671491",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S38",
+      "title": "Cerumen Impaction: Diagnosis and Management, American Family Physician, 2018",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30277727/",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S39",
+      "title": "Etiology, Predisposing Factors, Clinical Features and Diagnostic Procedure of Otomycosis, Journal of Fungi, 2023",
+      "url": "https://doi.org/10.3390/jof9060662",
+      "licence": "CC BY 4.0",
+      "read": "full text"
+    },
+    {
+      "id": "S40",
+      "title": "Cerumen impaction: Prevalence and associated factors in the United States population, Laryngoscope Investigative Otolaryngology, 2024",
+      "url": "https://doi.org/10.1002/lio2.1228",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S41",
+      "title": "Surface wrinkles, cell ridges, and desquamation in the external auditory canal, Journal of Otolaryngology, 1984",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6085805/",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S42",
+      "title": "Review of Recurrent Otomycosis and Clotrimazole in Its Treatment, Cureus, 2022",
+      "url": "https://doi.org/10.7759/cureus.30098",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "full text"
+    },
+    {
+      "id": "S43",
+      "title": "Otomycosis Caused by Aspergillus Identified by Characteristic Otoscopic Findings, Journal of General and Family Medicine, 2026",
+      "url": "https://doi.org/10.1002/jgf2.70103",
+      "licence": "CC BY 4.0",
+      "read": "full text"
+    },
+    {
+      "id": "S44",
+      "title": "Otomycosis in Africa: Epidemiology, diagnosis and treatment, Journal de Mycologie Médicale, 2021",
+      "url": "https://doi.org/10.1016/j.mycmed.2021.101115",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S45",
+      "title": "Diagnostic criteria for Menière's disease, Journal of Vestibular Research, 2015",
+      "url": "https://doi.org/10.3233/VES-150549",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S46",
+      "title": "Clinical Practice Guideline: Ménière's Disease, Otolaryngology Head and Neck Surgery, 2020",
+      "url": "https://doi.org/10.1177/0194599820909438",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S47",
+      "title": "What is Menière's disease? A contemporary re-evaluation of endolymphatic hydrops, Journal of Neurology, 2016",
+      "url": "https://doi.org/10.1007/s00415-015-7930-1",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "full text"
+    },
+    {
+      "id": "S48",
+      "title": "Systemic pharmacological interventions for Ménière's disease, Cochrane review, 2023",
+      "url": "https://doi.org/10.1002/14651858.CD015171.pub2",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S49",
+      "title": "Pathological significance and classification of endolymphatic hydrops in otological disorders, Nagoya Journal of Medical Science, 2022",
+      "url": "https://doi.org/10.18999/nagjms.84.3.497",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S50",
+      "title": "Intratympanic corticosteroids for Ménière's disease, Cochrane review, 2023",
+      "url": "https://doi.org/10.1002/14651858.CD015245.pub2",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
+    },
+    {
+      "id": "S51",
+      "title": "Intratympanic gentamicin for Ménière's disease, Cochrane review, 2023",
+      "url": "https://doi.org/10.1002/14651858.CD015246.pub2",
+      "licence": "all rights reserved or not stated; cite and link only",
+      "read": "abstract"
     }
   ]
 }

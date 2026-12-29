@@ -35,7 +35,7 @@ const photo = z.object({
   id: z.string(), file: z.string(), title: z.string(), caption: z.string(), shape: z.enum(['round', 'plain']),
   author: z.string().min(1), licence: z.string().regex(/^CC BY/), licence_url: z.url(), page: z.url(), changes: z.string(),
 })
-const DRAWINGS = ['externa', 'aom', 'ome', 'csom', 'chole', 'oto', 'canal', 'cochlea', 'cochlea_pitch', 'haircell'] as const
+const DRAWINGS = ['externa', 'aom', 'ome', 'csom', 'chole', 'oto', 'wax', 'fungal', 'hydrops', 'canal', 'cochlea', 'cochlea_pitch', 'haircell'] as const
 const lessonStep = z.object({
   title: z.string(),
   structures: z.array(z.string()).min(1),

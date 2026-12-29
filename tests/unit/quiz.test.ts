@@ -106,9 +106,9 @@ describe('scoring', () => {
 })
 
 test('each MCQ has four different options, one marked answer, an explanation, a source, a code and a draft status', () => {
-  expect(questions.length).toBe(25)
-  expect(new Set(questions.map(q => q.id)).size).toBe(25)
-  expect(new Set(questions.map(q => `${q.question}${q.photo ?? ''}`)).size).toBe(25)
+  expect(questions.length).toBe(31)
+  expect(new Set(questions.map(q => q.id)).size).toBe(31)
+  expect(new Set(questions.map(q => `${q.question}${q.photo ?? ''}`)).size).toBe(31)
   for (const q of questions) {
     expect(new Set(q.options).size, q.id).toBe(4)
     expect(q.options[q.answer], q.id).toBeTruthy()
@@ -129,5 +129,5 @@ test('each disease question rests on the sources of the lesson step it points to
     expect(lesson.nmc_codes, q.id).toEqual(expect.arrayContaining(q.nmc_codes))
     if (q.photo) expect(step.photos, q.id).toContain(photoById[q.photo]!.id)
   }
-  expect(new Set(diseases.map(q => q.lesson!.id)).size).toBe(7)       // every disease lesson is asked about
+  expect(new Set(diseases.map(q => q.lesson!.id)).size).toBe(10)      // every disease lesson is asked about
 })

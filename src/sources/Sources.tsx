@@ -46,7 +46,7 @@ export default function Sources() {
       <p>{questions.length} questions of our own, each with four options, one right answer, an explanation and a source. All are drafts and wait for faculty review. The spotters use only parts with a model and a name that is not in doubt. Results stay in this browser. Practice only: a score does not certify a skill.</p>
 
       <h2>Photographs</h2>
-      <p>From Wikimedia Commons. We cropped and resized them and changed nothing else. The SA licences also apply to our cropped copies.</p>
+      <p>From Wikimedia Commons, and one from an open access article. We cropped and resized them and changed nothing else. The SA licences also apply to our cropped copies.</p>
       <ul>{photos.map(p => <li key={p.id}>{p.title}: <a href={p.page}>{p.author}</a>, <a href={p.licence_url}>{p.licence}</a>.</li>)}</ul>
 
       <h2>Fonts and software</h2>

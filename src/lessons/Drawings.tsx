@@ -18,7 +18,7 @@ function Tags({ list }: { list: Tag[] }) {
 
 /* ---------- The middle ear in section, healthy or with one disease ---------- */
 
-type Disease = 'externa' | 'aom' | 'ome' | 'csom' | 'chole' | 'oto'
+type Disease = 'externa' | 'aom' | 'ome' | 'csom' | 'chole' | 'oto' | 'wax' | 'fungal'
 const CAVITY = 'M150 100C140 62 160 42 188 42C218 42 232 60 230 84L228 112C214 126 212 148 226 166L232 186C262 208 300 236 352 274L338 292C286 262 240 232 204 214L176 202Z'
 const DRUM = { rest: 'M150 100Q170 144 176 202', bulged: 'M150 100Q126 158 176 202' }
 
@@ -41,7 +41,20 @@ const SAID: Record<Disease, { healthy: Tag[]; ill: Tag[]; words: string }> = {
   oto: { words: 'Healthy: the stapes is free to move. Disease: new bone holds the footplate still.',
     healthy: [['Stapes, free to move', 222, 40, 214, 114], ['Oval window', 262, 236, 231, 120]],
     ill: [['New bone holds\nthe footplate', 236, 34, 230, 104], ['Eardrum is whole', 40, 236, 168, 176]] },
+  wax: { words: 'Healthy: an open canal. Disease: a plug of wax closes the canal in front of a whole eardrum.',
+    healthy: [['Open canal', 30, 62, 74, 145], ['Eardrum', 118, 250, 172, 184]],
+    ill: [['Plug of wax', 30, 62, 74, 145], ['Eardrum is whole', 60, 250, 172, 184]] },
+  fungal: { words: 'Healthy: clean canal skin. Disease: red skin with white threads of fungus and dark spores.',
+    healthy: [['Canal skin', 20, 236, 44, 184], ['Eardrum', 118, 250, 172, 184]],
+    ill: [['White threads,\ndark spores', 14, 40, 70, 124], ['Red skin', 20, 236, 44, 185], ['Eardrum', 118, 250, 172, 184]] },
 }
+
+/** Threads of fungus on both walls of the canal, each with a spore head at its tip. */
+const THREADS = Array.from({ length: 34 }, (_, i) => {
+  const up = i % 2 === 0, x = 5 + i * 4.1, tall = 13 + (i * 7) % 12, lean = (i * 5) % 9 - 4
+  const y = up ? 111 : 185 + x * 0.1, tip = up ? y + tall : y - tall
+  return { line: `M${x} ${y}Q${x - lean} ${(y + tip) / 2} ${x + lean} ${tip}`, x: x + lean, y: tip }
+})
 
 function MiddleEar({ disease }: { disease: Disease }) {
   const [ill, setIll] = useState(true)
@@ -70,7 +83,9 @@ function MiddleEar({ disease }: { disease: Disease }) {
       <path className="d-air" d="M0 112C54 106 112 116 152 98L178 204C120 198 60 188 0 184Z" />
       {is('externa')
         ? <><path className="d-skin ill" d="M0 112C54 106 112 116 152 98L157 118C116 146 60 128 0 136Z" /><path className="d-skin ill" d="M0 184C60 188 120 198 178 204L174 184C124 168 60 158 0 166Z" /></>
-        : <path className="d-line" d="M0 112C54 106 112 116 152 98M178 204C120 198 60 188 0 184" />}
+        : <path className={`d-line${is('fungal') ? ' ill' : ''}`} d="M0 112C54 106 112 116 152 98M178 204C120 198 60 188 0 184" />}
+      {is('wax') && <path className="d-wax" d="M34 111C62 108 92 113 118 110C129 132 116 150 125 170C128 184 122 192 119 197C90 194 60 190 36 186C26 170 40 158 30 140C27 128 30 118 34 111Z" />}
+      {is('fungal') && <g className="d-fungus">{THREADS.map(t => <path key={t.line} d={t.line} />)}{THREADS.map(t => <circle key={t.line} cx={t.x} cy={t.y} r="2" />)}</g>}
       {is('csom') && <path className="d-pus" d="M166 142C160 156 152 176 132 184C92 184 50 176 6 175C2 178 4 182 10 183C64 188 122 198 172 203C176 192 174 180 170 168Z" />}
       {/* middle ear space and what fills it */}
       <path className={`d-air${is('aom') || is('csom') ? ' sore' : ''}`} d={CAVITY} />
@@ -94,6 +109,29 @@ function MiddleEar({ disease }: { disease: Disease }) {
       {is('aom') && <path className="d-arrow" d="M330 270L306 252M312 262L288 244M294 250L270 234" />}
       <Tags list={ill ? said.ill : said.healthy} />
       <text className="where" x="4" y="100">Canal</text><text className="where" x="298" y="100">Inner ear</text>
+    </svg>
+  </>
+}
+
+/* ---------- One turn of the cochlea in section, healthy or with hydrops ---------- */
+
+function Hydrops() {
+  const [ill, setIll] = useState(true)
+  const roof = ill ? 'M158 150C150 92 214 50 291 88' : 'M158 150L291 88'
+  return <>
+    <div className="bar" role="group" aria-label="Compare">
+      <button aria-pressed={!ill} onClick={() => setIll(false)}>Healthy</button>
+      <button aria-pressed={ill} onClick={() => setIll(true)}>Disease</button>
+    </div>
+    <svg viewBox="0 0 360 310" role="img" aria-label={`One turn of the cochlea, cut across. Healthy: Reissner's membrane is straight. Disease: the scala media is swollen and Reissner's membrane bulges into the scala vestibuli. Now shown: ${ill ? 'disease' : 'healthy'}.`}>
+      <rect className="d-bone" width="360" height="310" />
+      <path className="d-inner" d="M92 154C92 84 140 46 204 46C266 46 310 94 310 154C310 216 264 262 200 262C136 262 92 222 92 154Z" />
+      <path className="d-media" d={`${roof}C304 110 311 146 307 178L166 162Z`} />
+      <path className="d-lamina" d="M88 138L170 153V165L88 184Z" />
+      <path className="d-corti" d="M196 165C202 146 224 142 240 152C250 158 252 166 254 172Z" />
+      <path className="d-membrane" d="M168 162L307 178" /><path className="d-reissner" d={roof} />
+      <text className="where" x="186" y={ill ? 64 : 84}>Scala vestibuli</text><text className="where" x="222" y={ill ? 116 : 136}>Scala media</text><text className="where" x="166" y="222">Scala tympani</text>
+      <Tags list={[ill ? ["Reissner's membrane\nbulges", 8, 22, 180, 93] : ["Reissner's membrane", 8, 30, 206, 128], ['Basilar membrane', 226, 296, 280, 175], ['Bone', 20, 286, 116, 160]]} />
     </svg>
   </>
 }
@@ -172,10 +210,10 @@ function HairCell() {
   )
 }
 
-const DISEASES: string[] = ['externa', 'aom', 'ome', 'csom', 'chole', 'oto'] satisfies Disease[]
+const DISEASES: string[] = ['externa', 'aom', 'ome', 'csom', 'chole', 'oto', 'wax', 'fungal'] satisfies Disease[]
 
 export function Drawing({ name }: { name: Name }) {
   const picture: ReactNode = DISEASES.includes(name) ? <MiddleEar disease={name as Disease} />
-    : name === 'canal' ? <Canal /> : name === 'haircell' ? <HairCell /> : <Cochlea slider={name === 'cochlea_pitch'} />
+    : name === 'hydrops' ? <Hydrops /> : name === 'canal' ? <Canal /> : name === 'haircell' ? <HairCell /> : <Cochlea slider={name === 'cochlea_pitch'} />
   return <figure className="drawing">{picture}<figcaption>Schematic, not to scale</figcaption></figure>
 }

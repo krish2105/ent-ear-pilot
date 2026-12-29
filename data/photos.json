@@ -198,6 +198,66 @@
       "author_description": "Endsocopic view of the piston inserted into the stapedotomy and on to the long processof the incus.",
       "source_file": "View_of_Piston.jpg",
       "source_sha256": "7c9157672a10e10778eb6394ec16243d8829eb46a57d2b76347b3f89a21bcece"
+    },
+    {
+      "id": "ink_1_week",
+      "file": "ink_1_week.jpg",
+      "title": "Ink after one week",
+      "caption": "A right eardrum. The ring of ink has begun to break up.",
+      "shape": "round",
+      "author": "Michael Hawke MD",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ink_Dot_on_the_surface_of_the_tympanic_membrane_1_week_later.jpg",
+      "changes": "cropped and resized",
+      "author_description": "A small dot of India ink has been applied to the surface of this right tympanic membrane in order to demonstrate the natural self cleansing properties of the surface of the tympanic membrane. This phenomenon is referred to as \"migration\". This Hopkins Rod Tele-otoscope photograph was taken one week after the ink was applied. Notice how the peripheral circumference of the ink has broken up and is s",
+      "source_file": "Ink_Dot_on_the_surface_of_the_tympanic_membrane_1_week_later.jpg",
+      "source_sha256": "18fadb8ecd91e4936d9b9b517f680b436f62fdcdcdf997129c658c23f7245630"
+    },
+    {
+      "id": "ink_8_weeks",
+      "file": "ink_8_weeks.jpg",
+      "title": "Ink after eight weeks",
+      "caption": "A right eardrum. Specks of ink have reached the edge.",
+      "shape": "round",
+      "author": "Michael Hawke MD",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Glenda_INK_DOT_8_WEEKS_PerfectlyClear.jpg",
+      "changes": "cropped and resized",
+      "author_description": "A dot of India ink was applied to the centre of the surface of this right tympanic membrane eight weeks previously. Notice how the peripheral portions of the India ink have continued to disintegrate and migrate laterally over the surface of the tympanic membrane in a centrifugal fashion. This illustrates graphically the self cleansing mechanism of the surface of the tympanic membrane which is call",
+      "source_file": "Glenda_INK_DOT_8_WEEKS_PerfectlyClear.jpg",
+      "source_sha256": "5b73e1e5af734defa0d22bdbfbe5387e6f0212e031789d7abf35e5993ca2b1ff"
+    },
+    {
+      "id": "wax",
+      "file": "wax.jpg",
+      "title": "Plug of wax",
+      "caption": "Wax closes the ear canal.",
+      "shape": "round",
+      "author": "Didier Descouens",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:BouchonCerumen.jpg",
+      "changes": "cropped and resized",
+      "author_description": "earwax on Ear canal",
+      "source_file": "BouchonCerumen.jpg",
+      "source_sha256": "8f57761e37c51fe4d283f5b54d8e16098bde98646cc0e91b041288ac587d12a0"
+    },
+    {
+      "id": "otomycosis",
+      "file": "otomycosis.jpg",
+      "title": "Fungal infection of the canal",
+      "caption": "A right ear canal with white threads and black spores.",
+      "shape": "round",
+      "author": "Kento Koda",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://doi.org/10.1002/jgf2.70103",
+      "changes": "cropped and resized",
+      "author_description": "Otoscopic image of the right external auditory canal showing dense white filamentous material with numerous black spores, characteristic of Aspergillus otomycosis. Written informed consent was obtained from the patient for publication of this clinical image.",
+      "source_file": "JGF2-27-e70103-g001.jpg",
+      "source_sha256": "54e5eea702af80934e96757816a466956f98d0299ae8415f5cfee0c04b55327e"
     }
   ]
 }

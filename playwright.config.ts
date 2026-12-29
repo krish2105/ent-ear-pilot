@@ -7,7 +7,7 @@ export default defineConfig({
   timeout: 40_000,
   expect: { timeout: 8_000 },
   fullyParallel: true,
-  workers: 4,
+  workers: 6,
   reporter: 'list',
   use: { baseURL: 'http://127.0.0.1:4173', viewport: { width: 1440, height: 900 }, contextOptions: { reducedMotion: 'reduce' }, actionTimeout: 6_000 },
   projects: [

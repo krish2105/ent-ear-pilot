@@ -54,7 +54,7 @@ These need a faculty member. The full form is `FACULTY_REVIEW_PACKET.md`. `npm r
 2. Does the model named scala vestibuli also hold the vestibule and the semicircular canals?
 3. What exactly do the cochleovestibular nerve and dura models include? Is the blue tube the sigmoid sinus?
 4. Which segment of the internal carotid artery is shown?
-5. Is the text of the seven disease lessons correct, and do the management principles fit the teaching here?
+5. Is the text of the ten disease lessons correct, and do the management principles fit the teaching here?
 6. Do the photographs show each disease well? Are "chronic mesotympanic otitis media" pictures good examples of the mucosal type?
 7. May photographs of real patients be used in the college without a record of their consent?
 8. Is the turning axis in the hearing animation acceptable for teaching?

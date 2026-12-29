@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ear explorer</title>
-<meta name="claude:search" content="An interactive 3D model of one real scanned human ear for medical students, with an overview page. Readers open the 3D explorer, read lessons on seven ear diseases with photographs, follow the journey of sound, look at each scanned part and answer practice questions. Dark theatre look or light. An educational prototype awaiting faculty validation; also an anatomy atlas, ENT teaching module or ear viewer.">
+<meta name="claude:search" content="An interactive 3D model of one real scanned human ear for medical students, with an overview page. Readers open the 3D explorer, read lessons on ten ear diseases with photographs, follow the journey of sound, look at each scanned part and answer practice questions. Dark theatre look or light. An educational prototype awaiting faculty validation; also an anatomy atlas, ENT teaching module or ear viewer.">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Literata;src:url(literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
@@ -46,12 +46,12 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 </style></head><body>
 <header class="hero"><img class="dark" src="img/hero-dark.jpg" alt="Scan of a real middle and inner ear: eardrum, three ossicles, facial nerve and cochlea"><img class="light" src="img/hero-light.jpg" alt="Scan of a real middle and inner ear: eardrum, three ossicles, facial nerve and cochlea">
 <p class="state warn">Educational prototype awaiting faculty validation. No faculty member has reviewed it yet.</p>
-<h1>One real human ear, in 3D</h1><p>For MBBS students. Turn it, take it apart, see seven diseases and test yourself.</p>
+<h1>One real human ear, in 3D</h1><p>For MBBS students. Turn it, take it apart, see ten diseases and test yourself.</p>
 <div class="go"><button class="main" id="launch">Open the 3D ear</button><a class="btn" href="#video">Watch the video</a></div><p class="fine who">The 3D view opens for people invited to this page. Everything else works for every visitor.</p></header>
 <nav aria-label="Sections"><a href="#diseases">Diseases</a><a href="#hearing">Hearing</a><a href="#anatomy">Anatomy</a><a href="#parts">Parts</a><a href="#quiz">Quiz</a><a href="#video">Video</a><a href="#limits">Limits</a><a href="#sources">Sources</a></nav>
 <main>
-<div class="band facts" style="max-width:1180px;margin-inline:auto"><p><b>{{nparts}}</b>scanned parts from one specimen</p><p><b>7</b>diseases, with real photographs</p><p><b>{{nsteps}}</b>lesson steps in {{nlessons}} lessons</p><p><b>{{nquestions}}</b>practice questions, plus 3D spotters</p></div>
-<section class="band" id="diseases"><h2>Seven diseases, step by step</h2><p>The model always shows a healthy ear. The disease itself is shown in photographs of real patients and in our own drawings. Management steps are general principles for students, not advice for a patient.</p>{{diseases}}</section>
+<div class="band facts" style="max-width:1180px;margin-inline:auto"><p><b>{{nparts}}</b>scanned parts from one specimen</p><p><b>10</b>diseases, most with real photographs</p><p><b>{{nsteps}}</b>lesson steps in {{nlessons}} lessons</p><p><b>{{nquestions}}</b>practice questions, plus 3D spotters</p></div>
+<section class="band" id="diseases"><h2>Ten diseases, step by step</h2><p>The model always shows a healthy ear. The disease itself is shown in photographs of real patients and in our own drawings. Management steps are general principles for students, not advice for a patient.</p>{{diseases}}</section>
 <section class="band up" id="hearing"><h2>The journey of sound</h2><p>In the 3D app the eardrum and the ossicles move. The movement is greatly enlarged, and the app says so.</p>{{hearing}}</section>
 <section class="band" id="anatomy"><h2>Anatomy lessons</h2><p>Four short lessons on the scan itself.</p>{{anatomy}}</section>
 <section class="band up" id="parts"><h2>Every part in the scan</h2><p>All from OpenEar Delta, one human temporal bone. Colours come from a prepared specimen, not from living tissue. The bone and the ear canal have no colour of their own.</p><ul class="parts">{{parts}}</ul>
@@ -66,7 +66,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 <h3>Questions people ask</h3><dl>{{answers}}</dl></section>
 <section class="band up" id="sources"><h2>Sources and credit</h2>
 <p>3D anatomy adapted from “OpenEar color example from Visible Ear Simulator anatomy Delta” by D. M. Sieber, S. A. W. Andersen, M. S. Sørensen and P. T. Mikkelsen, <a href="https://doi.org/10.5281/zenodo.4362584" target="_blank" rel="noreferrer">doi.org/10.5281/zenodo.4362584</a>, and from “The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing” by D. M. Sieber et al., Scientific Data 2019, <a href="https://doi.org/10.1038/sdata.2018.297" target="_blank" rel="noreferrer">doi.org/10.1038/sdata.2018.297</a>. Both <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. We converted, centred and simplified the meshes, and cropped the bone.</p>
-<p>Photographs come from Wikimedia Commons, credited beside each one. We cropped and resized them. The SA licences also apply to our cropped copies. We hold no record of patient consent.</p>
+<p>Photographs come from Wikimedia Commons, and one from an open access article. Each is credited beside it. We cropped and resized them. The SA licences also apply to our cropped copies. For the fungal infection, the article states that the patient gave written consent. For the others we hold no record of consent.</p>
 <ul class="plainlist two">{{sources}}</ul></section>
 </main>
 <dialog id="stage" aria-label="3D ear"><div><span>Ear explorer</span><button id="close">Close</button></div></dialog>

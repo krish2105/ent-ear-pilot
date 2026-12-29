@@ -583,6 +583,245 @@
       ]
     },
     {
+      "id": "D8",
+      "group": "disease",
+      "title": "Ear wax (cerumen impaction)",
+      "objective": "Explain why wax is normal, say when it becomes a problem, and outline the principles of management.",
+      "nmc_codes": [
+        "EN4.2",
+        "EN4.9"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 8",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "Where it happens",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S38",
+            "S39"
+          ],
+          "text": "Wax, or cerumen, comes from glands in the skin of the ear canal. It is normal. It protects the skin, keeps water off it and slows the growth of germs. The canal is shown here as a see-through cast of its air space."
+        },
+        {
+          "title": "How the ear cleans itself",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S41"
+          ],
+          "text": "Ink was put on the centre of a healthy eardrum. Later, its outer parts have broken up and moved towards the edge. The surface skin travels from the eardrum outwards along the canal, and old skin is shed there.",
+          "photos": [
+            "ink_1_week",
+            "ink_8_weeks"
+          ]
+        },
+        {
+          "title": "When wax is a problem",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S37",
+            "S38"
+          ],
+          "text": "Here wax fills the canal and hides the eardrum. It is called impaction when wax causes symptoms, or when it blocks a view that is needed. Symptoms include hearing loss, itching, pain and tinnitus.",
+          "photos": [
+            "wax"
+          ]
+        },
+        {
+          "title": "What goes wrong",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S40"
+          ],
+          "text": "The drawing shows an open canal and one closed by wax. In a large survey in the United States, a completely blocked canal went with a small loss of hearing. Wax was found more often in older people.",
+          "drawing": "wax"
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S37",
+            "S38"
+          ],
+          "text": "Leave wax alone if it causes no symptoms and the ear can be examined. Otherwise soften it, wash it out, or remove it with instruments. First ask about a hole in the eardrum, diabetes, weak immunity and blood thinners. Avoid cotton buds and ear candles. If symptoms stay, look for another cause."
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "group": "disease",
+      "title": "Fungal infection (otomycosis)",
+      "objective": "Recognise a fungal infection of the ear canal, say what favours it, and outline the principles of management.",
+      "nmc_codes": [
+        "EN4.2",
+        "AN40.4"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 8",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "Where it happens",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S39"
+          ],
+          "text": "Otomycosis is a fungal infection of the skin of the external ear canal, usually in one ear. The common causes are the Aspergillus niger group and Candida. The infection is mostly on the surface."
+        },
+        {
+          "title": "What you see",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S43",
+            "S39"
+          ],
+          "text": "White threads with many black spores fill this canal and hide the eardrum. Culture confirmed Aspergillus in this patient. Itching, a blocked feeling, discharge and pain are typical.",
+          "photos": [
+            "otomycosis"
+          ]
+        },
+        {
+          "title": "What favours it",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S39"
+          ],
+          "text": "A warm, humid climate matters most. Scratching the ear with hard objects, swimming, long use of antibiotic drops, diabetes and weak immunity also favour it. They damage the skin or upset the balance of germs that live on it.",
+          "drawing": "fungal"
+        },
+        {
+          "title": "How it is confirmed",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S39"
+          ],
+          "text": "It can look like bacterial otitis externa, and both can be present together. Microscopy of the discharge shows fungus quickly. Culture names the fungus. Severe spread, with a hole in the eardrum or disease in the bone, is seen mostly in people with weak immunity."
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S39",
+            "S42",
+            "S44"
+          ],
+          "text": "A 2023 review found no official treatment guideline. Clear the fungal debris, best by suction, and dry the canal. Then use an antifungal medicine in the canal, such as clotrimazole. Avoid syringing if the eardrum may have a hole. Antibiotic drops are stopped. Antifungals by mouth are for severe disease. It often comes back."
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "group": "disease",
+      "title": "Ménière's disease",
+      "objective": "Locate Ménière's disease in the inner ear, describe its attacks, explain hydrops, and outline the principles of management.",
+      "nmc_codes": [
+        "EN4.18",
+        "EN4.17"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 15",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "Where it happens",
+          "structures": [
+            "scala_vestibuli",
+            "scala_tympani",
+            "cochlear_nerve"
+          ],
+          "source_ids": [
+            "S47"
+          ],
+          "text": "Ménière's disease is a disease of the inner ear. Two channels of the cochlea are shown here. Between them lies a third, the scala media, filled with a fluid called endolymph. It has no model of its own in this scan, so step 3 uses a drawing."
+        },
+        {
+          "title": "The attacks",
+          "structures": [
+            "scala_vestibuli",
+            "scala_tympani",
+            "cochlear_nerve"
+          ],
+          "source_ids": [
+            "S45",
+            "S46"
+          ],
+          "text": "Attacks of vertigo start by themselves and last from 20 minutes to 12 hours. In the affected ear, hearing goes up and down, with tinnitus or a feeling of fullness. The hearing loss is sensorineural and affects low to middle tones."
+        },
+        {
+          "title": "What goes wrong",
+          "structures": [
+            "scala_vestibuli",
+            "scala_tympani",
+            "cochlear_nerve"
+          ],
+          "source_ids": [
+            "S47",
+            "S46",
+            "S49"
+          ],
+          "text": "The endolymph space is swollen. This is called endolymphatic hydrops. Reissner's membrane bulges into the scala vestibuli. Why it begins is not fully clear, and hydrops is also found in other ear diseases.",
+          "drawing": "hydrops"
+        },
+        {
+          "title": "What you see",
+          "structures": [
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S46",
+            "S47"
+          ],
+          "text": "Usually nothing on the eardrum. This photograph is of a healthy ear, and in this disease the eardrum often looks the same. The history and a hearing test make the diagnosis. Special MRI can show hydrops.",
+          "photos": [
+            "normal"
+          ]
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "scala_vestibuli",
+            "scala_tympani",
+            "cochlear_nerve"
+          ],
+          "source_ids": [
+            "S46",
+            "S48",
+            "S50",
+            "S51"
+          ],
+          "text": "The aim is fewer and milder attacks, and relief of the ear symptoms. Options are changes in diet and habits, medicines, injections through the eardrum, and surgery. Cochrane reviews found the evidence for medicines and injections uncertain. Gentamicin is injected to destroy balance function in that ear, partly or fully, and may harm hearing."
+        }
+      ]
+    },
+    {
       "id": "L5",
       "group": "hearing",
       "title": "The journey of sound",

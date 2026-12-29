@@ -55,12 +55,18 @@ Open "Lessons" in the app, or read the texts at the end of the PDF.
 | Cholesteatoma | | | | | |
 | Otosclerosis | | | | | |
 | Facial nerve palsy | | | | | |
+| Ear wax (cerumen impaction) | | | | | |
+| Fungal infection (otomycosis) | | | | | |
+| Ménière's disease | | | | | |
 
 Questions we could not settle:
 1. The photographs of chronic otitis media carry only the photographer's words "chronic mesotympanic otitis media". Are they good examples of the mucosal type?
 2. The course of the chorda tympani and the nerve supply of the two muscles rest on one source (StatPearls). Do you agree?
 3. In the hearing animation the turning axis of the malleus and incus was chosen from the shapes, for illustration. Is it acceptable?
 4. Are these photographs of real patients acceptable for use in the college?
+5. Fungal infection: sources differ on washing out the canal. The lesson prefers suction and warns against syringing when the eardrum may have a hole. Is this what you teach?
+6. Ménière's disease: Cochrane reviews call the evidence for medicines and injections uncertain, and the lesson says so. Does this fit the teaching here?
+7. Ménière's disease: the drawing shows Reissner's membrane bulging into the scala vestibuli. Is it acceptable for students?
 
 ## E. Other text and questions
 The short text shown for each structure is at the end of the PDF. The app already shows these texts, marked as drafts.
@@ -95,6 +101,12 @@ The right answer is in bold. Please check that no other option could also be rig
 | Q23 | A conductive hearing loss grows slowly behind an intact, normal eardrum. Which disease fits best? | Chronic suppurative otitis media; Acute otitis media; Otitis externa; **Otosclerosis** | | |
 | Q24 | One side of the face is weak, but the forehead still moves. What does this point to? | **A cause in the brain**; Bell's palsy; A cholesteatoma; A middle ear infection | | |
 | Q25 | When is a facial palsy called Bell's palsy? | When a cholesteatoma is the cause; **When no cause is found**; When a stroke is the cause; When ear surgery is the cause | | |
+| Q26 | Wax is seen in the ear canal. There are no symptoms, and the eardrum can be examined well. What is the right principle? | **Leave the wax alone**; Remove it at once with instruments; Wash it out as a routine; Clean it out with cotton buds | | |
+| Q27 | How does a healthy ear canal clear old skin by itself? | The skin travels from the canal towards the eardrum; **The surface skin travels from the eardrum outwards**; It drains through the Eustachian tube; The ossicles shake it loose | | |
+| Q28 | What filled the ear canal of this patient? (photograph `otomycosis`) | Wax; Pus from the middle ear; **A fungus, Aspergillus**; A cholesteatoma | | |
+| Q29 | Which of these favours a fungal infection of the ear canal? | A cold, dry climate; A normal layer of wax; Loud noise; **Long use of antibiotic ear drops** | | |
+| Q30 | Which picture fits Ménière's disease? | **Attacks of vertigo for 20 minutes to 12 hours, with changing hearing and tinnitus in one ear**; Pain when the pinna is moved, with a swollen canal; Fever and a red, bulging eardrum; Discharge through a hole in the eardrum | | |
+| Q31 | What is endolymphatic hydrops? | Fluid behind the eardrum; **A swollen endolymph space in the inner ear**; New bone around the stapes; Pus in the scala tympani | | |
 
 ## Decision
 - [ ] Approved for a demonstration only

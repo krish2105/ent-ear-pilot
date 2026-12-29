@@ -1,5 +1,5 @@
 {
- "comment": "Original draft MCQs. All need faculty review. answer is the index in options, counted from 0. The app shuffles the options. Q9 to Q25 rest only on facts already given, with sources, in the lesson named in each question.",
+ "comment": "Original draft MCQs. All need faculty review. answer is the index in options, counted from 0. The app shuffles the options. Q9 to Q31 rest only on facts already given, with sources, in the lesson named in each question.",
  "questions": [
   {
    "id": "Q1",
@@ -605,6 +605,152 @@
    ],
    "answer": 1,
    "explanation": "Bell's palsy is a diagnosis for cases where the search for a cause finds nothing."
+  },
+  {
+   "id": "Q26",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.2"
+   ],
+   "source_ids": [
+    "S37"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D8",
+    "step": 5
+   },
+   "question": "Wax is seen in the ear canal. There are no symptoms, and the eardrum can be examined well. What is the right principle?",
+   "options": [
+    "Leave the wax alone",
+    "Remove it at once with instruments",
+    "Wash it out as a routine",
+    "Clean it out with cotton buds"
+   ],
+   "answer": 0,
+   "explanation": "Wax is normal. It is treated only when it causes symptoms or hides an ear that must be examined."
+  },
+  {
+   "id": "Q27",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.2"
+   ],
+   "source_ids": [
+    "S41"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D8",
+    "step": 2
+   },
+   "question": "How does a healthy ear canal clear old skin by itself?",
+   "options": [
+    "The skin travels from the canal towards the eardrum",
+    "The surface skin travels from the eardrum outwards",
+    "It drains through the Eustachian tube",
+    "The ossicles shake it loose"
+   ],
+   "answer": 1,
+   "explanation": "The surface skin moves from the eardrum outwards along the canal and is shed there. Ink on the eardrum shows this."
+  },
+  {
+   "id": "Q28",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.2"
+   ],
+   "source_ids": [
+    "S43"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D9",
+    "step": 2
+   },
+   "photo": "otomycosis",
+   "question": "What filled the ear canal of this patient?",
+   "options": [
+    "Wax",
+    "Pus from the middle ear",
+    "A fungus, Aspergillus",
+    "A cholesteatoma"
+   ],
+   "answer": 2,
+   "explanation": "White threads with black spores are typical of Aspergillus. Culture confirmed it in this patient."
+  },
+  {
+   "id": "Q29",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.2"
+   ],
+   "source_ids": [
+    "S39"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D9",
+    "step": 3
+   },
+   "question": "Which of these favours a fungal infection of the ear canal?",
+   "options": [
+    "A cold, dry climate",
+    "A normal layer of wax",
+    "Loud noise",
+    "Long use of antibiotic ear drops"
+   ],
+   "answer": 3,
+   "explanation": "Antibiotic drops reduce the bacteria that normally live on the skin, and then fungi can overgrow. Humid warmth favours them too."
+  },
+  {
+   "id": "Q30",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.18"
+   ],
+   "source_ids": [
+    "S45",
+    "S46"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D10",
+    "step": 2
+   },
+   "question": "Which picture fits Ménière's disease?",
+   "options": [
+    "Attacks of vertigo for 20 minutes to 12 hours, with changing hearing and tinnitus in one ear",
+    "Pain when the pinna is moved, with a swollen canal",
+    "Fever and a red, bulging eardrum",
+    "Discharge through a hole in the eardrum"
+   ],
+   "answer": 0,
+   "explanation": "Attacks of vertigo, low to middle tone sensorineural hearing loss, and tinnitus or fullness in the affected ear make up the picture."
+  },
+  {
+   "id": "Q31",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.18"
+   ],
+   "source_ids": [
+    "S47"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D10",
+    "step": 3
+   },
+   "question": "What is endolymphatic hydrops?",
+   "options": [
+    "Fluid behind the eardrum",
+    "A swollen endolymph space in the inner ear",
+    "New bone around the stapes",
+    "Pus in the scala tympani"
+   ],
+   "answer": 1,
+   "explanation": "The space for endolymph swells, and Reissner's membrane bulges into the scala vestibuli."
   }
  ]
 }

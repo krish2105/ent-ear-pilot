@@ -17,7 +17,7 @@ The entries were read from the PDF's extracted text. A person should check the t
 "Skill" competencies need supervised practice. The app supports the knowledge part and must not claim to certify a skill.
 
 ## Lessons in the app
-Codes were compared with the PDF text on 29 December 2026. The app covers knowledge only.
+Codes were compared with the PDF text on 29 and 30 December 2026. EN4.9 is a skill: D8 gives only the knowledge behind it. The app covers knowledge only.
 
 | Lesson | Codes | Dhingra |
 |---|---|---|
@@ -28,6 +28,9 @@ Codes were compared with the PDF text on 29 December 2026. The app covers knowle
 | D5 Cholesteatoma | EN4.7, EN4.8, EN4.11 | Chapters 11 and 12 |
 | D6 Otosclerosis | EN4.13, EN4.14 | Chapter 13 |
 | D7 Facial nerve palsy | EN4.16, AN40.2 | Chapter 14 |
+| D8 Ear wax (cerumen impaction) | EN4.2, EN4.9 | Chapter 8 |
+| D9 Fungal infection (otomycosis) | EN4.2, AN40.4 | Chapter 8 |
+| D10 Ménière's disease | EN4.18, EN4.17 | Chapter 15 |
 | L5 The journey of sound | PY11.3, PY11.4, EN1.1 | Chapter 2 |
 | L1 Finding your way in the middle ear | AN40.2, EN1.1 | Chapter 1 |
 | L2 The ossicles up close | AN40.2 | Chapter 1 |
@@ -58,11 +61,12 @@ Chapter titles come from the publisher's contents list. No book content was used
 | 2 Peripheral Receptors and Physiology of Auditory and Vestibular Systems | L5, hearing part |
 | 3 to 5 Audiology, Assessment of Hearing, Hearing Loss | Later |
 | 6 and 7 Vestibular Functions and Disorders | Later. No canal meshes yet |
-| 8 External Ear | D1 |
+| 8 External Ear | D1, D8, D9 |
 | 9 Eustachian Tube | Later |
 | 10 Middle Ear | D2, D3 |
 | 11 Cholesteatoma and COM, 12 Complications of Suppurative Otitis Media | D4, D5 |
 | 13 Otosclerosis | D6 |
 | 14 Facial Nerve and Its Disorders | D7 |
+| 15 Ménière's Disease | D10 |
 
 In the app, show only: "Further reading: Dhingra, 9th edition, Chapter 1".

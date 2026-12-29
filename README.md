@@ -2,7 +2,7 @@
 
 Interactive 3D human ear module for MBBS students. Educational prototype awaiting faculty validation.
 
-The explorer works: turn, cut, measure and label one real scanned ear. Twelve lessons work too: seven diseases with real photographs, the journey of sound, and anatomy. A quiz has spotters on the scan and 25 draft questions. Read `START_HERE.md` first.
+The explorer works: turn, cut, measure and label one real scanned ear. Fifteen lessons work too: ten diseases with real photographs, the journey of sound, and anatomy. A quiz has spotters on the scan and 31 draft questions. Read `START_HERE.md` first.
 
 ```
 npm ci

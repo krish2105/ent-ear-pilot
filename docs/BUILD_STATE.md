@@ -12,12 +12,12 @@ Current phase: 5. Two checks are only partly met: names (Phase 1, needs faculty)
 - Dura and facial nerve now carry their texture inside the GLB. Before, it was dropped.
 - Dark mode research and mockups: `docs/design/DARK_MODE.md`.
 - The explorer app: dark "Theatre stage" and light mode, specimen and study look, list with search, labels, focus, isolate, hide, see through, six numbered views, three cuts, measuring in mm, spread apart, classroom mode, phone layout, Sources page.
-- 12 lessons with 54 steps: 7 diseases, the journey of sound, 4 anatomy lessons. 12 photographs of real patients and healthy ears, 10 drawings of our own.
+- 15 lessons with 69 steps: 10 diseases, the journey of sound, 4 anatomy lessons. 16 photographs of real patients and healthy ears, 13 drawings of our own.
 - Hearing movement on the real scans, computed from their shape. Pitch slider drives only the drawing.
-- Quiz: two spotters on the real scan (name a marked part, find a named part) and 25 MCQs, 17 of them on the seven diseases, four with photographs. Rounds of up to 10. Wrong answers link to the lesson or the part.
-- Demo: `docs/DEMO_SCRIPT.md`, `start-demo.command`, `npm run demo:record` (silent video), `npm run demo:packet` (faculty PDF, 20 pages), `node demo/share.mjs` (page for phones). Results go to `demo/out/`, which is not in git.
+- Quiz: two spotters on the real scan (name a marked part, find a named part) and 31 MCQs, 23 of them on the ten diseases, five with photographs. Rounds of up to 10. Wrong answers link to the lesson or the part.
+- Demo: `docs/DEMO_SCRIPT.md`, `start-demo.command`, `npm run demo:record` (silent video), `npm run demo:packet` (faculty PDF, 26 pages), `node demo/share.mjs` (page for phones). Results go to `demo/out/`, which is not in git.
 - Shared page: a private claude.ai artifact made on 30 December 2026. Only the owner can share it. The host gives the 3D files only to invited people, not to visitors of a public link.
-- Tests: 36 unit, 16 pipeline, 78 browser. All passed. No request leaves the machine.
+- Tests: 36 unit, 16 pipeline, 81 browser. All passed. No request leaves the machine.
 - Speed on an Apple M4 Pro, see `TECH_STACK.md`. Not known yet if this is the demo laptop.
 
 ## Found in the data
@@ -61,11 +61,17 @@ Current phase: 5. Two checks are only partly met: names (Phase 1, needs faculty)
 - `demo/tested.json` holds the test numbers shown on the shared page. Change it only after a real run.
 - The faculty packet was not sent. The owner sends it.
 
+## Choices made for wax, fungal infection and Ménière's disease
+- A photograph on Wikimedia called "Otomycosis" was not used. It shows only a red outer ear, and nothing proves a fungus.
+- Ménière's disease has no photograph of its own, because the eardrum usually looks normal. The lesson shows the healthy eardrum and says so.
+- The scala media has no model. Hydrops is shown only in a labelled drawing.
+- Sources differ on washing out a fungal ear: one review warns against syringing, one case report used it. The lesson warns when the eardrum may have a hole. Faculty should decide.
+
 ## Not tested
 - Safari, Firefox, Windows, a real phone, a real projector, a screen reader.
 
 ## Not started
-- Auricle. Viva practice and fictional cases from the brief. Diseases not covered yet: Ménière's disease, vertigo, tumours, wax, fungal infection.
+- Auricle. Viva practice and fictional cases from the brief. Diseases not covered yet: other causes of vertigo, and tumours.
 
 ## Decisions by the owner
 | Date | Decision |
@@ -104,4 +110,5 @@ Current phase: 5. Two checks are only partly met: names (Phase 1, needs faculty)
 | 29 Dec 2026 | Phase 2: explorer app | `src/`, `tests/`, screenshots |
 | 29 Dec 2026 | Phase 3: lessons, diseases, hearing journey | `src/lessons/`, `public/photos/`, screenshots |
 | 29 Dec 2026 | Phase 4: spotters and MCQs | `src/assessment/`, screenshots |
+| 30 Dec 2026 | Lessons on wax, fungal infection and Ménière's disease | `data/`, `docs/screenshots/new-diseases/` |
 | 30 Dec 2026 | Phase 5: demo script, video, faculty PDF, shared page, final checks | `demo/`, `docs/DEMO_SCRIPT.md` |

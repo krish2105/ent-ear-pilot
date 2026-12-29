@@ -8,7 +8,7 @@ This is a working register, not legal advice. The college should confirm it befo
 | HUTUBS head meshes | CC BY 4.0 | Same | Same |
 | SPL atlases | 3D Slicer licence, Part B | Use, adapt and distribute | Include Part B of the licence with the files |
 | StatPearls | CC BY-NC-ND 4.0 | Link and cite | Not adapt its text or use it commercially |
-| Clinical photographs from Wikimedia Commons, see below | CC BY or CC BY-SA, one by one | Use, adapt and share, including commercially | Name the author, link the licence and the page, say what we changed. Cropped copies of the SA photographs stay under the same SA licence |
+| Clinical photographs from Wikimedia Commons, and one from an open access article, see below | CC BY or CC BY-SA, one by one | Use, adapt and share, including commercially | Name the author, link the licence and the page, say what we changed. Cropped copies of the SA photographs stay under the same SA licence |
 | OpenStax Biology page | Page states Creative Commons terms with a non-commercial limit | Link and cite | Not load it into any AI system without permission |
 | Dhingra, 9th edition | All rights reserved, Elsevier | Refer to a chapter by number and title | Get written permission before using any text, table or figure |
 | NMC curriculum | Government document | Cite codes and link | Not imply that NMC endorses the product |
@@ -24,6 +24,8 @@ DELTA.zip is in use since 29 December 2026, for the ear canal and temporal bone.
 ## Clinical photographs
 The owner approved these on 29 December 2026. They show real patients. No name is given, and no face can be seen. We cropped and resized them with `pipeline/prepare_photos.py` and changed nothing else. The list the app uses is `data/photos.json`, with a checksum of each original.
 
+On 30 December 2026 four more were added for the wax and fungal lessons, which the owner asked for. `otomycosis.jpg` is Figure 1 of an article under CC BY 4.0, taken from the PubMed Central open access files. That article states written patient consent. For all the others no record of consent is known.
+
 | File in `public/photos` | Title and page | Author | Licence |
 |---|---|---|---|
 | `normal.jpg` | [Healthy eardrum](https://commons.wikimedia.org/wiki/File:Normal_Left_Tympanic_Membrane.jpg) | Michael Hawke MD | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
@@ -38,6 +40,10 @@ The owner approved these on 29 December 2026. They show real patients. No name i
 | `chole_large.jpg` | [Cholesteatoma with a large perforation](https://commons.wikimedia.org/wiki/File:Cholesteatoma_and_large_perforation_left_ear.jpg) | Michael Hawke MD | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | `stapedotomy.jpg` | [Stapedotomy, seen through an endoscope](https://commons.wikimedia.org/wiki/File:Endoscopic_view_of_Stapedotomy.jpg) | Mustafakapadiya | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `piston.jpg` | [Piston in place, seen through an endoscope](https://commons.wikimedia.org/wiki/File:View_of_Piston.jpg) | Mustafakapadiya | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `ink_1_week.jpg` | [Ink after one week](https://commons.wikimedia.org/wiki/File:Ink_Dot_on_the_surface_of_the_tympanic_membrane_1_week_later.jpg) | Michael Hawke MD | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| `ink_8_weeks.jpg` | [Ink after eight weeks](https://commons.wikimedia.org/wiki/File:Glenda_INK_DOT_8_WEEKS_PerfectlyClear.jpg) | Michael Hawke MD | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| `wax.jpg` | [Plug of wax](https://commons.wikimedia.org/wiki/File:BouchonCerumen.jpg) | Didier Descouens | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `otomycosis.jpg` | [Fungal infection of the canal](https://doi.org/10.1002/jgf2.70103) | Kento Koda | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 
 A licence from the author does not prove that the patient agreed. The page details we saved say nothing about consent. The college should decide if that is enough before wider use.
 

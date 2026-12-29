@@ -163,6 +163,9 @@ button:disabled { color: var(--muted); cursor: default; opacity: .6 }
 .d-coil { fill: none; stroke: #4F7F90; stroke-width: 5; stroke-linecap: round; opacity: .55 }
 .d-air { fill: #4A3431 } .d-air.sore { fill: #7A2E2B } .d-shade { fill: url(#d-depth) }
 .d-line { fill: none; stroke: #E0A593; stroke-width: 5 } .d-skin.ill { fill: #C9453C; stroke: #E58B7B; stroke-width: 1.5 }
+.d-line.ill { stroke: #C9453C; stroke-width: 7 } .d-wax { fill: #A9662A; stroke: #6B3B12; stroke-width: 1.5 }
+.d-fungus path { fill: none; stroke: #fff; stroke-width: 1.4 } .d-fungus circle { fill: #14110F; stroke: #fff; stroke-width: .7 }
+.d-lamina { fill: #D9CBAE; stroke: #A99770 } .d-corti { fill: #E9A98F; stroke: #A2553B } .d-reissner { fill: none; stroke: #7B2F5E; stroke-width: 3 }
 .d-pus { fill: #DCCB74; opacity: .92 } .d-fluid { fill: #D9A33C; opacity: .72 }
 .d-lining { fill: none; stroke: #C9453C; stroke-width: 4; opacity: .85 }
 .d-ossicle path { fill: #F3E9D2; stroke: #8E7A55; stroke-width: 1 } .d-ossicle .d-stapes { fill: none; stroke: #F3E9D2; stroke-width: 3; stroke-linecap: round }
