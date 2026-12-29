@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { Quiz } from '../assessment/Quiz'
+import { isSpotter, useQuiz } from '../assessment/rounds'
 import { Aside, LessonList, StepText } from '../lessons/Lessons'
 import { lessonById, loadManifest, type Manifest } from '../registry'
 import { hasModel, useEar } from '../state/store'
@@ -22,7 +24,11 @@ function useKeys(on: boolean) {
       if (document.querySelector('dialog[open]')) return        // an enlarged photograph has the keyboard
       const s = useEar.getState(), id = s.selected
       if (event.key === 'Escape') {
-        if (s.classroom) s.setClassroom(false)
+        if (s.quiz) {                              // a round is left only with its own button, not by a slip of the hand
+          if (s.panel) useEar.setState({ panel: null })
+          else if (s.measuring) s.setMeasuring(false)
+          else if (!useQuiz.getState().round) s.setQuiz(false)
+        } else if (s.classroom) s.setClassroom(false)
         else if (s.panel) useEar.setState({ panel: null })
         else if (s.measuring) s.setMeasuring(false)
         else if (s.selected) s.select(null)
@@ -33,6 +39,7 @@ function useKeys(on: boolean) {
       else if (s.lesson && event.key === 'PageDown') s.toStep(s.at + 1)
       else if (s.lesson && event.key === 'PageUp') s.toStep(s.at - 1)
       else if (event.key === 'r') s.reset()
+      else if (s.quiz) return
       else if (!hasModel(id)) return
       else if (event.key === 'f') s.goTo({ kind: 'focus', id })
       else if (s.learning) return                 // a lesson decides what is on the stage
@@ -45,13 +52,14 @@ function useKeys(on: boolean) {
 }
 
 function Status({ drawing, manifest }: { drawing: boolean; manifest: Manifest | null }) {
-  const { theme, exploded, classroom, setClassroom, learning, setLearning, lesson } = useEar()
+  const { theme, exploded, classroom, setClassroom, learning, setLearning, lesson, quiz, setQuiz } = useEar()
   const open = lesson ? lessonById[lesson]! : null
   return (
     <header className="status" data-area="status">
       <div className="links">
         <button onClick={() => useEar.setState({ theme: theme === 'dark' ? 'light' : 'dark' })}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
         <button aria-pressed={learning} onClick={() => setLearning(!learning)}>{learning ? 'Leave lessons' : 'Lessons'}</button>
+        <button aria-pressed={quiz} onClick={() => { useQuiz.getState().leave(); setQuiz(!quiz) }}>{quiz ? 'Leave quiz' : 'Quiz'}</button>
         {drawing && <button aria-pressed={classroom} onClick={() => setClassroom(!classroom)}>{classroom ? 'Leave classroom' : 'Classroom'}</button>}
         <Link to="/sources">Sources</Link>
       </div>
@@ -68,7 +76,8 @@ export function Explorer() {
   const [drawable] = useState(canDraw)
   const [manifest, setManifest] = useState<Manifest | null>(null)
   const [trouble, setTrouble] = useState(false)
-  const classroom = useEar(s => s.classroom), learning = useEar(s => s.learning)
+  const classroom = useEar(s => s.classroom), learning = useEar(s => s.learning), quiz = useEar(s => s.quiz)
+  const asking = useQuiz(s => !!s.round && !s.done && isSpotter(s.round.mode))
   const { visible, loaded, failed } = useEar()
   const drawing = drawable && !trouble
   useEffect(() => { if (drawable) loadManifest().then(setManifest, () => setTrouble(true)) }, [drawable])
@@ -76,8 +85,8 @@ export function Explorer() {
   const wanted = Object.keys(visible).filter(id => visible[id]), here = wanted.filter(id => loaded[id] || failed[id]).length
 
   return (
-    <main className={`explorer${classroom ? ' classroom' : ''}${learning ? ' learning' : ''}${drawing ? '' : ' text-only'}`}>
-      {learning ? <LessonList textOnly={!drawing} /> : !classroom && <Tree textOnly={!drawing} />}
+    <main className={`explorer${classroom ? ' classroom' : ''}${learning ? ' learning' : ''}${quiz ? ' quizzing' : ''}${drawing ? '' : ' text-only'}`}>
+      {quiz ? <Quiz textOnly={!drawing} /> : learning ? <LessonList textOnly={!drawing} /> : !classroom && <Tree textOnly={!drawing} />}
       {drawing ? <>
         <div className="stage" data-stage tabIndex={0} role="application" aria-roledescription="3D model"
           aria-label="3D model of the ear. Arrow keys turn it, plus and minus zoom. The list and the text hold the same information.">
@@ -90,8 +99,8 @@ export function Explorer() {
           ? 'The model files could not be found on this machine. The list and the text still work.'
           : 'This browser cannot show 3D. The list and the text still work.'}</p>
       )}
-      {drawing && !classroom && <Tools />}
-      {learning ? <StepText textOnly={!drawing} /> : <About textOnly={!drawing} />}
+      {drawing && !classroom && (!quiz || asking) && <Tools />}
+      {quiz ? null : learning ? <StepText textOnly={!drawing} /> : <About textOnly={!drawing} />}
       {learning && <Aside />}
       <Status drawing={drawing} manifest={manifest} />
     </main>

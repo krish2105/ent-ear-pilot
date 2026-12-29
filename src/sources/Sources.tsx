@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
-import { available, explanations, lessons, missing, photos, sourceById, sources, whyMissing } from '../registry'
+import { available, explanations, lessons, missing, photos, questions, sourceById, sources, whyMissing } from '../registry'
 
-const PLANNED = ['Spotter quiz', 'Outer ear, marked as a different person']
+const PLANNED = ['Outer ear, marked as a different person']
 
 export default function Sources() {
   return (
@@ -41,6 +41,9 @@ export default function Sources() {
             <td>{l.further_reading}</td><td>Waiting</td></tr>
         ))}</tbody>
       </table></div>
+
+      <h2>Quiz</h2>
+      <p>{questions.length} questions of our own, each with four options, one right answer, an explanation and a source. All are drafts and wait for faculty review. The spotters use only parts with a model and a name that is not in doubt. Results stay in this browser. Practice only: a score does not certify a skill.</p>
 
       <h2>Photographs</h2>
       <p>From Wikimedia Commons. We cropped and resized them and changed nothing else. The SA licences also apply to our cropped copies.</p>

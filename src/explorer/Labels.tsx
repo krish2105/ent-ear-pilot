@@ -89,9 +89,9 @@ export function Labels() {
   const { found, serial } = useSurvey()
   const on = useEar(s => s.labels), selected = useEar(s => s.selected), select = useEar(s => s.select)
   const classroom = useEar(s => s.classroom), visible = useEar(s => s.visible), context = useEar(s => s.context)
-  const points = useEar(s => s.points)
+  const points = useEar(s => s.points), tags = useEar(s => s.tags), answerWith = useEar(s => s.answerWith)
   const phone = window.innerWidth < 760
-  const shown = found.filter(f => visible[f.id] && !(context.includes(f.id) && f.id !== selected) && ((on && !classroom && !phone) || f.id === selected))
+  const shown = found.filter(f => tags ? visible[f.id] && f.id in tags && (!phone || f.id === selected) : visible[f.id] && !(context.includes(f.id) && f.id !== selected) && ((on && !classroom && !phone) || f.id === selected))
   useLayoutEffect(place)
   return (
     <div className="labels" data-labels data-serial={serial}>
@@ -105,8 +105,8 @@ export function Labels() {
         {points.map((_, i) => <circle key={i} data-measure-dot className="measure" r="5" cx="-50" />)}
       </svg>
       {shown.map(f => (
-        <button key={f.id} data-label={f.id} className={f.id === selected ? 'on' : ''} tabIndex={-1} onClick={() => select(f.id)}>
-          {byId[f.id]!.label.replace('CN VII', 'CN\u00a0VII')}
+        <button key={f.id} data-label={f.id} className={f.id === selected ? 'on' : ''} tabIndex={-1} onClick={() => (answerWith ?? select)(f.id)}>
+          {(tags?.[f.id] ?? byId[f.id]!.label).replace('CN VII', 'CN\u00a0VII')}
         </button>
       ))}
       {points.length === 2 && <output data-measure>{distance(points[0]!, points[1]!).toFixed(1)} mm</output>}

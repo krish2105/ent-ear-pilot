@@ -26,3 +26,13 @@ test('without WebGL the lessons still show text, photographs and drawings', asyn
   await expect(page.getByText('Schematic, not to scale')).toBeVisible()
   await expect(about(page)).toContainText('Draft, needs faculty review')
 })
+
+test('without WebGL the questions work and the spotters are not offered', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Quiz', exact: true }).click()
+  await expect(page.getByText('The spotters need 3D')).toBeVisible()
+  await expect(page.getByRole('button', { name: /^(Name this|Find the) structure/ })).toHaveCount(0)
+  await page.getByRole('button', { name: /^Anatomy and hearing/ }).click()
+  await page.locator('[data-option]').first().click()
+  await expect(page.getByRole('status').filter({ hasText: 'Draft, needs faculty review' })).toBeVisible()
+})

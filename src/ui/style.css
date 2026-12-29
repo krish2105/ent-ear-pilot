@@ -183,6 +183,39 @@ button:disabled { color: var(--muted); cursor: default; opacity: .6 }
   .learning .list { width: 300px }
 }
 
+/* Quiz: the question left, the model or a photograph right */
+.explorer.quizzing { grid-template-columns: 420px 1fr }
+.quizzing .list { grid-area: 1 / 1 / 3 / 2; width: 380px }
+.quiz h1.ask, .quiz h1.score { font-size: 1.95rem; line-height: 1.12; font-weight: 620; font-stretch: 84%; margin: 4px 0 14px; text-wrap: balance }
+.quiz h1.score { font-size: 3rem }
+.quiz h1:focus { outline: none }
+.quiz .scroll { flex: 0 1 auto }
+.quiz .pick strong { font-weight: 620 }
+.options { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 7px }
+.options button { width: 100%; text-align: left; padding: 10px 13px; background: var(--panel); border: 1px solid var(--edge); border-radius: 4px; display: flex; gap: 12px; justify-content: space-between; align-items: baseline }
+.options button:hover:enabled { border-color: var(--accent); color: var(--accent) }
+.options button:disabled { opacity: 1; color: var(--muted) }
+.options button.good { border-color: var(--accent); color: var(--ink); box-shadow: inset 4px 0 var(--accent) }
+.options button.bad { border-color: var(--warn); color: var(--ink); box-shadow: inset 4px 0 var(--warn) }
+.options .mark { font-size: .87rem; white-space: nowrap }
+.options .good .mark { color: var(--accent) } .options .bad .mark { color: var(--warn) }
+.options.letters { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)) }
+.options.letters button { justify-content: center; font-weight: 650 }
+.quiz .verdict { font-weight: 650; font-size: 1.1rem; margin-bottom: 4px }
+.quiz .why { font: 16px/1.5 'Literata Variable', Georgia, serif; margin-bottom: 8px }
+.quiz .actions { margin-top: 12px }
+.quiz .actions .main { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 650 }
+.quiz .actions .main:hover { color: var(--on-accent) !important; filter: brightness(1.08) }
+.quiz .practice { margin-top: 16px; color: var(--warn) }
+.quiz .results, .quiz .again { list-style: none; padding: 0; margin: 4px 0 }
+.quiz .again li { padding: 9px 0; border-top: 1px solid var(--line) }
+.quiz .again button { padding: 0; margin-top: 2px; text-decoration: underline; text-underline-offset: 4px; color: var(--accent) }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (max-width: 1340px) and (min-width: 760px) {
+  .explorer.quizzing { grid-template-columns: 370px 1fr }
+  .quizzing .list { width: 340px }
+}
+
 /* No 3D: list and text side by side */
 .text-only { overflow-y: auto }
 .explorer.text-only { grid-template: auto minmax(0, 1fr) / 270px minmax(0, 620px) 1fr }
@@ -194,6 +227,8 @@ button:disabled { color: var(--muted); cursor: default; opacity: .6 }
 @media (min-width: 760px) {
   .explorer.text-only.learning { grid-template: auto auto 1fr / 330px minmax(0, 660px) 1fr }
   .text-only.learning .list { grid-area: 1 / 1 / 4 / 2; width: 300px }
+  .explorer.text-only.quizzing { grid-template: auto auto 1fr / 440px minmax(0, 560px) 1fr }
+  .text-only.quizzing .list { grid-area: 1 / 1 / 4 / 2; width: 400px }
   .text-only .aside.two { width: 100%; grid-template-columns: 1fr 1fr }
 }
 
@@ -231,7 +266,9 @@ button:disabled { color: var(--muted); cursor: default; opacity: .6 }
   .text-only .no-stage { padding: 0 16px }
   .aside { order: 1; width: auto; place-self: auto; margin: 0; padding: 12px 16px }
   .photo img, .two .photo img { width: min(78vw, 330px) }
-  .explorer.learning .list { width: auto }
+  .explorer.learning .list, .explorer.quizzing .list { width: auto }
+  .options.letters, .wide-only { display: none }
+  .links { font-size: .8rem; white-space: nowrap }
 }
 
 /* Sources page */

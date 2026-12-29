@@ -1,13 +1,610 @@
 {
-  "comment": "Original draft MCQs. All need faculty review. answer is the index in options, counted from 0. Shuffle options in the app.",
-  "questions": [
-    {"id": "Q1", "nmc_codes": ["AN40.2"], "source_ids": ["S5"], "review_status": "draft_needs_faculty_review", "question": "Which ossicle is attached to the tympanic membrane?", "options": ["Malleus", "Incus", "Stapes", "None of the ossicles"], "answer": 0, "explanation": "The malleus is attached to the eardrum. The incus links the malleus to the stapes."},
-    {"id": "Q2", "nmc_codes": ["AN40.2"], "source_ids": ["S6"], "review_status": "draft_needs_faculty_review", "question": "The chorda tympani passes between which two structures in the middle ear?", "options": ["Stapes and oval window", "Malleus and incus", "Incus and stapes", "Scala vestibuli and scala tympani"], "answer": 1, "explanation": "It runs between the malleus and the incus, which puts it at risk in ear surgery."},
-    {"id": "Q3", "nmc_codes": ["AN40.2"], "source_ids": ["S6"], "review_status": "draft_needs_faculty_review", "question": "Which nerve supplies the stapedius muscle?", "options": ["Mandibular nerve", "Cochlear nerve", "Facial nerve", "Vagus nerve"], "answer": 2, "explanation": "The stapedius is supplied by a branch of the facial nerve. The tensor tympani is supplied by the mandibular nerve."},
-    {"id": "Q4", "nmc_codes": ["AN40.2"], "source_ids": ["S6"], "review_status": "draft_needs_faculty_review", "question": "What type of joint is the one between malleus and incus?", "options": ["Fibrous joint", "Saddle joint", "Ball and socket joint", "Pivot joint"], "answer": 1, "explanation": "The incudomalleolar joint is described as a saddle joint."},
-    {"id": "Q5", "nmc_codes": ["PY11.4"], "source_ids": ["S5"], "review_status": "draft_needs_faculty_review", "question": "Where along the basilar membrane do high-pitched sounds act most?", "options": ["At the apex", "In the middle turn only", "Equally along its length", "At the base, near the oval window"], "answer": 3, "explanation": "The base is narrow and stiff and responds to high notes. The apex is wide and flexible and responds to low notes."},
-    {"id": "Q6", "nmc_codes": ["PY11.3"], "source_ids": ["S5"], "review_status": "draft_needs_faculty_review", "question": "Which is the correct order for sound conduction?", "options": ["Eardrum, malleus, incus, stapes, oval window", "Eardrum, incus, malleus, stapes, round window", "Eardrum, stapes, incus, malleus, oval window", "Eardrum, malleus, stapes, incus, round window"], "answer": 0, "explanation": "The malleus receives movement from the eardrum. The stapes delivers it to the oval window."},
-    {"id": "Q7", "nmc_codes": ["PY11.3"], "source_ids": ["S5"], "review_status": "draft_needs_faculty_review", "question": "Which cells are the main sensory receptors for hearing?", "options": ["Outer hair cells", "Inner hair cells", "Cells of the tectorial membrane", "Cells of the eardrum"], "answer": 1, "explanation": "Inner hair cells send most of the signal to the brain. Outer hair cells mainly fine-tune the response."},
-    {"id": "Q8", "nmc_codes": ["AN40.3"], "source_ids": ["S5"], "review_status": "draft_needs_faculty_review", "question": "What do the semicircular canals mainly detect?", "options": ["Loudness of sound", "Pitch of sound", "Rotation of the head", "Pressure in the middle ear"], "answer": 2, "explanation": "They respond to changes in head rotation. They are not modelled in this dataset."}
-  ]
+ "comment": "Original draft MCQs. All need faculty review. answer is the index in options, counted from 0. The app shuffles the options. Q9 to Q25 rest only on facts already given, with sources, in the lesson named in each question.",
+ "questions": [
+  {
+   "id": "Q1",
+   "nmc_codes": [
+    "AN40.2"
+   ],
+   "source_ids": [
+    "S5"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "question": "Which ossicle is attached to the tympanic membrane?",
+   "options": [
+    "Malleus",
+    "Incus",
+    "Stapes",
+    "None of the ossicles"
+   ],
+   "answer": 0,
+   "explanation": "The malleus is attached to the eardrum. The incus links the malleus to the stapes.",
+   "topic": "basics",
+   "lesson": {
+    "id": "L1",
+    "step": 2
+   }
+  },
+  {
+   "id": "Q2",
+   "nmc_codes": [
+    "AN40.2"
+   ],
+   "source_ids": [
+    "S6"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "question": "The chorda tympani passes between which two structures in the middle ear?",
+   "options": [
+    "Stapes and oval window",
+    "Malleus and incus",
+    "Incus and stapes",
+    "Scala vestibuli and scala tympani"
+   ],
+   "answer": 1,
+   "explanation": "It runs between the malleus and the incus, which puts it at risk in ear surgery.",
+   "topic": "basics",
+   "lesson": {
+    "id": "L1",
+    "step": 3
+   }
+  },
+  {
+   "id": "Q3",
+   "nmc_codes": [
+    "AN40.2"
+   ],
+   "source_ids": [
+    "S6"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "question": "Which nerve supplies the stapedius muscle?",
+   "options": [
+    "Mandibular nerve",
+    "Cochlear nerve",
+    "Facial nerve",
+    "Vagus nerve"
+   ],
+   "answer": 2,
+   "explanation": "The stapedius is supplied by a branch of the facial nerve. The tensor tympani is supplied by the mandibular nerve.",
+   "topic": "basics",
+   "lesson": {
+    "id": "L2",
+    "step": 4
+   }
+  },
+  {
+   "id": "Q4",
+   "nmc_codes": [
+    "AN40.2"
+   ],
+   "source_ids": [
+    "S6"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "question": "What type of joint is the one between malleus and incus?",
+   "options": [
+    "Fibrous joint",
+    "Saddle joint",
+    "Ball and socket joint",
+    "Pivot joint"
+   ],
+   "answer": 1,
+   "explanation": "The incudomalleolar joint is described as a saddle joint.",
+   "topic": "basics",
+   "lesson": {
+    "id": "L2",
+    "step": 2
+   }
+  },
+  {
+   "id": "Q5",
+   "nmc_codes": [
+    "PY11.4"
+   ],
+   "source_ids": [
+    "S5"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "question": "Where along the basilar membrane do high-pitched sounds act most?",
+   "options": [
+    "At the apex",
+    "In the middle turn only",
+    "Equally along its length",
+    "At the base, near the oval window"
+   ],
+   "answer": 3,
+   "explanation": "The base is narrow and stiff and responds to high notes. The apex is wide and flexible and responds to low notes.",
+   "topic": "basics",
+   "lesson": {
+    "id": "L5",
+    "step": 6
+   }
+  },
+  {
+   "id": "Q6",
+   "nmc_codes": [
+    "PY11.3"
+   ],
+   "source_ids": [
+    "S5"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "question": "Which is the correct order for sound conduction?",
+   "options": [
+    "Eardrum, malleus, incus, stapes, oval window",
+    "Eardrum, incus, malleus, stapes, round window",
+    "Eardrum, stapes, incus, malleus, oval window",
+    "Eardrum, malleus, stapes, incus, round window"
+   ],
+   "answer": 0,
+   "explanation": "The malleus receives movement from the eardrum. The stapes delivers it to the oval window.",
+   "topic": "basics",
+   "lesson": {
+    "id": "L5",
+    "step": 4
+   }
+  },
+  {
+   "id": "Q7",
+   "nmc_codes": [
+    "PY11.3"
+   ],
+   "source_ids": [
+    "S5"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "question": "Which cells are the main sensory receptors for hearing?",
+   "options": [
+    "Outer hair cells",
+    "Inner hair cells",
+    "Cells of the tectorial membrane",
+    "Cells of the eardrum"
+   ],
+   "answer": 1,
+   "explanation": "Inner hair cells send most of the signal to the brain. Outer hair cells mainly fine-tune the response.",
+   "topic": "basics",
+   "lesson": {
+    "id": "L5",
+    "step": 7
+   }
+  },
+  {
+   "id": "Q8",
+   "nmc_codes": [
+    "AN40.3"
+   ],
+   "source_ids": [
+    "S5"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "question": "What do the semicircular canals mainly detect?",
+   "options": [
+    "Loudness of sound",
+    "Pitch of sound",
+    "Rotation of the head",
+    "Pressure in the middle ear"
+   ],
+   "answer": 2,
+   "explanation": "They respond to changes in head rotation. The data has no separate model of them.",
+   "topic": "basics"
+  },
+  {
+   "id": "Q9",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.2"
+   ],
+   "source_ids": [
+    "S23"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D1",
+    "step": 2
+   },
+   "question": "Which sign is classic for acute otitis externa?",
+   "options": [
+    "A bulging eardrum",
+    "Pain on moving the pinna or the tragus",
+    "Fluid behind an intact eardrum",
+    "Slow hearing loss without pain"
+   ],
+   "answer": 1,
+   "explanation": "The inflamed canal skin hurts when the pinna or the tragus is moved."
+  },
+  {
+   "id": "Q10",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.2"
+   ],
+   "source_ids": [
+    "S25",
+    "S24"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D1",
+    "step": 4
+   },
+   "question": "An outer ear infection destroys the canal and enters the bone around it. What is this called?",
+   "options": [
+    "Otosclerosis",
+    "Cholesteatoma",
+    "Necrotising otitis externa",
+    "Otitis media with effusion"
+   ],
+   "answer": 2,
+   "explanation": "It arises mainly in older people with diabetes and in people with weak immunity. It can threaten life."
+  },
+  {
+   "id": "Q11",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.3"
+   ],
+   "source_ids": [
+    "S22"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D2",
+    "step": 3
+   },
+   "photo": "aom",
+   "question": "What does this photograph show?",
+   "options": [
+    "A healthy eardrum",
+    "Otitis media with effusion",
+    "An eardrum torn by an injury",
+    "Acute otitis media with a bulging eardrum"
+   ],
+   "answer": 3,
+   "explanation": "Pus fills the middle ear and pushes the eardrum outwards. The bulge is the key sign."
+  },
+  {
+   "id": "Q12",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.3"
+   ],
+   "source_ids": [
+    "S22"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D2",
+    "step": 4
+   },
+   "question": "How do germs usually reach the middle ear in acute otitis media?",
+   "options": [
+    "Through the Eustachian tube",
+    "Through the oval window",
+    "Along the facial nerve",
+    "Along the chorda tympani"
+   ],
+   "answer": 0,
+   "explanation": "They come from the back of the nose. In infants the tube is shorter, wider and more horizontal."
+  },
+  {
+   "id": "Q13",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.3"
+   ],
+   "source_ids": [
+    "S22"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D2",
+    "step": 6
+   },
+   "question": "Which of these is part of the recommended care in acute otitis media?",
+   "options": [
+    "Decongestants",
+    "Pain relief",
+    "Antihistamines",
+    "Steroids"
+   ],
+   "answer": 1,
+   "explanation": "Pain relief comes first. The other three are not recommended."
+  },
+  {
+   "id": "Q14",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.4"
+   ],
+   "source_ids": [
+    "S22"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D3",
+    "step": 2
+   },
+   "photo": "ome",
+   "question": "What does this photograph show?",
+   "options": [
+    "Acute otitis media with a bulging eardrum",
+    "A large perforation of the eardrum",
+    "Otitis media with effusion",
+    "A healthy eardrum"
+   ],
+   "answer": 2,
+   "explanation": "Clear, straw-coloured fluid lies behind a whole eardrum."
+  },
+  {
+   "id": "Q15",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.4"
+   ],
+   "source_ids": [
+    "S22"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D3",
+    "step": 4
+   },
+   "question": "A child has otitis media with effusion and is not at special risk. What do guidelines advise first?",
+   "options": [
+    "Antihistamines",
+    "Nasal steroids",
+    "Decongestants",
+    "Three months of watchful waiting"
+   ],
+   "answer": 3,
+   "explanation": "Many children recover within months. The three medicines do not work or may cause harm."
+  },
+  {
+   "id": "Q16",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.4"
+   ],
+   "source_ids": [
+    "S22"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D3",
+    "step": 3
+   },
+   "question": "What type of hearing loss does fluid in the middle ear cause?",
+   "options": [
+    "Conductive",
+    "Sensorineural",
+    "Loss from the cochlear nerve",
+    "Loss from the hearing centres of the brain"
+   ],
+   "answer": 0,
+   "explanation": "The middle ear cannot pass the sound on well. The inner ear is not the cause."
+  },
+  {
+   "id": "Q17",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.5"
+   ],
+   "source_ids": [
+    "S26",
+    "S22"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D4",
+    "step": 2
+   },
+   "photo": "csom_small",
+   "question": "What does this photograph show?",
+   "options": [
+    "A healthy eardrum",
+    "A hole in the eardrum",
+    "Fluid behind an intact eardrum",
+    "A bulging eardrum"
+   ],
+   "answer": 1,
+   "explanation": "Through the hole you look into the middle ear. In chronic suppurative otitis media there is also long-lasting inflammation and discharge."
+  },
+  {
+   "id": "Q18",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.6"
+   ],
+   "source_ids": [
+    "S22",
+    "S27"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D4",
+    "step": 6
+   },
+   "question": "What is the first aim of treatment in mucosal chronic suppurative otitis media?",
+   "options": [
+    "Removal of the stapes",
+    "Removal of the incus",
+    "A dry ear",
+    "Closing the Eustachian tube"
+   ],
+   "answer": 2,
+   "explanation": "Cleaning and antibiotic drops come first. The hole can be closed later by tympanoplasty."
+  },
+  {
+   "id": "Q19",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.7"
+   ],
+   "source_ids": [
+    "S28"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D5",
+    "step": 1
+   },
+   "question": "What is a cholesteatoma?",
+   "options": [
+    "A cancer of the eardrum",
+    "New bone around the stapes",
+    "Clear fluid behind the eardrum",
+    "Keratinising skin growing in the middle ear"
+   ],
+   "answer": 3,
+   "explanation": "It is a keratinising squamous epithelium in a place where it does not belong. It is not a cancer."
+  },
+  {
+   "id": "Q20",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.7"
+   ],
+   "source_ids": [
+    "S28"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D5",
+    "step": 3
+   },
+   "photo": "chole_large",
+   "question": "The white mass in this photograph is keratin. Which disease fits?",
+   "options": [
+    "Cholesteatoma",
+    "Otitis media with effusion",
+    "Otosclerosis",
+    "Otitis externa"
+   ],
+   "answer": 0,
+   "explanation": "The cholesteatoma makes keratin, which is dead skin. Most of this eardrum is gone."
+  },
+  {
+   "id": "Q21",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.8"
+   ],
+   "source_ids": [
+    "S28"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D5",
+    "step": 6
+   },
+   "question": "What is the main treatment of a cholesteatoma?",
+   "options": [
+    "Antibiotics by mouth",
+    "Surgery",
+    "Watchful waiting",
+    "A hearing aid"
+   ],
+   "answer": 1,
+   "explanation": "The aim is to remove all of the disease. It often comes back, so follow-up is long."
+  },
+  {
+   "id": "Q22",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.13"
+   ],
+   "source_ids": [
+    "S29",
+    "S30"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D6",
+    "step": 2
+   },
+   "question": "Which structure becomes fixed in otosclerosis?",
+   "options": [
+    "Malleus",
+    "Incus",
+    "Stapes",
+    "Tympanic membrane"
+   ],
+   "answer": 2,
+   "explanation": "Disordered new bone near the oval window holds the footplate of the stapes."
+  },
+  {
+   "id": "Q23",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.13"
+   ],
+   "source_ids": [
+    "S29",
+    "S35"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D6",
+    "step": 2
+   },
+   "question": "A conductive hearing loss grows slowly behind an intact, normal eardrum. Which disease fits best?",
+   "options": [
+    "Chronic suppurative otitis media",
+    "Acute otitis media",
+    "Otitis externa",
+    "Otosclerosis"
+   ],
+   "answer": 3,
+   "explanation": "The stapes no longer passes the movement on. The other three change the eardrum or the canal."
+  },
+  {
+   "id": "Q24",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.16"
+   ],
+   "source_ids": [
+    "S31"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D7",
+    "step": 3
+   },
+   "question": "One side of the face is weak, but the forehead still moves. What does this point to?",
+   "options": [
+    "A cause in the brain",
+    "Bell's palsy",
+    "A cholesteatoma",
+    "A middle ear infection"
+   ],
+   "answer": 0,
+   "explanation": "The forehead still moves when the cause is in the brain, such as a stroke. Damage to the nerve itself weakens the forehead too."
+  },
+  {
+   "id": "Q25",
+   "topic": "disease",
+   "nmc_codes": [
+    "EN4.16"
+   ],
+   "source_ids": [
+    "S31"
+   ],
+   "review_status": "draft_needs_faculty_review",
+   "lesson": {
+    "id": "D7",
+    "step": 3
+   },
+   "question": "When is a facial palsy called Bell's palsy?",
+   "options": [
+    "When a cholesteatoma is the cause",
+    "When no cause is found",
+    "When a stroke is the cause",
+    "When ear surgery is the cause"
+   ],
+   "answer": 1,
+   "explanation": "Bell's palsy is a diagnosis for cases where the search for a cause finds nothing."
+  }
+ ]
 }

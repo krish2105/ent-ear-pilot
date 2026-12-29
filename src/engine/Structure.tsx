@@ -105,7 +105,7 @@ function Model({ id, url }: { id: string; url: string }) {
     event.stopPropagation()
     if (!solid) return
     if (state.measuring) state.addPoint(solid.point.toArray())
-    else state.select(solid.object.userData.id as string)
+    else (state.answerWith ?? state.select)(solid.object.userData.id as string)
   }
 
   const plain = study || NO_SPECIMEN_COLOUR.has(id)

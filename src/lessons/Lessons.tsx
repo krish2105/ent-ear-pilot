@@ -83,19 +83,21 @@ export function StepText({ textOnly }: { textOnly?: boolean }) {
   )
 }
 
-function Picture({ photo }: { photo: Photo }) {
+/** In a quiz, `secret` keeps back every word that would give the answer away. The author and the licence stay. */
+export function Picture({ photo, secret }: { photo: Photo; secret?: boolean }) {
   const large = useRef<HTMLDialogElement>(null)
-  const src = `${import.meta.env.BASE_URL}photos/${photo.file}`, alt = `Photograph: ${photo.title}. ${photo.caption}`
-  const credit = <span className="fine">Photo: <a href={photo.page} target="_blank" rel="noreferrer">{photo.author}</a>,{' '}
+  const src = `${import.meta.env.BASE_URL}photos/${photo.file}`, title = secret ? 'Photograph' : photo.title
+  const caption = secret ? '' : photo.caption, alt = secret ? 'Photograph for this question' : `Photograph: ${title}. ${caption}`
+  const credit = <span className="fine">Photo: {secret ? photo.author : <a href={photo.page} target="_blank" rel="noreferrer">{photo.author}</a>},{' '}
     <a href={photo.licence_url} target="_blank" rel="noreferrer">{photo.licence}</a>, {photo.changes}</span>
   return (
     <figure className={photo.shape}>
-      <button className="photo" aria-label={`Enlarge: ${photo.title}`} onClick={() => large.current?.showModal()}><img src={src} alt={alt} /></button>
-      <figcaption><strong>{photo.title}</strong> {photo.caption}<br />{credit}</figcaption>
-      <dialog ref={large} aria-label={photo.title} onClick={e => { if (e.target === large.current) large.current.close() }}>
+      <button className="photo" aria-label={`Enlarge: ${title}`} onClick={() => large.current?.showModal()}><img src={src} alt={alt} /></button>
+      <figcaption>{!secret && <><strong>{title}</strong> {caption}<br /></>}{credit}</figcaption>
+      <dialog ref={large} aria-label={title} onClick={e => { if (e.target === large.current) large.current.close() }}>
         <div className={photo.shape}>
           <img src={src} alt={alt} />
-          <p><strong>{photo.title}</strong> {photo.caption}<br />{credit}</p>
+          <p>{!secret && <><strong>{title}</strong> {caption}<br /></>}{credit}</p>
           <button onClick={() => large.current?.close()}>Close</button>
         </div>
       </dialog>

@@ -67,7 +67,36 @@ Questions we could not settle:
 ## E. Other text and questions
 The short text shown for each structure is in `data/explanations.draft.json`. Please check these first: the app already shows them, marked as drafts.
 
-Attach a printout of `data/lessons.draft.json` and `data/questions.draft.json` from the app's review page.
+## F. Quiz questions
+The right answer is in bold. Please check that no other option could also be right.
+
+| | Question | Options | Correct | Comment |
+|---|---|---|---|---|
+| Q1 | Which ossicle is attached to the tympanic membrane? | **Malleus**; Incus; Stapes; None of the ossicles | | |
+| Q2 | The chorda tympani passes between which two structures in the middle ear? | Stapes and oval window; **Malleus and incus**; Incus and stapes; Scala vestibuli and scala tympani | | |
+| Q3 | Which nerve supplies the stapedius muscle? | Mandibular nerve; Cochlear nerve; **Facial nerve**; Vagus nerve | | |
+| Q4 | What type of joint is the one between malleus and incus? | Fibrous joint; **Saddle joint**; Ball and socket joint; Pivot joint | | |
+| Q5 | Where along the basilar membrane do high-pitched sounds act most? | At the apex; In the middle turn only; Equally along its length; **At the base, near the oval window** | | |
+| Q6 | Which is the correct order for sound conduction? | **Eardrum, malleus, incus, stapes, oval window**; Eardrum, incus, malleus, stapes, round window; Eardrum, stapes, incus, malleus, oval window; Eardrum, malleus, stapes, incus, round window | | |
+| Q7 | Which cells are the main sensory receptors for hearing? | Outer hair cells; **Inner hair cells**; Cells of the tectorial membrane; Cells of the eardrum | | |
+| Q8 | What do the semicircular canals mainly detect? | Loudness of sound; Pitch of sound; **Rotation of the head**; Pressure in the middle ear | | |
+| Q9 | Which sign is classic for acute otitis externa? | A bulging eardrum; **Pain on moving the pinna or the tragus**; Fluid behind an intact eardrum; Slow hearing loss without pain | | |
+| Q10 | An outer ear infection destroys the canal and enters the bone around it. What is this called? | Otosclerosis; Cholesteatoma; **Necrotising otitis externa**; Otitis media with effusion | | |
+| Q11 | What does this photograph show? (photograph `aom`) | A healthy eardrum; Otitis media with effusion; An eardrum torn by an injury; **Acute otitis media with a bulging eardrum** | | |
+| Q12 | How do germs usually reach the middle ear in acute otitis media? | **Through the Eustachian tube**; Through the oval window; Along the facial nerve; Along the chorda tympani | | |
+| Q13 | Which of these is part of the recommended care in acute otitis media? | Decongestants; **Pain relief**; Antihistamines; Steroids | | |
+| Q14 | What does this photograph show? (photograph `ome`) | Acute otitis media with a bulging eardrum; A large perforation of the eardrum; **Otitis media with effusion**; A healthy eardrum | | |
+| Q15 | A child has otitis media with effusion and is not at special risk. What do guidelines advise first? | Antihistamines; Nasal steroids; Decongestants; **Three months of watchful waiting** | | |
+| Q16 | What type of hearing loss does fluid in the middle ear cause? | **Conductive**; Sensorineural; Loss from the cochlear nerve; Loss from the hearing centres of the brain | | |
+| Q17 | What does this photograph show? (photograph `csom_small`) | A healthy eardrum; **A hole in the eardrum**; Fluid behind an intact eardrum; A bulging eardrum | | |
+| Q18 | What is the first aim of treatment in mucosal chronic suppurative otitis media? | Removal of the stapes; Removal of the incus; **A dry ear**; Closing the Eustachian tube | | |
+| Q19 | What is a cholesteatoma? | A cancer of the eardrum; New bone around the stapes; Clear fluid behind the eardrum; **Keratinising skin growing in the middle ear** | | |
+| Q20 | The white mass in this photograph is keratin. Which disease fits? (photograph `chole_large`) | **Cholesteatoma**; Otitis media with effusion; Otosclerosis; Otitis externa | | |
+| Q21 | What is the main treatment of a cholesteatoma? | Antibiotics by mouth; **Surgery**; Watchful waiting; A hearing aid | | |
+| Q22 | Which structure becomes fixed in otosclerosis? | Malleus; Incus; **Stapes**; Tympanic membrane | | |
+| Q23 | A conductive hearing loss grows slowly behind an intact, normal eardrum. Which disease fits best? | Chronic suppurative otitis media; Acute otitis media; Otitis externa; **Otosclerosis** | | |
+| Q24 | One side of the face is weak, but the forehead still moves. What does this point to? | **A cause in the brain**; Bell's palsy; A cholesteatoma; A middle ear infection | | |
+| Q25 | When is a facial palsy called Bell's palsy? | When a cholesteatoma is the cause; **When no cause is found**; When a stroke is the cause; When ear surgery is the cause | | |
 
 ## Decision
 - [ ] Approved for a demonstration only

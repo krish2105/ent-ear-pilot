@@ -32,7 +32,16 @@ const start = () => ({
   moving: false,
 })
 
-export type State = ReturnType<typeof start> & {
+const noQuiz = () => ({
+  quiz: false,
+  tags: null as Record<string, string> | null,           // in a quiz: the only labels shown, so that no name is given away
+  answerWith: null as ((id: string) => void) | null,     // in a quiz: a picked part is an answer, not a selection
+  again: null as (() => void) | null,                    // in a quiz: puts the question back on the stage
+})
+/** What a quiz question shows. `clear` stands out from the faint rest, `also` adds to the usual parts. */
+type Scene = { clear?: string[]; also?: string[]; selected?: string | null; tags: Record<string, string>; answerWith?: (id: string) => void }
+
+export type State = ReturnType<typeof start> & ReturnType<typeof noQuiz> & {
   theme: Theme
   look: Look
   classroom: boolean
@@ -59,6 +68,8 @@ export type State = ReturnType<typeof start> & {
   openLesson: (id: string | null) => void
   toStep: (at: number) => void
   setMoving: (on: boolean) => void
+  setQuiz: (on: boolean) => void
+  present: (scene: Scene) => void
   reset: () => void
 }
 
@@ -67,7 +78,7 @@ export const hasModel = (id: string | null): id is string => !!id && byId[id]?.s
 export const stepOf = (s: Pick<State, 'lesson' | 'at'>): Step | null => (s.lesson && lessonById[s.lesson]?.steps[s.at]) || null
 
 /** What the model shows for a step: its own structures clearly, the usual ones faintly around them. */
-function sceneOf(step: Step) {
+function sceneOf(step: Pick<Step, 'structures' | 'see_through'>) {
   const usual = startVisible()
   const context = available.map(a => a.id).filter(id => usual[id] && !step.structures.includes(id))
   return {
@@ -79,6 +90,7 @@ function sceneOf(step: Step) {
 
 export const useEar = create<State>()((set, get) => ({
   ...start(),
+  ...noQuiz(),
   theme: 'dark',
   look: 'specimen',
   classroom: false,
@@ -125,7 +137,7 @@ export const useEar = create<State>()((set, get) => ({
   setMeasuring: on => set(on ? { measuring: true, points: [], exploded: false, moving: false } : { measuring: false, points: [] }),
   addPoint: point => set(s => ({ points: s.points.length >= 2 ? [point] : [...s.points, point] })),
   setClassroom: on => {
-    if (get().learning) get().setLearning(false)
+    if (get().learning || get().quiz) get().setLearning(false)
     set({ classroom: on, panel: null, measuring: false, points: [] })
     if (on && !hasModel(get().selected)) get().step(1)
   },
@@ -136,12 +148,12 @@ export const useEar = create<State>()((set, get) => ({
     get().goTo({ kind: 'focus', id: next.id })
   },
   setLearning: on => {
-    set({ ...start(), learning: on, lesson: null, at: 0, classroom: false })
+    set({ ...start(), ...noQuiz(), learning: on, lesson: null, at: 0, classroom: false })
     get().goTo({ kind: 'start' })
   },
   openLesson: id => {
     if (id && lessonById[id]) {
-      set({ lesson: id, learning: true, classroom: false, moving: false })
+      set({ ...noQuiz(), lesson: id, learning: true, classroom: false, moving: false })
       return get().toStep(0)
     }
     set({ ...start(), lesson: null, at: 0 })
@@ -153,7 +165,21 @@ export const useEar = create<State>()((set, get) => ({
     if (step) set({ ...start(), ...sceneOf(step), labels: get().labels, moving: get().moving, at })
   },
   setMoving: on => set(on ? { moving: true, exploded: false, measuring: false, points: [] } : { moving: false }),
+  setQuiz: on => {
+    set({ ...start(), ...noQuiz(), quiz: on, learning: false, lesson: null, at: 0, classroom: false })
+    get().goTo({ kind: 'start' })
+  },
+  present: ({ clear, also = [], selected = null, tags, answerWith }) => {
+    const base = start()
+    set({
+      ...base, visible: { ...base.visible, ...Object.fromEntries(also.map(id => [id, true])) },
+      ...clear && sceneOf({ structures: clear }), selected, tags, answerWith: answerWith ?? (() => {}),
+    })
+    get().goTo(clear ? { kind: 'group', ids: clear } : { kind: 'start' })
+  },
   reset: () => {
+    const { again } = get()
+    if (again) return again()
     const { lesson, at } = get(), step = stepOf({ lesson, at })
     if (step) {
       set({ moving: false })

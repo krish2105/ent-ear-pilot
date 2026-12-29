@@ -9,7 +9,7 @@ test('no control on the screen is left out of these tests', async ({ page }) => 
   await button(page, 'Views').click()
   const names = async () => page.locator('button:visible').evaluateAll(all => all
     .filter(b => !b.matches('[data-pick], [data-see], [data-label]')).map(b => b.getAttribute('aria-label') ?? b.textContent!.trim()))
-  expect((await names()).sort()).toEqual(['Classroom', 'Cut', 'Focus', 'Hide', 'Isolate', 'Labels', 'Lessons', 'Light mode', 'Measure', 'Reset',
+  expect((await names()).sort()).toEqual(['Classroom', 'Cut', 'Focus', 'Hide', 'Isolate', 'Labels', 'Lessons', 'Light mode', 'Measure', 'Quiz', 'Reset',
     'See through', 'Specimen', 'Spread apart', 'Study', 'View 1', 'View 2', 'View 3', 'View 4', 'View 5', 'View 6', 'Views'].sort())
 })
 

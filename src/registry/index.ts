@@ -2,6 +2,7 @@
 import { z } from 'zod'
 import explanationsFile from '../../data/explanations.draft.json'
 import lessonsFile from '../../data/lessons.draft.json'
+import questionsFile from '../../data/questions.draft.json'
 import photosFile from '../../data/photos.json'
 import sourcesFile from '../../data/sources.json'
 import structuresFile from '../../data/structures.json'
@@ -17,6 +18,7 @@ const structure = z.object({
   source_id: z.string().nullable(),
   study_colour: z.string().nullable(),
   review: z.string(),
+  no_spotter: z.literal(true).optional(),            // its name is not confirmed, so no quiz may ask for it
 }).refine(s => (s.status === 'available') === !!(s.source_file && s.study_colour), {
   message: 'an available structure needs a file and a colour, and no other may have a file',
 })
@@ -56,6 +58,20 @@ const lesson = z.object({
   steps: z.array(lessonStep).min(1),
 }).refine(l => l.label || !l.steps.some(s => s.motion), { message: 'a lesson with motion needs its label' })
 
+const question = z.object({
+  id: z.string(),
+  topic: z.enum(['disease', 'basics']),
+  nmc_codes: z.array(z.string()).min(1),
+  source_ids: z.array(z.string()).min(1),
+  review_status: review,
+  lesson: z.object({ id: z.string(), step: z.number() }).optional(),   // where the answer is taught
+  photo: z.string().optional(),
+  question: z.string().min(1),
+  options: z.array(z.string().min(1)).length(4),
+  answer: z.int().min(0).max(3),
+  explanation: z.string().min(1),
+}).refine(q => new Set(q.options.map(o => o.trim().toLowerCase())).size === 4, { message: 'two options of a question are the same' })
+
 const lod = z.object({ file: z.string(), triangles: z.number(), bytes: z.number() })
 const manifestShape = z.object({
   scene_unit: z.literal('millimetre'),
@@ -79,11 +95,14 @@ export const explanations = z.record(z.string(), explanation).parse(explanations
 export const sources = z.array(source).parse(sourcesFile.sources)
 export const lessons = z.array(lesson).parse(lessonsFile.lessons)
 export const photos = z.array(photo).parse(photosFile.photos)
+export const questions = z.array(question).parse(questionsFile.questions)
 export const byId = Object.fromEntries(structures.map(s => [s.id, s])) as Record<string, Structure>
 export const sourceById = Object.fromEntries(sources.map(s => [s.id, s]))
 export const photoById = Object.fromEntries(photos.map(p => [p.id, p]))
 export const lessonById = Object.fromEntries(lessons.map(l => [l.id, l]))
 export const available = structures.filter(s => s.status === 'available')
+/** Structures a quiz may ask for: there is a model, and its name is not in doubt. */
+export const spottable = available.filter(s => !s.no_spotter)
 export const missing = structures.filter(s => s.status !== 'available')
 
 for (const s of available) {
@@ -97,6 +116,12 @@ for (const l of lessons) for (const s of l.steps) {
   for (const id of s.see_through ?? []) if (!s.structures.includes(id)) throw new Error(`${at}: ${id} is not in the step`)
   for (const id of s.source_ids) if (!sourceById[id]) throw new Error(`${at}: unknown source ${id}`)
   for (const id of s.photos ?? []) if (!photoById[id]) throw new Error(`${at}: unknown photograph ${id}`)
+}
+
+for (const q of questions) {
+  for (const id of q.source_ids) if (!sourceById[id]) throw new Error(`question ${q.id}: unknown source ${id}`)
+  if (q.photo && !photoById[q.photo]) throw new Error(`question ${q.id}: unknown photograph ${q.photo}`)
+  if (q.lesson && !lessonById[q.lesson.id]?.steps[q.lesson.step - 1]) throw new Error(`question ${q.id}: no such lesson step`)
 }
 
 /** Large structures that would cover the small ones. Shown only on request. */

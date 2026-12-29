@@ -1,7 +1,7 @@
 # Build state
 
 Last updated: 29 December 2026
-Current phase: 3 complete, all 4 exit checks passed. Phase 1 still has one check only partly met (names, needs faculty). Next: Phase 4, after the owner's go-ahead.
+Current phase: 4 complete, all 3 exit checks passed. Phase 1 still has one check only partly met (names, needs faculty). Next: Phase 5, after the owner's go-ahead.
 
 ## Done and tested
 - Setup on macOS: Node 26.10, Python 3.14.7, `npm ci`, 16 of 16 pipeline tests.
@@ -14,7 +14,8 @@ Current phase: 3 complete, all 4 exit checks passed. Phase 1 still has one check
 - The explorer app: dark "Theatre stage" and light mode, specimen and study look, list with search, labels, focus, isolate, hide, see through, six numbered views, three cuts, measuring in mm, spread apart, classroom mode, phone layout, Sources page.
 - 12 lessons with 54 steps: 7 diseases, the journey of sound, 4 anatomy lessons. 12 photographs of real patients and healthy ears, 10 drawings of our own.
 - Hearing movement on the real scans, computed from their shape. Pitch slider drives only the drawing.
-- Tests: 22 unit, 16 pipeline, 60 browser. All passed. No request leaves the machine.
+- Quiz: two spotters on the real scan (name a marked part, find a named part) and 25 MCQs, 17 of them on the seven diseases, four with photographs. Rounds of up to 10. Wrong answers link to the lesson or the part.
+- Tests: 34 unit, 16 pipeline, 74 browser. All passed. No request leaves the machine.
 - Speed on an Apple M4 Pro, see `TECH_STACK.md`. Not measured on the demo laptop.
 
 ## Found in the data
@@ -28,7 +29,7 @@ Current phase: 3 complete, all 4 exit checks passed. Phase 1 still has one check
 
 ## For later phases
 - Lesson L3 says that the scala vestibuli model may include more than its name. Correct it once faculty settles the name.
-- Hide the dura by default. Add no quiz question on scala vestibuli yet.
+- Scala vestibuli, dura and cochleovestibular nerve have `no_spotter` in `data/structures.json`. Remove it for each one once faculty confirms the name.
 
 ## Choices made in Phase 2
 - "Up" on the screen follows the malleus from handle to head. This is only a viewing choice. It is not a confirmed orientation.
@@ -46,11 +47,18 @@ Current phase: 3 complete, all 4 exit checks passed. Phase 1 still has one check
 - See-through parts are drawn darker in light mode. Before, they shone white and vanished.
 - Photographs are shown as the author describes them. Nothing more was read into them.
 
+## Choices made in Phase 4
+- Only the first answer counts. Escape does not end a round.
+- A photograph in a question shows its author and licence at once, but its title and page link only after the answer, because they give the answer away.
+- The 17 new questions use only facts already given in the lessons, with the same sources.
+- Results hold the quiz, the score and the time. No name. They stay in the browser until cleared.
+- On a phone, "Find the structure" works by pressing the part. The letters are left out, because they cover each other.
+
 ## Not tested
 - Safari, Firefox, Windows, a real phone, a real projector, a screen reader.
 
 ## Not started
-- Quiz, auricle. Diseases not covered yet: Ménière's disease, vertigo, tumours, wax, fungal infection.
+- Auricle. Viva practice and fictional cases from the brief. Diseases not covered yet: Ménière's disease, vertigo, tumours, wax, fungal infection.
 
 ## Decisions by the owner
 | Date | Decision |
@@ -88,3 +96,4 @@ Current phase: 3 complete, all 4 exit checks passed. Phase 1 still has one check
 | 29 Dec 2026 | Ear canal and temporal bone from DELTA.zip | Two more structures, frame and units proved |
 | 29 Dec 2026 | Phase 2: explorer app | `src/`, `tests/`, screenshots |
 | 29 Dec 2026 | Phase 3: lessons, diseases, hearing journey | `src/lessons/`, `public/photos/`, screenshots |
+| 29 Dec 2026 | Phase 4: spotters and MCQs | `src/assessment/`, screenshots |

@@ -53,7 +53,7 @@ export function Tools() {
         <button aria-expanded={s.panel === 'cut'} className={cutting ? 'busy' : ''} onClick={() => open('cut')}>Cut</button>
         <button aria-pressed={s.measuring} onClick={() => s.setMeasuring(!s.measuring)}>Measure</button>
         <button aria-pressed={s.exploded} onClick={() => { s.setExploded(!s.exploded); s.goTo({ kind: 'start' }) }}>Spread apart</button>
-        <button aria-pressed={s.labels} onClick={() => useEar.setState({ labels: !s.labels })}>Labels</button>
+        {!s.quiz && <button aria-pressed={s.labels} onClick={() => useEar.setState({ labels: !s.labels })}>Labels</button>}
         <button onClick={s.reset}>Reset</button>
       </div>
     </div>

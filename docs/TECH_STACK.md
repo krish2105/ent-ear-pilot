@@ -16,7 +16,7 @@ Exact versions are in `package.json` and `package-lock.json`. On 29 December 202
 | 3D Slicer | Needed only if we open the CT volumes | Not needed for Phase 1 |
 
 ## Code layout
-`lessons/` and `assessment/` come in Phase 3 and later.
+`lessons/` came in Phase 3 and `assessment/` in Phase 4.
 ```
 src/
   engine/       canvas, lighting, materials, quality levels

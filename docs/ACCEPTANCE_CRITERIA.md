@@ -33,9 +33,9 @@ Checked on 29 December 2026 in installed Chrome on macOS: `npm run test:e2e`, 33
 - [x] Reduced-motion version works. A still moved position replaces the animation, and two pictures 0.4 s apart were identical
 
 ## Phase 4: assessment
-- [ ] Spotters never ask about an unavailable structure
-- [ ] Scoring tested, including all wrong and all right
-- [ ] Every MCQ has one correct answer, an explanation and a source
+- [x] Spotters never ask about an unavailable structure. 1,000 random rounds checked in `quiz.test.ts`. Scala vestibuli, dura and cochleovestibular nerve are left out too, because their names are not confirmed. A model file that fails to load is not asked for either
+- [x] Scoring tested, including all wrong and all right. All four quizzes in unit tests, the disease questions also on the screen
+- [x] Every MCQ has one correct answer, an explanation and a source. 25 questions checked by test for four different options, one marked answer, explanation and source link. That no other option could also be right was judged by Claude from the sources, and needs faculty
 
 ## Phase 5: demo
 - [ ] Runs with Wi-Fi off, and no request leaves the machine
