@@ -4,12 +4,12 @@ Mark each: passed, failed, or not tested. Add evidence (test name, screenshot pa
 
 ## Phase 1: assets
 Checked on 29 December 2026.
-- [x] Pipeline tests pass on the owner's machine. **Passed:** 11 of 11, macOS, Python 3.14.7
-- [x] Every downloaded file matches its published MD5. **Passed:** 13 of 13, checked again after the build
+- [x] Pipeline tests pass on the owner's machine. **Passed:** 16 of 16, macOS, Python 3.14.7
+- [x] Every downloaded file matches its published checksum. **Passed:** colour set 13 of 13 by MD5. DELTA.zip parts 21 of 21 by the CRC-32 in the archive, because the published MD5 covers only the whole file
 - [ ] Every file was opened and looked at; its name matches what it shows. **Partly:** all opened and rendered. ScalaVestibuli.ply shows more than its name. Dura and cochlear nerve need faculty. Table in `ASSET_PROVENANCE.md`
-- [x] Neighbour gaps are plausible, so the files share one frame. **Passed:** 10 pairs, largest 0.418 mm, `assets/reports/inspection.md`
-- [ ] Units checked against overall size and the source documents. **Partly:** size fits mm. The paper does not state the mesh unit. Keep the measuring tool off until DELTA.zip or the authors confirm
-- [x] Simplified meshes stay inside the deviation limit, and side-by-side renders were compared. **Passed:** medium 0.020 mm at most (limit 0.05), low 0.049 mm at most (limit 0.12), `docs/screenshots/phase1`
+- [x] Neighbour gaps are plausible, so the files share one frame. **Passed:** 12 pairs, largest 0.418 mm, `assets/reports/inspection.md`. Both sets have the same coordinates
+- [x] Units checked against overall size and the source documents. **Passed:** the CT in DELTA.zip is stored at 0.1252 per voxel, and the paper gives 125 micrometres, so 1 unit is 1 mm
+- [x] Simplified meshes stay inside the deviation limit, and side-by-side renders were compared. **Passed:** medium 0.020 mm at most (limit 0.05), low 0.049 mm at most (limit 0.12). The cropped bone has its own limits, see `ASSET_PROVENANCE.md`
 - [x] Original files are unchanged and kept in `assets/source`. **Passed:** MD5 checked after the build
 - [x] Provenance table filled in, side marked unknown unless confirmed. **Passed**
 

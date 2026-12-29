@@ -17,7 +17,7 @@ This is a working register, not legal advice. The college should confirm it befo
 ## Credit text for the Sources page
 > 3D anatomy adapted from "OpenEar color example from Visible Ear Simulator anatomy Delta" by D. M. Sieber, S. A. W. Andersen, M. S. Sørensen and P. T. Mikkelsen, doi.org/10.5281/zenodo.4362584, CC BY 4.0. Meshes were converted, centred and simplified.
 
-When DELTA.zip is used, add:
+DELTA.zip is in use since 29 December 2026, for the ear canal and temporal bone. Add:
 > "The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing" by D. M. Sieber et al., Scientific Data 2019, doi.org/10.1038/sdata.2018.297, CC BY 4.0.
 
 ## If the college wants Dhingra content

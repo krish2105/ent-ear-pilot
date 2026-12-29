@@ -34,7 +34,9 @@ Option 1 answers the reference image. It takes its quality targets only: depth, 
 - `DESIGN_SYSTEM.md` bans gradients. Option 1 needs one exception: the light falloff behind the model.
 
 ## Not possible yet
-The reference image shows an outer ear, ear canal and cut bone. We do not have these. Bone and ear canal need the 14 GB DELTA.zip.
+The reference image also shows an outer ear. We do not have one yet.
+
+Ear canal and cut bone are now in the model set, but these mockups were drawn before that. See `docs/screenshots/phase1/check-bone.jpg`.
 
 ## To check in Phase 2
 Frame rate with shadows, ambient occlusion and soft focus on the demo laptop. Not measured yet. Turn soft focus off first if it is slow.

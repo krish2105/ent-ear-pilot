@@ -11,7 +11,7 @@ Machine-readable list: `data/structures.json`. Fields marked "after download" ar
 | Licence | CC BY 4.0 |
 | Acquisition | Parent dataset: cone beam CT plus micro-slicing |
 | Side | Unknown. Not stated on the record page or in the paper |
-| Units | Millimetres fit the overall size: the malleus measures 8.1 units along its longest side. The paper gives voxels and errors in mm but does not state the unit of the mesh files. Compare with DELTA.zip to settle it |
+| Units | Millimetres. DELTA.zip holds the same meshes with its CT, stored at 0.1252 per voxel. The paper gives 125 micrometre voxels |
 | Mesh resolution, checksum | Table below. All 13 files match the MD5 on the record page. SHA-256 of each mesh is in `public/models/manifest.json` |
 | Colour | Shipped with the data as vertex colour or UV texture. It is post-mortem tissue colour prepared for a simulator. Do not call it living tissue colour. The two UV textures (dura, facial nerve) look painted: they show drawn vessels, and the dura texture has leftover reversed numbers |
 | Review status | Pending |
@@ -45,8 +45,9 @@ Checked by eye on 29 December 2026. Pictures: `docs/screenshots/phase1`. "Matche
 
 ### Open questions from the files
 1. **ScalaVestibuli.ply** has three loops and a chamber beside the stapes. They look like the semicircular canals and the vestibule. The OpenEar paper does not list these as segments, so the name needs faculty confirmation. The mesh is not cut.
-2. **Reversed numbers in Dura.png.** The numbers read backwards in the picture file itself, so our pipeline did not cause it. It could come from the texture template or from a mirrored model. It does not prove either. Compare with DELTA.zip or ask the authors before any left or right claim.
+2. **Reversed numbers in Dura.png.** The numbers read backwards in the picture file itself, so our pipeline did not cause it. It could come from the texture template or from a mirrored model. It does not prove either. The DELTA.zip meshes have the same handedness as the colour set, so nothing was mirrored between the two. Ask the authors before any left or right claim.
 3. **For the side check:** seen from the tip of the cochlea, the channel turns anticlockwise from base to tip in these files. See the third picture in `check-scala-vestibuli.jpg`. A reviewer can use this.
+4. **More for the side check:** seen from outside along the ear canal, with the malleus head up, the carotid lies to the right and the facial nerve to the left (`check-canal.jpg`). If the carotid is in front, this fits a **right** ear. That holds only if the published data is not mirrored, which the meshes alone cannot show. Side stays unverified.
 
 ## Dataset B: same specimen, full archive
 | Field | Value |
@@ -56,9 +57,27 @@ Checked by eye on 29 December 2026. Pictures: `docs/screenshots/phase1`. "Matche
 | Licence | CC BY 4.0 |
 | Needed for | Temporal bone, external auditory canal, sigmoid sinus, registered CT |
 | Published accuracy | Across specimens: mean geometric error 0.034 to 0.090 mm, maximum 0.288 to 0.951 mm |
-| Status | Not downloaded. Needs the owner's yes |
+| Status | Owner said yes on 29 December 2026. We copied the 21 files we need, 52 MB, straight out of the archive: `07_3D_Models`, `06_Segmentation` and the transforms. The rest is mostly raw slice photographs (18.8 GB unpacked) |
+| Checks | Every copied file matches the CRC-32 stored in the archive. The published MD5 covers the whole 14 GB file, so it was **not** checked |
 
-Before combining A and B, compare the ossicles in both. If they are not in the same frame, solve one rigid transform for the whole set, record the matrix and the residual here, and never fit structures one by one.
+### Same frame as the colour set: yes
+All 11 structures sit at the same coordinates in both sets. No transform is needed, and none is applied. A free rigid fit on the ossicles came out as almost no movement (0.02 mm). After it, the largest distance between the two versions was 0.003 mm for the ossicles and 0.065 mm for the dura.
+
+### Names in this set
+- `11_Sinus_Dura`: dura and sigmoid sinus are one segment. We have no separate sinus.
+- `08_Cochleovestibular Nerve`: the same mesh as CochlearNerve in the colour set. We use this fuller name.
+- `02_Scala Vestibuli`: the same mesh with three loops. The source does not name the canals here either.
+- `External_Auditory_Canal` is a solid cast of the canal space, not its wall.
+
+### What we did to the two new meshes
+| Structure | Source triangles | Medium | Change |
+|---|---|---|---|
+| external_auditory_canal | 55526 | 27446 (0.005 mm at most) | 16 loose specks dropped, together 0.014 mm³ |
+| temporal_bone | 3329230 | 123592 (mean 0.009 mm) | Cropped to a box 2 mm around the ear structures. The flat sides are our cut |
+
+- The bone file had 68 triangles stored twice and 3,224 facing inwards. Turning them moves nothing. One tangled spot, 0.076 mm wide, was rejoined with its own points.
+- Simplified bone never adds surface more than 0.05 mm from the source (medium). The other way, 0.01% of the sampled source surface is more than 0.2 mm from the result, 0.66 mm at most: zero-thickness films and very small air cells close.
+- Neither file has colour. The app must not call their colour real.
 
 ## Dataset C: auricle
 | Field | Value |
@@ -79,3 +98,5 @@ Scala media, basilar membrane, round window membrane, stapedius, tensor tympani,
 | 29 Dec 2026 | Inspect | trimesh 5.2.6, Python 3.14.7 | 11 meshes closed, one piece each. All 10 neighbour gaps 0.42 mm or less, so one shared frame |
 | 29 Dec 2026 | Build GLB | trimesh, fast-simplification | 33 files. High 5.20 MB, medium 3.51 MB, low 2.74 MB. One shared shift, no rotation, no mirror. Simplified meshes stay closed. Dura and facial nerve keep all triangles, only their texture gets smaller |
 | 29 Dec 2026 | Compare | `pipeline/review/render.mjs`, Three.js 0.187, Chrome | Medium looks the same as the original at normal distance. Low shows flat facets on ossicles when very close |
+| 29 Dec 2026 | DELTA.zip | `download_assets.py delta-models` | 21 files, 52 MB, CRC-32 correct |
+| 29 Dec 2026 | Add canal and bone | manifold3d 4.0.0 (Apache 2.0) for the crop | Now 39 GLB files. High / medium / low: 13.49 / 7.16 / 5.39 MB. The earlier 33 GLB files did not change by a single byte |

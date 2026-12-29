@@ -11,7 +11,7 @@ Exact versions are in `package.json` and `package-lock.json`. On 29 December 202
 | Data checks | Zod | Bad registry or lesson data fails at start-up, not in class |
 | Effects | N8AO ambient occlusion, tone mapping | Depth cue only. No bloom |
 | Tests | Vitest, Playwright, axe | Logic, real clicks, accessibility |
-| Assets | Python with trimesh and fast-simplification. glTF Transform with Meshopt only if size becomes a problem | Repeatable and measurable |
+| Assets | Python with trimesh, fast-simplification, and manifold3d for the bone crop. glTF Transform with Meshopt only if size becomes a problem | Repeatable and measurable |
 | Blender | Optional, for UV or normal-map baking | Not needed for Phase 1 |
 | 3D Slicer | Needed only if we open the CT volumes | Not needed for Phase 1 |
 
@@ -42,7 +42,7 @@ Rules: `engine` never imports lessons. Lessons refer to structures by ID only. E
 | Target | Value |
 |---|---|
 | First view of the model on local network | Under 3 s |
-| Total model download, Delta colour set, medium detail | Under 8 MB. **Measured 3.51 MB** |
+| Total model download, Delta colour set, medium detail | Under 8 MB. **Measured 7.16 MB**, of which the bone is 2.99 MB |
 | Orbit on the demo laptop | 60 fps |
 | Orbit on a mid-range phone | 30 fps |
 
