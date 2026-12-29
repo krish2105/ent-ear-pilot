@@ -103,12 +103,17 @@ def test_deviation_measures_a_known_offset():
     assert surface_deviation(a, b, samples=2000)["mean_mm"] == pytest.approx(0.1, abs=0.005)
 
 
-@pytest.mark.parametrize("ending", ["good", "corrupt"])
+@pytest.mark.parametrize("ending", ["good", "corrupt", "dropped"])
 def test_download_resumes_and_verifies(tmp_path, ending):
-    """Uses a local stand-in for Zenodo; no internet needed."""
+    """Uses a local stand-in for Zenodo; no internet needed.
+
+    "dropped": the server cuts the connection halfway once, as Zenodo did on
+    29 Dec 2026. The script must carry on from the partial file by itself.
+    """
     import os
     payload = b"x" * 300_000 + b"end"
-    listed = hashlib.md5(payload if ending == "good" else b"other").hexdigest()
+    listed = hashlib.md5(b"other" if ending == "corrupt" else payload).hexdigest()
+    starts = []
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -119,8 +124,15 @@ def test_download_resumes_and_verifies(tmp_path, ending):
                 self.send_response(200)
             else:
                 start = int(self.headers.get("Range", "bytes=0-")[6:-1])
+                starts.append(start)
                 body = payload[start:]
                 self.send_response(206 if start else 200)
+                if ending == "dropped" and len(starts) == 1:
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body[:150_000])
+                    self.close_connection = True
+                    return
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -139,9 +151,11 @@ def test_download_resumes_and_verifies(tmp_path, ending):
     result = run("download_assets.py", "delta-colour", "--out", tmp_path, env=env)
     server.shutdown()
     target = folder / "Malleus.ply"
-    if ending == "good":
+    if ending != "corrupt":
         assert result.returncode == 0, result.stdout + result.stderr
         assert target.read_bytes() == payload
+        assert starts[0] == 1000
+        assert len(starts) == (2 if ending == "dropped" else 1)
     else:
         assert result.returncode != 0
         assert not target.exists()

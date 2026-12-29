@@ -15,6 +15,8 @@ import hashlib
 import os
 import shutil
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -22,6 +24,9 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 API = os.environ.get("ZENODO_API", "https://zenodo.org/api/records")
 LARGE = 500 * 1024 * 1024
+WORKERS = 4                 # small, to stay polite to Zenodo
+ATTEMPTS = 5
+TIMEOUT = (10, 20)          # seconds to connect, seconds without any data
 
 DATASETS = {
     # record id, files to take (None = all), checksums read from the public page
@@ -64,22 +69,37 @@ def list_files(name: str) -> list[dict]:
     return files
 
 
+def stream(item: dict, partial: Path) -> None:
+    """Append what is still missing to the partial file."""
+    done = partial.stat().st_size if partial.exists() else 0
+    if done >= item["size"]:
+        return
+    headers = {"Range": f"bytes={done}-"} if done else {}
+    with requests.get(item["url"], headers=headers, stream=True, timeout=TIMEOUT) as reply:
+        reply.raise_for_status()
+        mode = "ab" if reply.status_code == 206 else "wb"   # server may ignore Range
+        with partial.open(mode) as handle:
+            for block in reply.iter_content(1 << 16):
+                handle.write(block)
+
+
 def fetch(item: dict, folder: Path) -> None:
-    """Download one file. Resumes a partial file, then verifies its MD5."""
+    """Download one file. Resumes after a stall or a drop, then verifies its MD5."""
     target = folder / item["name"]
     if target.exists() and md5(target) == item["md5"]:
         print(f"  ok (already here)  {item['name']}")
         return
     partial = target.with_name(target.name + ".part")
-    done = partial.stat().st_size if partial.exists() else 0
-    if done < item["size"]:
-        headers = {"Range": f"bytes={done}-"} if done else {}
-        with requests.get(item["url"], headers=headers, stream=True, timeout=60) as reply:
-            reply.raise_for_status()
-            mode = "ab" if reply.status_code == 206 else "wb"   # server may ignore Range
-            with partial.open(mode) as handle:
-                for block in reply.iter_content(1 << 20):
-                    handle.write(block)
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            stream(item, partial)
+            break
+        except requests.RequestException as error:
+            if attempt == ATTEMPTS:
+                raise SystemExit(f"{item['name']}: gave up after {ATTEMPTS} tries "
+                                 f"({type(error).__name__}). Run again to resume.")
+            print(f"  retry {attempt}            {item['name']} ({type(error).__name__})")
+            time.sleep(attempt)
     if md5(partial) != item["md5"]:
         partial.unlink()
         raise SystemExit(f"{item['name']}: checksum mismatch, file removed. Run again.")
@@ -114,8 +134,12 @@ def main() -> int:
     if free < total * 2.5:                      # archive + extracted copy
         print(f"Refused: needs about {total * 2.5 / 1e9:.1f} GB free, has {free / 1e9:.1f} GB.")
         return 2
-    for item in files:
-        fetch(item, folder)
+    with ThreadPoolExecutor(WORKERS) as pool:
+        jobs = [pool.submit(fetch, item, folder) for item in files]
+    failed = [str(job.exception()) for job in jobs if job.exception()]
+    if failed:
+        print("\n".join(failed), file=sys.stderr)
+        return 1
     return 0
 
 
