@@ -3,14 +3,15 @@
 Mark each: passed, failed, or not tested. Add evidence (test name, screenshot path, or measurement).
 
 ## Phase 1: assets
-- [ ] Pipeline tests pass on the owner's machine
-- [ ] Every downloaded file matches its published MD5
-- [ ] Every file was opened and looked at; its name matches what it shows
-- [ ] Neighbour gaps are plausible, so the files share one frame
-- [ ] Units checked against overall size and the source documents
-- [ ] Simplified meshes stay inside the deviation limit, and side-by-side renders were compared
-- [ ] Original files are unchanged and kept in `assets/source`
-- [ ] Provenance table filled in, side marked unknown unless confirmed
+Checked on 29 December 2026.
+- [x] Pipeline tests pass on the owner's machine. **Passed:** 11 of 11, macOS, Python 3.14.7
+- [x] Every downloaded file matches its published MD5. **Passed:** 13 of 13, checked again after the build
+- [ ] Every file was opened and looked at; its name matches what it shows. **Partly:** all opened and rendered. ScalaVestibuli.ply shows more than its name. Dura and cochlear nerve need faculty. Table in `ASSET_PROVENANCE.md`
+- [x] Neighbour gaps are plausible, so the files share one frame. **Passed:** 10 pairs, largest 0.418 mm, `assets/reports/inspection.md`
+- [ ] Units checked against overall size and the source documents. **Partly:** size fits mm. The paper does not state the mesh unit. Keep the measuring tool off until DELTA.zip or the authors confirm
+- [x] Simplified meshes stay inside the deviation limit, and side-by-side renders were compared. **Passed:** medium 0.020 mm at most (limit 0.05), low 0.049 mm at most (limit 0.12), `docs/screenshots/phase1`
+- [x] Original files are unchanged and kept in `assets/source`. **Passed:** MD5 checked after the build
+- [x] Provenance table filled in, side marked unknown unless confirmed. **Passed**
 
 ## Phase 2: explorer
 - [ ] Clicking each available structure selects the right one (automated test for every ID)

@@ -60,6 +60,6 @@ Controls: play, pause, previous, next, and a pitch slider that drives only the 2
 | Clinical Lab | Needs faculty review and licensed disease data (S14, S15 are candidates) |
 | AI Tutor | Needs approved sources first. Then a local, optional retrieval model with citations and structure IDs |
 | Faculty Studio, Student Progress | Need accounts and a server |
-| Semicircular canals, balance | Not in OpenEar. Inspect the SPL atlas first |
+| Semicircular canals, balance | Phase 1 found three loops inside ScalaVestibuli.ply that look like the canals. Wait for faculty to confirm the name |
 
 Do not add empty pages for these. One "Planned" list on the Sources page is enough.

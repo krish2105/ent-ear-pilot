@@ -18,7 +18,7 @@ Current status: **no faculty reviewer named, nothing validated.**
 | Hearing animation | Schematic motion, greatly exaggerated |
 | Exploded view | Displaced educational view |
 | Auricle | Auricle from a different person. Position is illustrative |
-| Realistic mode | Tissue colour from a prepared specimen with illustrative lighting |
+| Realistic mode | Tissue colour from a prepared specimen with illustrative lighting. Colour of dura and facial nerve looks painted |
 
 ## Known risks
 | Risk | What we do |
@@ -27,11 +27,12 @@ Current status: **no faculty reviewer named, nothing validated.**
 | Left and right confused | Block the claim until faculty confirms |
 | Tissue shrinkage | Note it on the facial nerve |
 | Animation read as measurement | Permanent label, no numeric displacement |
-| Missing canals noticed by faculty | Say so first, and explain the plan |
+| Three loops labelled only "scala vestibuli" | Label says "name under review". No quiz question on it until faculty confirms |
 
 ## Questions only faculty can answer
 1. Is this a left or a right ear? Which direction is superior, anterior and lateral?
-2. Does the scala vestibuli mesh include part of the vestibule?
+2. The scala vestibuli mesh shows a chamber and three loops. Are they the vestibule and the semicircular canals, and how should it be labelled?
 3. Which carotid segment is shown?
-4. Does the dura mesh include the sigmoid sinus?
-5. Which values for the middle ear area and lever ratios does the college teach?
+4. Is the dark blue tube on the dura mesh the sigmoid sinus?
+5. What does the cochlear nerve mesh include? It is wide and has a second prong.
+6. Which values for the middle ear area and lever ratios does the college teach?

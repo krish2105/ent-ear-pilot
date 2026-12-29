@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Theatre dark mockup</title>
+<style>
+  @font-face { font-family: Archivo; src: url(/node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2); font-weight: 100 900; font-stretch: 62% 125% }
+  @font-face { font-family: Literata; src: url(/node_modules/@fontsource-variable/literata/files/literata-latin-standard-normal.woff2); font-weight: 200 900 }
+  :root { --stage: #070A0A; --panel: #131A19; --ink: #EDF1EF; --muted: #A9B6B2; --edge: #6B7D78; --accent: #7FD6C3; --warn: #EDB971 }
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1440px; height: 900px; overflow: hidden; position: relative; background: var(--stage); color: var(--ink); font: 15px/1.4 Archivo, sans-serif }
+  #shot, svg { position: absolute; inset: 0; width: 1440px; height: 900px }
+  header { position: absolute; left: 32px; top: 26px; width: 216px }
+  h1 { font-size: 19px; font-weight: 650; margin-bottom: 14px }
+  .search { padding: 8px 10px; border: 1px solid var(--edge); border-radius: 4px; background: var(--panel); color: var(--muted); margin-bottom: 18px }
+  .row { padding: 5px 0 5px 12px; border-left: 2px solid transparent }
+  .row.on { border-color: var(--accent); color: var(--accent); font-weight: 650 }
+  .row.off { color: var(--muted) } .row small { font-size: 13px; float: right }
+  #status { position: absolute; right: 32px; top: 28px; text-align: right; color: var(--warn); font-size: 14px; line-height: 1.55 }
+  #about { position: absolute; left: 32px; bottom: 30px; width: 400px }
+  #about h2 { font-size: 58px; line-height: 1; font-weight: 620; font-stretch: 78%; margin-bottom: 14px }
+  #about p { font: 17px/1.5 Literata, serif; margin-bottom: 10px }
+  #about span { font-size: 14px; color: var(--muted) } #about em { font-style: normal; color: var(--warn) }
+  #tools { position: absolute; right: 32px; bottom: 30px; display: flex; background: var(--panel); border: 1px solid var(--edge); border-radius: 4px }
+  #tools b { font-weight: 500; padding: 10px 14px } #tools b + b { border-left: 1px solid #2B3634 }
+  #tools b.on { background: var(--accent); color: var(--stage); font-weight: 650 }
+  #credit { position: absolute; right: 32px; bottom: 80px; padding: 3px 8px; margin-right: -8px; border-radius: 4px; background: var(--stage); font-size: 13px; color: var(--muted) }
+  .name { position: absolute; transform: translateY(-50%); font-size: 16px; font-weight: 550; font-stretch: 82%; line-height: 1.15; max-width: 130px; text-shadow: 0 0 4px var(--stage), 0 0 4px var(--stage) }
+  .name.on { color: var(--accent); font-size: 20px; font-weight: 700 }
+  path { fill: none; stroke: #C6D0CD; stroke-width: 1 } circle { fill: #fff; stroke: var(--stage); stroke-width: 1.5 }
+  path.on { stroke: var(--accent); stroke-width: 2 } circle.on { fill: var(--accent) }
+</style>
+<img id="shot" alt=""><svg viewBox="0 0 1440 900"></svg><div id="names"></div>
+<header><h1>Ear explorer</h1><div class="search">Find a structure</div><div id="list"></div></header>
+<div id="status">Educational prototype awaiting faculty validation<br>Left or right side not yet confirmed</div>
+<div id="about"><h2></h2><p></p><span>Source: StatPearls, Ear Ossicles. <em>Draft, needs faculty review</em></span></div>
+<div id="credit">Design mockup. OpenEar Delta, CC BY 4.0. Prepared specimen, illustrative lighting</div>
+<div id="tools"><b class="on">Specimen</b><b>Study</b><b>Isolate</b><b>See through</b><b>Cut</b><b>Labels</b><b>Reset</b></div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="./cinematic-mockup.js"></script>
+</html>

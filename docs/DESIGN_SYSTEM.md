@@ -16,6 +16,8 @@ An anatomy plate you can turn, under theatre light. The background is a cool gre
 
 Calculated contrast for ink, muted, accent and warn on `bg` and `panel` is at least 5.1 to 1 in both modes. Text on the accent button: white in light mode (6.4 to 1), `#0E1514` in dark mode (8.9 to 1).
 
+**Dark column under review.** New proposals with screenshots are in `docs/design/DARK_MODE.md`. The dark `line` colour has only 1.6 to 1 contrast on `panel`, so use it for dividers, never for a button or input border.
+
 Structure colours for study mode are in `data/structures.json`. Colour is never the only cue: a selected structure also gets a label and leader line.
 
 ## Type

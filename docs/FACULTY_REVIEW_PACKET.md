@@ -9,9 +9,10 @@ Time needed: please review sections A to C first. Section D can follow.
 |---|---|
 | Left or right ear? | |
 | Are superior, anterior and lateral marked correctly? | |
-| Does the scala vestibuli mesh include part of the vestibule? | |
+| The scala vestibuli mesh shows a chamber and three loops. Are they the vestibule and semicircular canals? Picture: `check-scala-vestibuli.jpg` | |
+| What does the cochlear nerve mesh include? Picture: `compare-cochlear_nerve.jpg` | |
 | Which carotid segment is shown? | |
-| Does the dura mesh include the sigmoid sinus? | |
+| Is the dark blue tube on the dura mesh the sigmoid sinus? Picture: `check-dura.jpg` | |
 
 ## B. Structures
 | Structure | Name correct | Shape acceptable for teaching | Relations correct | Comment |

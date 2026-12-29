@@ -6,7 +6,7 @@ Accessed 29 December 2026 unless stated. "Read" says how much was actually read.
 | ID | Source | Read | Main finding | Limits |
 |---|---|---|---|---|
 | S1 | [OpenEar colour example, Visible Ear Simulator, Delta](https://zenodo.org/record/4362584) | Record page | 13 files, 17.4 MB: eardrum, three ossicles, two scalae, chorda tympani, facial and cochlear nerves, carotid, dura. Vertex colours or UV textures. CC BY 4.0 | No bone, ear canal or CT. Title says Delta; confirm against DELTA.zip |
-| S2 | [OpenEar library](https://zenodo.org/records/1473724) and [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6326113/) | Record page and paper summary | 8 temporal bones from 4 adults. CBCT plus micro-slicing, registered. PLY meshes, NRRD volumes. CC BY 4.0. DELTA.zip 14.0 GB, ZETA.zip 3.9 GB, total 59 GB | Post-mortem tissue, possible shrinkage, segmentation at 0.125 mm, limited fine cochlear detail. Side not stated. No auricle |
+| S2 | [OpenEar library](https://zenodo.org/records/1473724) and [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6326113/) | Record page. Paper read in full on 29 Dec 2026 through PubMed Central | 8 temporal bones from 4 adults. CBCT plus micro-slicing, registered. PLY meshes, NRRD volumes. CC BY 4.0. DELTA.zip 14.0 GB, ZETA.zip 3.9 GB, total 59 GB | Post-mortem tissue, possible shrinkage, segmentation at 0.125 mm, limited fine cochlear detail. Side and mesh unit not stated. Delta: mean error 0.087 mm, maximum 0.627 mm. The paper does not list canals or vestibule as segments. No auricle |
 | S18 | [MED-EL article on OpenEar](https://blog.medel.pro/openear-3d-temporal-bone-model-library/) | Page | Lists the modelled structures | Semicircular canals and vestibule are not on the list |
 | S3 | HUTUBS head meshes, [mirror](https://huggingface.co/datasets/Emulated-Inc/hrtf-from-head-meshes), [paper](https://api-depositonce.tu-berlin.de/server/api/core/bitstreams/f5c05603-a44d-434c-a6ee-effaf5079923/content) | Search extracts | 58 head meshes; ears scanned with an Artec Space Spider. CC BY 4.0. meshes.zip about 149 MB | A different person. Outer surface only |
 | S4 | [SPL Inner Ear Atlas](https://www.openanatomy.org/atlas-pages/atlas-spl-inner-ear.html) | Page | Flat-panel CT at about 140 µm, label maps and 3D models. 3D Slicer licence, section B | Page does not name the structures. Download and inspect before planning on it |
@@ -52,6 +52,15 @@ These are inspiration only. Do not copy interfaces, artwork, text or models.
 |---|---|---|
 | S14 | [Dresden middle ear OCT set](https://www.nature.com/articles/s41597-024-03000-0) | Healthy and diseased ears, segmented, CC BY 4.0 |
 | S15 | [Otoscopy images on Figshare](https://doi.org/10.6084/m9.figshare.11886630) | Reported as CC BY 4.0. Confirm which images the licence covers before use |
+
+## Dark mode
+| ID | Source | Read | Finding |
+|---|---|---|---|
+| D1 | [NN/g review of dark mode studies](https://www.nngroup.com/articles/dark-mode/) | Page | For normal vision, light mode reads better, more so with small text. Dark mode helps some people with cloudy eyes. Let the user choose |
+| D2 | [WCAG 2.2, non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | Page | Controls and needed graphics: at least 3 to 1 |
+| D3 | [Google dark theme codelab](https://codelabs.developers.google.com/codelabs/design-material-darktheme) | Page | Dark grey base, lighter raised surfaces, softer accents, text not pure white |
+
+No study was found that compares dark and light backgrounds in a 3D anatomy viewer. Do not claim that dark mode improves learning.
 
 ## Still to research
 - Read S16.
