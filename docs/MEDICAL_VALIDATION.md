@@ -16,6 +16,9 @@ Current status: **no faculty reviewer named, nothing validated.**
 | Always | Educational prototype awaiting faculty validation |
 | Side not confirmed | Left or right side not yet confirmed |
 | Hearing animation | Schematic motion, greatly exaggerated |
+| Disease lesson | Healthy ear model. The disease is not shown on it. |
+| Drawing | Schematic, not to scale |
+| Management step | General principles for students. No doses, and no advice for a patient. |
 | Exploded view | Displaced educational view |
 | Auricle | Auricle from a different person. Position is illustrative |
 | Realistic mode | Tissue colour from a prepared specimen with illustrative lighting. Colour of dura and facial nerve looks painted |
@@ -27,6 +30,8 @@ Current status: **no faculty reviewer named, nothing validated.**
 | Left and right confused | Block the claim until faculty confirms |
 | Tissue shrinkage | Note it on the facial nerve |
 | Animation read as measurement | Permanent label, no numeric displacement |
+| Management read as advice for a patient | Fixed note on the step, no doses, and a test that looks for them |
+| Photographs of real patients | Openly licensed, no name, no face. Consent is not documented to us, so the college decides |
 | Three loops labelled only "scala vestibuli" | Label says "name under review". No quiz question on it until faculty confirms |
 
 ## Questions only faculty can answer

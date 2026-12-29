@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { loadManifest, type Manifest } from '../registry'
+import { Aside, LessonList, StepText } from '../lessons/Lessons'
+import { lessonById, loadManifest, type Manifest } from '../registry'
 import { hasModel, useEar } from '../state/store'
 import { About } from './About'
 import { Tools } from './Tools'
@@ -18,17 +19,23 @@ function useKeys(on: boolean) {
     if (!on) return
     const press = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || (event.target as HTMLElement).matches('input, textarea, select')) return
+      if (document.querySelector('dialog[open]')) return        // an enlarged photograph has the keyboard
       const s = useEar.getState(), id = s.selected
       if (event.key === 'Escape') {
         if (s.classroom) s.setClassroom(false)
         else if (s.panel) useEar.setState({ panel: null })
         else if (s.measuring) s.setMeasuring(false)
-        else s.select(null)
+        else if (s.selected) s.select(null)
+        else if (s.lesson) s.openLesson(null)
+        else if (s.learning) s.setLearning(false)
       } else if (s.classroom && event.key === 'PageDown') s.step(1)
       else if (s.classroom && event.key === 'PageUp') s.step(-1)
+      else if (s.lesson && event.key === 'PageDown') s.toStep(s.at + 1)
+      else if (s.lesson && event.key === 'PageUp') s.toStep(s.at - 1)
       else if (event.key === 'r') s.reset()
       else if (!hasModel(id)) return
       else if (event.key === 'f') s.goTo({ kind: 'focus', id })
+      else if (s.learning) return                 // a lesson decides what is on the stage
       else if (event.key === 'h') s.toggleVisible(id)
       else if (event.key === 'i') s.toggleIsolate(id)
     }
@@ -38,16 +45,20 @@ function useKeys(on: boolean) {
 }
 
 function Status({ drawing, manifest }: { drawing: boolean; manifest: Manifest | null }) {
-  const { theme, exploded, classroom, setClassroom } = useEar()
+  const { theme, exploded, classroom, setClassroom, learning, setLearning, lesson } = useEar()
+  const open = lesson ? lessonById[lesson]! : null
   return (
     <header className="status" data-area="status">
       <div className="links">
         <button onClick={() => useEar.setState({ theme: theme === 'dark' ? 'light' : 'dark' })}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
+        <button aria-pressed={learning} onClick={() => setLearning(!learning)}>{learning ? 'Leave lessons' : 'Lessons'}</button>
         {drawing && <button aria-pressed={classroom} onClick={() => setClassroom(!classroom)}>{classroom ? 'Leave classroom' : 'Classroom'}</button>}
         <Link to="/sources">Sources</Link>
       </div>
       <p>Educational prototype awaiting faculty validation</p>
       {manifest?.orientation_verified !== true && <p>Left or right side not yet confirmed</p>}
+      {drawing && open?.group === 'disease' && <p className="displaced">Healthy ear model. The disease is not shown on it.</p>}
+      {open?.label && <p className="displaced">{open.label}</p>}
       {exploded && <p className="displaced" role="status">Displaced educational view</p>}
     </header>
   )
@@ -57,7 +68,7 @@ export function Explorer() {
   const [drawable] = useState(canDraw)
   const [manifest, setManifest] = useState<Manifest | null>(null)
   const [trouble, setTrouble] = useState(false)
-  const classroom = useEar(s => s.classroom)
+  const classroom = useEar(s => s.classroom), learning = useEar(s => s.learning)
   const { visible, loaded, failed } = useEar()
   const drawing = drawable && !trouble
   useEffect(() => { if (drawable) loadManifest().then(setManifest, () => setTrouble(true)) }, [drawable])
@@ -65,8 +76,8 @@ export function Explorer() {
   const wanted = Object.keys(visible).filter(id => visible[id]), here = wanted.filter(id => loaded[id] || failed[id]).length
 
   return (
-    <main className={`explorer${classroom ? ' classroom' : ''}${drawing ? '' : ' text-only'}`}>
-      {!classroom && <Tree textOnly={!drawing} />}
+    <main className={`explorer${classroom ? ' classroom' : ''}${learning ? ' learning' : ''}${drawing ? '' : ' text-only'}`}>
+      {learning ? <LessonList textOnly={!drawing} /> : !classroom && <Tree textOnly={!drawing} />}
       {drawing ? <>
         <div className="stage" data-stage tabIndex={0} role="application" aria-roledescription="3D model"
           aria-label="3D model of the ear. Arrow keys turn it, plus and minus zoom. The list and the text hold the same information.">
@@ -80,7 +91,8 @@ export function Explorer() {
           : 'This browser cannot show 3D. The list and the text still work.'}</p>
       )}
       {drawing && !classroom && <Tools />}
-      <About textOnly={!drawing} />
+      {learning ? <StepText textOnly={!drawing} /> : <About textOnly={!drawing} />}
+      {learning && <Aside />}
       <Status drawing={drawing} manifest={manifest} />
     </main>
   )

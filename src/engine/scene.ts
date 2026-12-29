@@ -40,17 +40,16 @@ export function planesFrom(clip: ReturnType<typeof useEar.getState>['clip']): TH
 
 export const isCutAway = (point: THREE.Vector3, planes: THREE.Plane[]) => planes.some(p => p.distanceToPoint(point) < 0)
 
-export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-
 /** The part of the window that no panel covers, in CSS pixels. */
 export function freeArea(width: number, height: number) {
   const edge = (name: string) => document.querySelector(`[data-area="${name}"]`)?.getBoundingClientRect()
   const area = { left: 24, right: width - 24, top: 24, bottom: height - 24 }
-  const list = edge('list'), about = edge('about'), tools = edge('tools'), status = edge('status')
+  const list = edge('list'), about = edge('about'), tools = edge('tools'), status = edge('status'), aside = edge('aside')
   const phone = window.innerWidth < 760
   if (list && !phone) area.left = list.right + 20
   if (!list && about && !phone) area.left = about.right + 20        // classroom: words left, model right
-  if (status) area.top = Math.max(area.top, status.bottom + 12)
+  if (aside && !phone) area.right = aside.left - 20
+  if (status && !(aside && !phone)) area.top = Math.max(area.top, status.bottom + 12)
   if (tools && !phone) area.bottom = Math.min(area.bottom, tools.top - 16)
   return { ...area, phone, leftBottom: about && !phone ? Math.min(area.bottom, about.top - 24) : area.bottom }
 }

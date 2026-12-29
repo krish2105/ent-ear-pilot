@@ -2,9 +2,9 @@ import { OrbitControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef, type ComponentRef } from 'react'
 import * as THREE from 'three'
-import { useEar } from '../state/store'
+import { reducedMotion, useEar } from '../state/store'
 import { clearestView } from './anchors'
-import { boxOf, freeArea, reducedMotion, spread, START_VIEW, VIEWS } from './scene'
+import { boxOf, freeArea, spread, START_VIEW, VIEWS } from './scene'
 
 const GLIDE = 600   // ms
 type Glide = { from: THREE.Vector3; to: THREE.Vector3; fromDir: THREE.Vector3; toDir: THREE.Vector3; fromFar: number; toFar: number; began: number }
@@ -33,7 +33,7 @@ export function CameraRig() {
       size.height / 2 - (area.top + area.bottom) / 2, size.width, size.height)
     lens.updateProjectionMatrix()
     invalidate()
-  }, [lens, size, invalidate, classroom])
+  }, [lens, size, invalidate, classroom, move])
 
   const frame = (box: THREE.Box3, dir: THREE.Vector3, tightness: number, jump: boolean) => {
     const centre = box.getCenter(new THREE.Vector3())
@@ -61,13 +61,18 @@ export function CameraRig() {
     if (request.kind === 'view') frame(all, VIEWS[request.view]!, 1.42, false)
     if (request.kind === 'focus') {
       const box = boxOf([request.id], exploded)
-      if (!box.isEmpty()) frame(box, clearestView(gl, request.id, now, camera.up), 0.62, false)
+      if (!box.isEmpty()) frame(box, clearestView(gl, [request.id], now, camera.up), 0.62, false)
+    }
+    if (request.kind === 'group') {
+      const box = boxOf(request.ids, exploded)
+      // Always judged from the start view, so a step looks the same however one arrives at it.
+      if (!box.isEmpty()) frame(box, clearestView(gl, request.ids, START_VIEW, camera.up), 0.95, false)
     }
   })
 
   // Showing the whole bone, or a single ossicle, changes the size a lot. Step back or closer, same direction.
   useEffect(() => {
-    if (!ready || done.current !== move.serial || !controls.current) return
+    if (!ready || done.current !== move.serial || !controls.current || move.request.kind === 'group') return
     const all = boxOf(shown, exploded)
     if (all.isEmpty()) return
     const ratio = all.getSize(new THREE.Vector3()).length() / 2 / framed.current

@@ -1,7 +1,7 @@
 # Build state
 
 Last updated: 29 December 2026
-Current phase: 2 complete, all 9 exit checks passed. Phase 1 still has one check only partly met (names, needs faculty). Next: Phase 3, after the owner's go-ahead.
+Current phase: 3 complete, all 4 exit checks passed. Phase 1 still has one check only partly met (names, needs faculty). Next: Phase 4, after the owner's go-ahead.
 
 ## Done and tested
 - Setup on macOS: Node 26.10, Python 3.14.7, `npm ci`, 16 of 16 pipeline tests.
@@ -12,7 +12,9 @@ Current phase: 2 complete, all 9 exit checks passed. Phase 1 still has one check
 - Dura and facial nerve now carry their texture inside the GLB. Before, it was dropped.
 - Dark mode research and mockups: `docs/design/DARK_MODE.md`.
 - The explorer app: dark "Theatre stage" and light mode, specimen and study look, list with search, labels, focus, isolate, hide, see through, six numbered views, three cuts, measuring in mm, spread apart, classroom mode, phone layout, Sources page.
-- Tests: 13 unit, 16 pipeline, 33 browser. All passed. No request leaves the machine.
+- 12 lessons with 54 steps: 7 diseases, the journey of sound, 4 anatomy lessons. 12 photographs of real patients and healthy ears, 10 drawings of our own.
+- Hearing movement on the real scans, computed from their shape. Pitch slider drives only the drawing.
+- Tests: 22 unit, 16 pipeline, 60 browser. All passed. No request leaves the machine.
 - Speed on an Apple M4 Pro, see `TECH_STACK.md`. Not measured on the demo laptop.
 
 ## Found in the data
@@ -25,7 +27,7 @@ Current phase: 2 complete, all 9 exit checks passed. Phase 1 still has one check
 - File names against content: scala vestibuli, dura and cochlear nerve need faculty.
 
 ## For later phases
-- Lesson L3 calls the two scala meshes "the upper and lower fluid channels". Correct it once faculty settles the name.
+- Lesson L3 says that the scala vestibuli model may include more than its name. Correct it once faculty settles the name.
 - Hide the dura by default. Add no quiz question on scala vestibuli yet.
 
 ## Choices made in Phase 2
@@ -37,11 +39,18 @@ Current phase: 2 complete, all 9 exit checks passed. Phase 1 still has one check
 - Measuring and spread apart never run together, because distances would be wrong.
 - Structure texts are in `data/explanations.draft.json`. All are drafts.
 
+## Choices made in Phase 3
+- The model is never changed to look diseased. Every disease lesson says that the model is healthy.
+- The hearing movement moves the drum, malleus, incus and stapes away from their scanned places, under a permanent label. The plan asked for this. The turning axis is only for illustration.
+- A step is always seen from the same side, however one arrives at it.
+- See-through parts are drawn darker in light mode. Before, they shone white and vanished.
+- Photographs are shown as the author describes them. Nothing more was read into them.
+
 ## Not tested
 - Safari, Firefox, Windows, a real phone, a real projector, a screen reader.
 
 ## Not started
-- Lessons, hearing journey, quiz, auricle.
+- Quiz, auricle. Diseases not covered yet: Ménière's disease, vertigo, tumours, wax, fungal infection.
 
 ## Decisions by the owner
 | Date | Decision |
@@ -54,17 +63,21 @@ Current phase: 2 complete, all 9 exit checks passed. Phase 1 still has one check
 | 29 Dec 2026 | Yes to using DELTA.zip |
 | 29 Dec 2026 | Wants a new dark design with the quality of the reference image |
 | 29 Dec 2026 | Dark look: option 1, Theatre stage |
+| 29 Dec 2026 | Diseases are the main priority |
+| 29 Dec 2026 | Yes to real photographs from Wikimedia Commons, with credit, also in the public repository |
+| 29 Dec 2026 | Treatment: "All". Built as general principles for each disease, with sources, without doses |
 
 ## Waiting for the owner
 | Item | Needed by |
 |---|---|
 | Name of an ENT or anatomy reviewer | Before student use, ideally before the demo |
+| Is it fine to show photographs of real patients in the college? Consent is not documented to us | Before the demo |
 | Which laptop | Phase 5 |
 | Permission to use the college name and logo | Phase 5 |
 
 ## Research gaps
 - The web otoscopy trial (S16) was not read.
-- S7 and S8 were seen only as search extracts.
+- S7 was seen only as a search extract.
 - Curriculum table needs one human check against the PDF pages.
 
 ## Session log
@@ -74,3 +87,4 @@ Current phase: 2 complete, all 9 exit checks passed. Phase 1 still has one check
 | 29 Dec 2026 | Phase 1: assets, plus dark mode mockups | GLB files, reports, screenshots |
 | 29 Dec 2026 | Ear canal and temporal bone from DELTA.zip | Two more structures, frame and units proved |
 | 29 Dec 2026 | Phase 2: explorer app | `src/`, `tests/`, screenshots |
+| 29 Dec 2026 | Phase 3: lessons, diseases, hearing journey | `src/lessons/`, `public/photos/`, screenshots |

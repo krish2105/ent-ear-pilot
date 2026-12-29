@@ -88,10 +88,10 @@ export function LabelTracker() {
 export function Labels() {
   const { found, serial } = useSurvey()
   const on = useEar(s => s.labels), selected = useEar(s => s.selected), select = useEar(s => s.select)
-  const classroom = useEar(s => s.classroom), visible = useEar(s => s.visible)
+  const classroom = useEar(s => s.classroom), visible = useEar(s => s.visible), context = useEar(s => s.context)
   const points = useEar(s => s.points)
   const phone = window.innerWidth < 760
-  const shown = found.filter(f => visible[f.id] && ((on && !classroom && !phone) || f.id === selected))
+  const shown = found.filter(f => visible[f.id] && !(context.includes(f.id) && f.id !== selected) && ((on && !classroom && !phone) || f.id === selected))
   useLayoutEffect(place)
   return (
     <div className="labels" data-labels data-serial={serial}>

@@ -1,6 +1,8 @@
 // Loads and checks the data files. Bad data stops the app at start-up, not in class.
 import { z } from 'zod'
 import explanationsFile from '../../data/explanations.draft.json'
+import lessonsFile from '../../data/lessons.draft.json'
+import photosFile from '../../data/photos.json'
 import sourcesFile from '../../data/sources.json'
 import structuresFile from '../../data/structures.json'
 
@@ -18,13 +20,41 @@ const structure = z.object({
 }).refine(s => (s.status === 'available') === !!(s.source_file && s.study_colour), {
   message: 'an available structure needs a file and a colour, and no other may have a file',
 })
+const review = z.enum(['draft_needs_faculty_review', 'changes_requested', 'approved'])
 const explanation = z.object({
   text: z.string(),
   source_ids: z.array(z.string()).min(1),
   model_note: z.string().optional(),
-  review_status: z.enum(['draft_needs_faculty_review', 'changes_requested', 'approved']),
+  review_status: review,
 })
 const source = z.object({ id: z.string(), title: z.string(), url: z.url(), licence: z.string(), read: z.string() })
+
+const photo = z.object({
+  id: z.string(), file: z.string(), title: z.string(), caption: z.string(), shape: z.enum(['round', 'plain']),
+  author: z.string().min(1), licence: z.string().regex(/^CC BY/), licence_url: z.url(), page: z.url(), changes: z.string(),
+})
+const DRAWINGS = ['externa', 'aom', 'ome', 'csom', 'chole', 'oto', 'canal', 'cochlea', 'cochlea_pitch', 'haircell'] as const
+const lessonStep = z.object({
+  title: z.string(),
+  structures: z.array(z.string()).min(1),
+  see_through: z.array(z.string()).optional(),       // of the structures above, drawn see-through
+  photos: z.array(z.string()).max(2).optional(),
+  drawing: z.enum(DRAWINGS).optional(),
+  motion: z.literal(true).optional(),
+  source_ids: z.array(z.string()).min(1),
+  text: z.string(),
+}).refine(s => !(s.photos && s.drawing), { message: 'a step shows photographs or a drawing, not both' })
+const lesson = z.object({
+  id: z.string(),
+  group: z.enum(['disease', 'hearing', 'anatomy']),
+  title: z.string(),
+  objective: z.string().min(1),
+  nmc_codes: z.array(z.string()).min(1),
+  further_reading: z.string(),
+  review_status: review,
+  label: z.string().optional(),
+  steps: z.array(lessonStep).min(1),
+}).refine(l => l.label || !l.steps.some(s => s.motion), { message: 'a lesson with motion needs its label' })
 
 const lod = z.object({ file: z.string(), triangles: z.number(), bytes: z.number() })
 const manifestShape = z.object({
@@ -38,19 +68,35 @@ const manifestShape = z.object({
 })
 
 export type Structure = z.infer<typeof structure>
+export type Lesson = z.infer<typeof lesson>
+export type Step = Lesson['steps'][number]
+export type Photo = z.infer<typeof photo>
+export type Drawing = typeof DRAWINGS[number]
 export type Manifest = z.infer<typeof manifestShape>
 
 export const structures = z.array(structure).parse(structuresFile.structures)
 export const explanations = z.record(z.string(), explanation).parse(explanationsFile.explanations)
 export const sources = z.array(source).parse(sourcesFile.sources)
+export const lessons = z.array(lesson).parse(lessonsFile.lessons)
+export const photos = z.array(photo).parse(photosFile.photos)
 export const byId = Object.fromEntries(structures.map(s => [s.id, s])) as Record<string, Structure>
 export const sourceById = Object.fromEntries(sources.map(s => [s.id, s]))
+export const photoById = Object.fromEntries(photos.map(p => [p.id, p]))
+export const lessonById = Object.fromEntries(lessons.map(l => [l.id, l]))
 export const available = structures.filter(s => s.status === 'available')
 export const missing = structures.filter(s => s.status !== 'available')
 
 for (const s of available) {
   if (!explanations[s.id]) throw new Error(`No explanation for ${s.id}`)
   for (const id of explanations[s.id]!.source_ids) if (!sourceById[id]) throw new Error(`Unknown source ${id}`)
+}
+
+for (const l of lessons) for (const s of l.steps) {
+  const at = `lesson ${l.id}, "${s.title}"`
+  for (const id of s.structures) if (byId[id]?.status !== 'available') throw new Error(`${at}: no model for ${id}`)
+  for (const id of s.see_through ?? []) if (!s.structures.includes(id)) throw new Error(`${at}: ${id} is not in the step`)
+  for (const id of s.source_ids) if (!sourceById[id]) throw new Error(`${at}: unknown source ${id}`)
+  for (const id of s.photos ?? []) if (!photoById[id]) throw new Error(`${at}: unknown photograph ${id}`)
 }
 
 /** Large structures that would cover the small ones. Shown only on request. */

@@ -16,7 +16,26 @@ The entries were read from the PDF's extracted text. A person should check the t
 
 "Skill" competencies need supervised practice. The app supports the knowledge part and must not claim to certify a skill.
 
+## Lessons in the app
+Codes were compared with the PDF text on 29 December 2026. The app covers knowledge only.
+
+| Lesson | Codes | Dhingra |
+|---|---|---|
+| D1 Otitis externa | EN4.2, AN40.4 | Chapter 8 |
+| D2 Acute otitis media | EN4.3, AN40.4, AN40.5 | Chapter 10 |
+| D3 Otitis media with effusion (glue ear) | EN4.4, EN4.10, AN40.4 | Chapter 10 |
+| D4 Chronic suppurative otitis media, mucosal type | EN4.5, EN4.6, EN4.8, EN4.10 | Chapters 11 and 12 |
+| D5 Cholesteatoma | EN4.7, EN4.8, EN4.11 | Chapters 11 and 12 |
+| D6 Otosclerosis | EN4.13, EN4.14 | Chapter 13 |
+| D7 Facial nerve palsy | EN4.16, AN40.2 | Chapter 14 |
+| L5 The journey of sound | PY11.3, PY11.4, EN1.1 | Chapter 2 |
+| L1 Finding your way in the middle ear | AN40.2, EN1.1 | Chapter 1 |
+| L2 The ossicles up close | AN40.2 | Chapter 1 |
+| L3 Inside the cochlea | AN40.3, PY11.3 | Chapters 1 and 2 |
+| L4 Important neighbours | AN40.2 | Chapter 1 |
+
 ## Planned for later phases
+Topics that already have a lesson above are only partly covered: tests, audiograms and practical skills are still open.
 | Code | Topic | Core |
 |---|---|---|
 | AN40.4 | Anatomical basis of otitis externa and otitis media | No |
@@ -39,7 +58,11 @@ Chapter titles come from the publisher's contents list. No book content was used
 | 2 Peripheral Receptors and Physiology of Auditory and Vestibular Systems | L5, hearing part |
 | 3 to 5 Audiology, Assessment of Hearing, Hearing Loss | Later |
 | 6 and 7 Vestibular Functions and Disorders | Later. No canal meshes yet |
-| 8 External Ear, 9 Eustachian Tube, 10 Middle Ear | Later |
-| 11 Cholesteatoma and COM, 12 Complications of Suppurative Otitis Media | Later |
+| 8 External Ear | D1 |
+| 9 Eustachian Tube | Later |
+| 10 Middle Ear | D2, D3 |
+| 11 Cholesteatoma and COM, 12 Complications of Suppurative Otitis Media | D4, D5 |
+| 13 Otosclerosis | D6 |
+| 14 Facial Nerve and Its Disorders | D7 |
 
 In the app, show only: "Further reading: Dhingra, 9th edition, Chapter 1".

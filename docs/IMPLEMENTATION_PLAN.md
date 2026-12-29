@@ -42,6 +42,13 @@ Use `data/lessons.draft.json`. Rewrite only with a source.
 
 Controls: play, pause, previous, next, and a pitch slider that drives only the 2D schematic. Movement is exaggerated and labelled. Do not show displacement numbers. Sound is off by default; if added, use generated tones at a safe level.
 
+### Added on 29 December 2026: diseases first
+The owner made diseases the main priority, and approved real photographs and a management step.
+
+- Seven disease lessons: otitis externa, acute otitis media, otitis media with effusion, chronic suppurative otitis media (mucosal), cholesteatoma, otosclerosis, facial nerve palsy.
+- The model always shows a healthy ear, and says so. The disease appears only in photographs of real patients and in labelled drawings.
+- Management is limited to general principles, with sources. No doses, and no advice for a patient.
+
 ## Phase 4: assessment
 - Spotters made from the registry: "Name this structure" and "Find the incus". Only `available` structures.
 - MCQs from `data/questions.draft.json` with explanation and source.

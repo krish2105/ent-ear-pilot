@@ -14,3 +14,15 @@ test('without WebGL the app is a list with text', async ({ page }) => {
     await expect(about(page).getByRole('button')).toHaveCount(0)
   }
 })
+
+test('without WebGL the lessons still show text, photographs and drawings', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Lessons', exact: true }).click()
+  await page.getByRole('button', { name: 'Acute otitis media', exact: true }).click()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.getByRole('complementary').locator('figure > .photo img')).toHaveCount(2)
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.getByText('Schematic, not to scale')).toBeVisible()
+  await expect(about(page)).toContainText('Draft, needs faculty review')
+})

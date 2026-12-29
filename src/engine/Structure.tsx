@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { byId, type Manifest } from '../registry'
 import { useEar } from '../state/store'
+import { bend, MOVED, poseAll } from './motion'
 import { isCutAway, meshes, planesFrom, spread } from './scene'
 
 const SPREAD_CENTRE = new THREE.Vector3(-4.7, -3.6, 5.4)   // centre of the stapes in scene millimetres
@@ -61,11 +62,17 @@ function Model({ id, url }: { id: string; url: string }) {
   const visible = useEar(s => !!s.visible[id])
   const selected = useEar(s => s.selected === id)
   const ghost = useEar(s => !!s.ghost[id]) || id === AIR_SPACE
+  const faint = useEar(s => s.context.includes(id))
+  const drum = id === 'tympanic_membrane'
   const study = useEar(s => s.look === 'study')
+  const paper = useEar(s => s.theme === 'light')
   const clip = useEar(s => s.clip)
   const planes = useMemo(() => planesFrom(clip), [clip])
 
   useLayoutEffect(() => {
+    if (id === 'tympanic_membrane' && !geometry.attributes.pushed) {
+      geometry.setAttribute('pushed', new THREE.BufferAttribute(new Float32Array(geometry.attributes.position!.count), 1))
+    }
     meshes.set(id, mesh.current!)
     useEar.setState(s => ({ loaded: { ...s.loaded, [id]: true } }))
     return () => {
@@ -77,7 +84,16 @@ function Model({ id, url }: { id: string; url: string }) {
   useEffect(() => invalidate())
 
   useFrame(() => {
-    for (const m of [mesh, shell, inside]) m.current?.position.copy(offset).multiplyScalar(spread.value)
+    const pose = MOVED.includes(id) ? poseAll() : null
+    for (const m of [mesh, shell, inside]) {
+      if (!m.current) continue
+      m.current.position.copy(offset).multiplyScalar(spread.value)
+      if (id === 'stapes' && pose) m.current.position.add(pose.stapes)
+      if (id !== 'malleus' && id !== 'incus') continue
+      if (pose) m.current.position.add(pose.block)
+      if (pose) m.current.quaternion.copy(pose.turn)
+      else m.current.quaternion.identity()
+    }
   })
 
   const pick = (event: ThreeEvent<MouseEvent>) => {
@@ -94,25 +110,28 @@ function Model({ id, url }: { id: string; url: string }) {
 
   const plain = study || NO_SPECIMEN_COLOUR.has(id)
   const bone = id === 'temporal_bone'
-  const colour = plain ? byId[id]!.study_colour! : '#ffffff'
+  // On the light stage a see-through part would shine white and vanish, so it is drawn darker and without gloss.
+  const dull = ghost && paper
+  const colour = new THREE.Color(plain ? byId[id]!.study_colour! : '#ffffff').multiplyScalar(dull ? 0.22 : 1)
   return (
     <group visible={visible}>
       <mesh ref={mesh} geometry={geometry} userData={{ id, ghost }} castShadow={!ghost} receiveShadow={!ghost}
         renderOrder={ghost ? 2 : 0} onClick={visible ? pick : undefined}>
         <meshPhysicalMaterial key={`${ghost}-${plain}-${study}`} color={colour} map={plain ? null : map}
           vertexColors={!plain && !!geometry.attributes.color} metalness={0}
-          roughness={study ? 0.85 : bone ? 0.9 : 0.5} clearcoat={study || bone ? 0 : 0.7} clearcoatRoughness={0.24}
-          transparent={ghost} opacity={ghost ? 0.26 : 1} depthWrite={!ghost} clippingPlanes={planes} />
+          roughness={study ? 0.85 : bone ? 0.9 : 0.5} clearcoat={study || bone || dull ? 0 : 0.7} specularIntensity={dull ? 0.15 : 1} clearcoatRoughness={0.24}
+          transparent={ghost} opacity={faint ? 0.1 : ghost ? 0.26 : 1} depthWrite={!ghost} clippingPlanes={planes}
+          onBeforeCompile={drum ? bend : undefined} />
       </mesh>
       {planes.length > 0 && !ghost && (           // the inside of a solid, painted flat, reads as a sawn face
         <mesh ref={inside} geometry={geometry}>
           <meshBasicMaterial side={THREE.BackSide} color={study ? byId[id]!.study_colour! : cutColour} clippingPlanes={planes}
-            onBeforeCompile={drawnForward} />
+            onBeforeCompile={drum ? bentForward : drawnForward} />
         </mesh>
       )}
       {selected && !ghost && !bone && (           // round every air cell of the bone a rim would only be noise
         <mesh ref={shell} geometry={geometry}>
-          <Outline planes={planes} />
+          <Outline planes={planes} drum={drum} />
         </mesh>
       )}
     </group>
@@ -126,19 +145,26 @@ function drawnForward(shader: THREE.WebGLProgramParametersWithUniforms) {
     gl_Position.z = nearer.z / nearer.w * gl_Position.w;`)
 }
 
+function bentForward(shader: THREE.WebGLProgramParametersWithUniforms) {
+  bend(shader)
+  drawnForward(shader)
+}
+
 /** A thin rim around the selected structure, about two pixels wide at any distance. */
-function Outline({ planes }: { planes: THREE.Plane[] }) {
+function Outline({ planes, drum }: { planes: THREE.Plane[]; drum: boolean }) {
   const theme = useEar(s => s.theme)
   const material = useMemo(() => {
     const m = new THREE.MeshBasicMaterial({ side: THREE.BackSide })
     m.onBeforeCompile = shader => {
+      if (drum) bend(shader)
       shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>', `
         vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0);
         mvPosition.xyz += normalize(normalMatrix * normal) * (-mvPosition.z) * 0.0013;
         gl_Position = projectionMatrix * mvPosition;`)
     }
+    m.customProgramCacheKey = () => `outline-${drum}`
     return m
-  }, [])
+  }, [drum])
   useEffect(() => () => material.dispose(), [material])
   return <primitive object={material} attach="material" clippingPlanes={planes} color={theme === 'dark' ? '#7FD6C3' : '#0F6B5E'} />
 }

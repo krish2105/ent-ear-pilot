@@ -45,7 +45,26 @@ Time needed: please review sections A to C first. Section D can follow.
 
 Which figures do you teach for the area ratio and the lever ratio, and from which reference?
 
-## D. Lesson text and questions
+## D. Disease lessons (please review these first)
+Open "Lessons" in the app, or read `data/lessons.draft.json`.
+
+| Lesson | Text correct | Photograph fits | Drawing acceptable | Management principles correct for your college | Comment |
+|---|---|---|---|---|---|
+| Otitis externa | | | | | |
+| Acute otitis media | | | | | |
+| Otitis media with effusion (glue ear) | | | | | |
+| Chronic suppurative otitis media, mucosal type | | | | | |
+| Cholesteatoma | | | | | |
+| Otosclerosis | | | | | |
+| Facial nerve palsy | | | | | |
+
+Questions we could not settle:
+1. The photographs of chronic otitis media carry only the words "chronic mesotympanic otitis media". Are they good examples of the mucosal type?
+2. The course of the chorda tympani and the nerve supply of the two muscles rest on one source (StatPearls). Do you agree?
+3. In the hearing animation the turning axis of the malleus and incus was chosen from the shapes, for illustration. Is it acceptable?
+4. Are these photographs of real patients acceptable for use in the college?
+
+## E. Other text and questions
 The short text shown for each structure is in `data/explanations.draft.json`. Please check these first: the app already shows them, marked as drafts.
 
 Attach a printout of `data/lessons.draft.json` and `data/questions.draft.json` from the app's review page.

@@ -1,14 +1,14 @@
 import { Link } from 'react-router'
-import { available, explanations, missing, sourceById, sources, whyMissing } from '../registry'
+import { available, explanations, lessons, missing, photos, sourceById, sources, whyMissing } from '../registry'
 
-const PLANNED = ['Hearing journey and guided tour', 'Spotter quiz', 'Outer ear, marked as a different person']
+const PLANNED = ['Spotter quiz', 'Outer ear, marked as a different person']
 
 export default function Sources() {
   return (
     <main className="sources">
       <p><Link to="/">Back to the ear</Link></p>
       <h1>Sources and limits</h1>
-      <p className="warn">Educational prototype awaiting faculty validation. No faculty member has reviewed it yet. It gives no diagnosis or treatment advice.</p>
+      <p className="warn">Educational prototype awaiting faculty validation. No faculty member has reviewed it yet. It gives no diagnosis and no treatment advice for a patient.</p>
 
       <h2>The specimen</h2>
       <p>All ear structures come from one specimen, OpenEar Delta. It was scanned with cone beam CT and then photographed slice by slice. Where the data has colour, it is that of a prepared specimen, not of living tissue.</p>
@@ -30,6 +30,21 @@ export default function Sources() {
             <td>{explanations[s.id]!.model_note ?? ''}</td><td>Waiting</td></tr>
         ))}</tbody>
       </table></div>
+
+      <h2>Lessons</h2>
+      <p>The disease lessons use a healthy ear to show the place. The disease itself is shown only in photographs of real patients and in our own drawings, which are not to scale. Management steps give general principles for students.</p>
+      <div className="wide"><table>
+        <thead><tr><th>Lesson</th><th>NMC codes</th><th>Text from</th><th>Further reading</th><th>Review</th></tr></thead>
+        <tbody>{lessons.map(l => (
+          <tr key={l.id}><th scope="row">{l.title}</th><td>{l.nmc_codes.join(', ')}</td>
+            <td>{[...new Set(l.steps.flatMap(s => s.source_ids))].map(id => sourceById[id]!.title).join('; ')}</td>
+            <td>{l.further_reading}</td><td>Waiting</td></tr>
+        ))}</tbody>
+      </table></div>
+
+      <h2>Photographs</h2>
+      <p>From Wikimedia Commons. We cropped and resized them and changed nothing else. The SA licences also apply to our cropped copies.</p>
+      <ul>{photos.map(p => <li key={p.id}>{p.title}: <a href={p.page}>{p.author}</a>, <a href={p.licence_url}>{p.licence}</a>.</li>)}</ul>
 
       <h2>No model of their own</h2>
       <dl>{missing.map(s => <div key={s.id}><dt>{s.label}</dt><dd>{whyMissing(s)}</dd></div>)}</dl>

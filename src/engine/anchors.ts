@@ -3,7 +3,7 @@
 // hidden picture, then picks the pixel deepest inside each colour.
 import * as THREE from 'three'
 import { useEar } from '../state/store'
-import { freeArea, meshes, planesFrom } from './scene'
+import { boxOf, freeArea, meshes, planesFrom } from './scene'
 
 const WIDTH = 320
 const target = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: true })
@@ -63,32 +63,35 @@ function paint(gl: THREE.WebGLRenderer, camera: THREE.Camera, shown: Shown, ghos
 }
 
 /**
- * The direction from which a structure is covered least. Stays near the present
+ * The direction from which the structures cover each other least. Stays near the present
  * direction unless another one shows clearly more.
  */
-export function clearestView(gl: THREE.WebGLRenderer, id: string, now: THREE.Vector3, up: THREE.Vector3): THREE.Vector3 {
-  const mesh = meshes.get(id), ball = mesh?.geometry.boundingSphere ?? (mesh?.geometry.computeBoundingSphere(), mesh?.geometry.boundingSphere)
-  if (!mesh || !ball) return now
-  const centre = ball.center.clone().add(mesh.position), size = 96
+export function clearestView(gl: THREE.WebGLRenderer, ids: string[], now: THREE.Vector3, up: THREE.Vector3): THREE.Vector3 {
+  const ball = boxOf(ids, true).getBoundingSphere(new THREE.Sphere()), size = 96
+  if (ball.isEmpty()) return now
   const camera = new THREE.OrthographicCamera(-ball.radius, ball.radius, ball.radius, -ball.radius, 0.1, 400)
   const { visible } = useEar.getState()
-  const shown = [...meshes].filter(([key]) => visible[key]), own = shown.findIndex(([key]) => key === id) + 1
+  const shown = [...meshes].filter(([key]) => visible[key])
+  const solid = ids.filter(id => !meshes.get(id)?.userData.ghost), wanted = solid.length ? solid : ids
+  const own = wanted.map(id => shown.findIndex(([key]) => key === id) + 1).filter(n => n > 0)
   const level = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up)
   const ways = [now.clone().normalize()]
   for (const phi of [60, 90, 120]) for (let theta = 0; theta < 360; theta += 45) {
     ways.push(new THREE.Vector3().setFromSphericalCoords(1, phi * Math.PI / 180, theta * Math.PI / 180).applyQuaternion(level))
   }
-  let best = ways[0]!, top = -1
-  for (const way of ways) {
+  const seen = ways.map(way => {
     camera.up.copy(up)
-    camera.position.copy(centre).addScaledVector(way, 200)
-    camera.lookAt(centre)
+    camera.position.copy(ball.center).addScaledVector(way, 200)
+    camera.lookAt(ball.center)
     camera.updateMatrixWorld()
-    const seen = paint(gl, camera, shown, !!mesh.userData.ghost, size, size).reduce((n, v) => n + (v === own ? 1 : 0), 0)
-    const score = seen * (1 + 0.35 * way.dot(ways[0]!))
-    if (score > top) { top = score; best = way }
-  }
-  return best
+    const count = new Uint32Array(256)
+    for (const v of paint(gl, camera, shown, !solid.length, size, size)) count[v]!++
+    return own.map(n => count[n]!)
+  })
+  // Each structure counts as the share of its best view, so a small one weighs as much as a large one.
+  const most = own.map((_, i) => Math.max(1, ...seen.map(s => s[i]!)))
+  const score = ways.map((way, w) => seen[w]!.reduce((sum, n, i) => sum + n / most[i]!, 0) * (1 + 0.35 * way.dot(ways[0]!)))
+  return ways[score.indexOf(Math.max(...score))]!
 }
 
 export function findAnchors(gl: THREE.WebGLRenderer, camera: THREE.Camera, width: number, height: number): Survey {

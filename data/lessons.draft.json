@@ -1,63 +1,895 @@
 {
-  "comment": "Original draft text. Every lesson needs faculty review. source_ids match data/sources.json. structures match data/structures.json.",
+  "comment": "Original draft text. Every lesson needs faculty review. source_ids match data/sources.json, structures match data/structures.json, photos match data/photos.json. The 3D model is a healthy ear: no step may say that the disease is visible on it. Management steps give principles only, never doses or advice for a person.",
   "lessons": [
     {
-      "id": "L1", "title": "Finding your way in the middle ear",
-      "objective": "Identify the tympanic membrane, the three ossicles and the chorda tympani, and state their order from lateral to medial.",
-      "nmc_codes": ["AN40.2", "EN1.1"], "further_reading": "Dhingra, 9th edition, Chapter 1",
+      "id": "D1",
+      "group": "disease",
+      "title": "Otitis externa",
+      "objective": "Locate otitis externa, recognise it, name its dangerous form, and outline the principles of management.",
+      "nmc_codes": [
+        "EN4.2",
+        "AN40.4"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 8",
       "review_status": "draft_needs_faculty_review",
       "steps": [
-        {"title": "The eardrum", "structures": ["tympanic_membrane"], "source_ids": ["S5"], "text": "Start here. The tympanic membrane is the thin wall between the outer and the middle ear. Everything you see behind it sits in the middle ear or deeper."},
-        {"title": "Three small bones", "structures": ["malleus", "incus", "stapes"], "source_ids": ["S5", "S6"], "text": "The malleus is attached to the eardrum. The incus is in the middle. The stapes fits against the oval window of the inner ear. Isolate them one at a time and see how each touches the next."},
-        {"title": "A nerve between the bones", "structures": ["chorda_tympani", "malleus", "incus"], "source_ids": ["S6"], "text": "The chorda tympani passes between the malleus and the incus. Turn the model until you can see it cross. This position is why it can be stretched or injured during ear surgery."}
+        {
+          "title": "Where it happens",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S24"
+          ],
+          "text": "Otitis externa is inflammation of the external ear canal. The canal is shown here as a see-through cast of its air space. It ends at the eardrum, so this disease lies outside the middle ear."
+        },
+        {
+          "title": "What you see",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S23",
+            "S25"
+          ],
+          "text": "Pain, redness and swelling of the canal, usually of rapid onset. Pain on moving the pinna or the tragus is the classic sign. The usual cause is bacterial, most often Pseudomonas aeruginosa or Staphylococcus aureus.",
+          "photos": [
+            "otitis_externa"
+          ]
+        },
+        {
+          "title": "What goes wrong",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S24",
+            "S23"
+          ],
+          "text": "Moisture and injury of the canal skin are the typical triggers. The skin swells, so there is less room for air. The drawing shows a healthy canal and a swollen one.",
+          "drawing": "externa"
+        },
+        {
+          "title": "The dangerous form",
+          "structures": [
+            "temporal_bone",
+            "external_auditory_canal"
+          ],
+          "source_ids": [
+            "S25",
+            "S24"
+          ],
+          "text": "In necrotising otitis externa the infection destroys the canal and enters the bone around it. It arises mainly in older people with diabetes and in people with weak immunity, and it can threaten life."
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S23",
+            "S25"
+          ],
+          "text": "Relieve pain, clean the canal, and treat the infection with drops placed in the ear. Whether the eardrum is intact affects the choice of drops. Oral antibiotics are for infection that has spread beyond the canal and for people at special risk. To prevent it, keep water out and do not injure the canal."
+        }
       ]
     },
     {
-      "id": "L2", "title": "The ossicles up close",
-      "objective": "Name the main parts of each ossicle and the two joints between them.",
-      "nmc_codes": ["AN40.2"], "further_reading": "Dhingra, 9th edition, Chapter 1",
+      "id": "D2",
+      "group": "disease",
+      "title": "Acute otitis media",
+      "objective": "Explain how infection reaches the middle ear, recognise a bulging eardrum, and outline the principles of management.",
+      "nmc_codes": [
+        "EN4.3",
+        "AN40.4",
+        "AN40.5"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 10",
       "review_status": "draft_needs_faculty_review",
       "steps": [
-        {"title": "Malleus", "structures": ["malleus"], "source_ids": ["S6"], "text": "Look for the head, neck, short process and handle. Faculty must confirm the marker positions on this specimen before they are shown."},
-        {"title": "Incus", "structures": ["incus"], "source_ids": ["S6"], "text": "The incus has a body with a short process and a long process. Its joint with the malleus is a saddle joint."},
-        {"title": "Stapes", "structures": ["stapes"], "source_ids": ["S6"], "text": "The stapes has a head, two legs and a footplate. The joint between incus and stapes is a synovial joint."},
-        {"title": "Two muscles you cannot see here", "structures": ["malleus", "stapes"], "source_ids": ["S6"], "text": "The tensor tympani attaches to the malleus and is supplied by the mandibular nerve. The stapedius attaches to the stapes and is supplied by the facial nerve. This dataset has no model of either muscle."}
+        {
+          "title": "Where it happens",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "Otitis media is inflammation of the middle ear, the air space behind the eardrum. The three ossicles hang in this space. The space itself has no model of its own here."
+        },
+        {
+          "title": "What you see first",
+          "structures": [
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "Compare the two photographs. Early in the disease the blood vessels are full and the eardrum is red. Ear pain and fever of rapid onset fit with it. Redness alone is not enough for the diagnosis.",
+          "photos": [
+            "normal",
+            "aom_early"
+          ]
+        },
+        {
+          "title": "Then the eardrum bulges",
+          "structures": [
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "Now pus fills the middle ear and pushes the eardrum outwards. This bulge is the key sign of acute otitis media.",
+          "photos": [
+            "aom"
+          ]
+        },
+        {
+          "title": "How infection gets in",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "Germs from the back of the nose reach the middle ear through the Eustachian tube. In infants this tube is shorter, wider and more horizontal, which makes infection easier. The tube has no scan in this data, so it is only in the drawing.",
+          "drawing": "aom"
+        },
+        {
+          "title": "When it spreads",
+          "structures": [
+            "dura",
+            "temporal_bone",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "The eardrum may perforate and discharge. Mastoiditis, meningitis and brain abscess are rare, but serious. The dura, the covering of the brain, lies close to the ear in this specimen.",
+          "see_through": [
+            "temporal_bone"
+          ]
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "Pain relief comes first. Children with mild, uncomplicated disease can be watched closely. Antibiotics are given at once for severe illness, in the youngest infants, and when immunity is weak. Decongestants, antihistamines and steroids are not recommended. Pneumococcal vaccination lowers the number of cases."
+        }
       ]
     },
     {
-      "id": "L3", "title": "Inside the cochlea",
-      "objective": "Tell the two scalae apart and state which window relates to each end of the pathway.",
-      "nmc_codes": ["AN40.3", "PY11.3"], "further_reading": "Dhingra, 9th edition, Chapters 1 and 2",
+      "id": "D3",
+      "group": "disease",
+      "title": "Otitis media with effusion (glue ear)",
+      "objective": "Tell otitis media with effusion from acute otitis media, explain the hearing loss, and outline the principles of management.",
+      "nmc_codes": [
+        "EN4.4",
+        "EN4.10",
+        "AN40.4"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 10",
       "review_status": "draft_needs_faculty_review",
       "steps": [
-        {"title": "Two fluid channels", "structures": ["scala_vestibuli", "scala_tympani"], "source_ids": ["S2", "S5"], "text": "These two meshes are the upper and lower fluid channels of the cochlea. A third channel lies between them. It holds the organ of Corti and is not in this dataset, so it is shown as a drawing."},
-        {"title": "Two windows", "structures": ["stapes", "scala_vestibuli", "scala_tympani"], "source_ids": ["S5"], "text": "Vibration enters at the oval window, where the stapes sits. Pressure is released at the round window. The round window membrane is not modelled here."}
+        {
+          "title": "Where it happens",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "Fluid collects in the middle ear behind an intact eardrum. Unlike acute otitis media, there are no signs of acute infection."
+        },
+        {
+          "title": "What you see",
+          "structures": [
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "Compare the two photographs. The golden colour comes from clear, straw-coloured fluid behind the eardrum. The eardrum is whole, and it moves less when air pressure is applied.",
+          "photos": [
+            "normal",
+            "ome"
+          ]
+        },
+        {
+          "title": "Why hearing falls",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "Fluid makes it harder for the middle ear to pass sound on, so the loss is conductive. A child may only seem inattentive, speak late, or do poorly at school.",
+          "drawing": "ome"
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "Many children recover within months, so guidelines advise three months of watchful waiting when the child is not at special risk. Ventilation tubes are an option if hearing difficulty is documented after that. Removing the adenoids helps most from four years of age. Decongestants, antihistamines and nasal steroids do not work or may cause harm."
+        }
       ]
     },
     {
-      "id": "L4", "title": "Important neighbours",
-      "objective": "Describe the relation of the facial nerve, the carotid artery and the dura to the ear.",
-      "nmc_codes": ["AN40.2"], "further_reading": "Dhingra, 9th edition, Chapter 1",
+      "id": "D4",
+      "group": "disease",
+      "title": "Chronic suppurative otitis media, mucosal type",
+      "objective": "Recognise a central perforation, explain its effect on hearing, and outline complications and principles of management.",
+      "nmc_codes": [
+        "EN4.5",
+        "EN4.6",
+        "EN4.8",
+        "EN4.10"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapters 11 and 12",
       "review_status": "draft_needs_faculty_review",
       "steps": [
-        {"title": "Facial nerve", "structures": ["facial_nerve", "stapes"], "source_ids": ["S6", "S2"], "text": "The facial nerve passes through the middle ear region. Follow it past the stapes. In this specimen the nerve may look thinner than in life, because the tissue was dried during preparation."},
-        {"title": "Carotid artery and dura", "structures": ["carotid_artery", "dura"], "source_ids": ["S2"], "text": "Show both, then hide everything except the ossicles and scalae. Notice how little space separates the ear from a major artery and the covering of the brain."}
+        {
+          "title": "Where it happens",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S22",
+            "S34"
+          ],
+          "text": "This is long-lasting inflammation of the middle ear and mastoid. Discharge comes through a hole in the eardrum. In the mucosal type the hole is central."
+        },
+        {
+          "title": "What you see",
+          "structures": [
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S26",
+            "S34"
+          ],
+          "text": "Two patients, one with a small hole and one with a large hole. Through the hole you look straight into the middle ear. Pseudomonas aeruginosa and Staphylococcus aureus were the germs found most often in a study from Kerala.",
+          "photos": [
+            "csom_small",
+            "csom_large"
+          ]
+        },
+        {
+          "title": "Why hearing falls",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S22",
+            "S14"
+          ],
+          "text": "A perforated eardrum passes sound on poorly, so the loss is conductive. Long disease can also damage the ossicles, and it raises the risk of lasting inner ear loss.",
+          "drawing": "csom"
+        },
+        {
+          "title": "Not every hole is this disease",
+          "structures": [
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S22"
+          ],
+          "text": "This hole was caused by a slap on the ear four days earlier. Chronic suppurative otitis media needs long-lasting inflammation and discharge as well as a hole.",
+          "photos": [
+            "trauma"
+          ]
+        },
+        {
+          "title": "Complications",
+          "structures": [
+            "facial_nerve",
+            "dura",
+            "scala_vestibuli",
+            "scala_tympani"
+          ],
+          "source_ids": [
+            "S26"
+          ],
+          "text": "These neighbours explain the complications. Facial nerve: paralysis. Inner ear: sensorineural loss. Bone behind the ear: mastoiditis and abscess. Dura and brain: meningitis and brain abscess."
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S22",
+            "S27",
+            "S36"
+          ],
+          "text": "The first aim is a dry ear: cleaning, and antibiotic drops in the ear. The evidence for drops is limited but favours them. Adding antibiotics by mouth seems to help little. The hole can then be closed by tympanoplasty with a graft of fascia or cartilage."
+        }
       ]
     },
     {
-      "id": "L5", "title": "The journey of sound",
+      "id": "D5",
+      "group": "disease",
+      "title": "Cholesteatoma",
+      "objective": "State what a cholesteatoma is, where it starts, why it destroys bone, and why its treatment is surgical.",
+      "nmc_codes": [
+        "EN4.7",
+        "EN4.8",
+        "EN4.11"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapters 11 and 12",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "Where it starts",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus"
+          ],
+          "source_ids": [
+            "S28"
+          ],
+          "text": "A cholesteatoma is skin, a keratinising squamous epithelium, growing in the middle ear where it does not belong. It often starts from a pocket in the upper part of the eardrum, the pars flaccida, or in the back part of the pars tensa. It is not a cancer."
+        },
+        {
+          "title": "An early warning",
+          "structures": [
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S28"
+          ],
+          "text": "The small red mass at the top is granulation tissue. In this patient it covered a hole leading to a cholesteatoma in the attic, the space above the eardrum.",
+          "photos": [
+            "normal",
+            "chole_attic"
+          ]
+        },
+        {
+          "title": "Advanced disease",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S28"
+          ],
+          "text": "The white mass is keratin, the dead skin made by the cholesteatoma. Most of this eardrum is gone. You can see into the middle ear.",
+          "photos": [
+            "chole_large"
+          ]
+        },
+        {
+          "title": "Why it destroys",
+          "structures": [
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S28"
+          ],
+          "text": "Lasting inflammation switches on cells that remove bone. The ossicles are eroded, and the conductive hearing loss gets worse.",
+          "drawing": "chole"
+        },
+        {
+          "title": "Complications",
+          "structures": [
+            "facial_nerve",
+            "scala_vestibuli",
+            "scala_tympani",
+            "dura"
+          ],
+          "source_ids": [
+            "S28"
+          ],
+          "text": "It can open the inner ear, which is called a labyrinthine fistula. It can paralyse the facial nerve and, rarely, spread inside the skull. Look how near these parts lie to each other."
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "tympanic_membrane",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S28"
+          ],
+          "text": "Surgery is the main treatment. The aim is to remove all of the disease. In tympanomastoidectomy the surgeon either keeps the canal wall (canal wall up) or takes it down (canal wall down). It often comes back, so long follow-up is needed."
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "group": "disease",
+      "title": "Otosclerosis",
+      "objective": "Explain how a fixed stapes causes conductive hearing loss behind a normal eardrum, and outline the principles of management.",
+      "nmc_codes": [
+        "EN4.13",
+        "EN4.14"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 13",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "Where it happens",
+          "structures": [
+            "stapes",
+            "scala_vestibuli"
+          ],
+          "source_ids": [
+            "S30",
+            "S29"
+          ],
+          "text": "Otosclerosis is a disorder of the bone around the inner ear. Bone is removed and laid down again in a disorderly way. The place most often affected is just in front of the oval window, where the footplate of the stapes sits."
+        },
+        {
+          "title": "What goes wrong",
+          "structures": [
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S29",
+            "S30",
+            "S35"
+          ],
+          "text": "The stapes becomes fixed and can no longer pass the movement on. The result is a slowly growing conductive hearing loss, often with tinnitus, behind an intact eardrum. Some patients also develop inner ear loss.",
+          "drawing": "oto"
+        },
+        {
+          "title": "Stapedotomy: the opening",
+          "structures": [
+            "stapes",
+            "incus"
+          ],
+          "source_ids": [
+            "S29"
+          ],
+          "text": "In stapedotomy the upper part of the stapes is removed and a small hole is made in the footplate. This photograph was taken through an endoscope during such an operation.",
+          "photos": [
+            "stapedotomy"
+          ]
+        },
+        {
+          "title": "Stapedotomy: the piston",
+          "structures": [
+            "stapes",
+            "incus"
+          ],
+          "source_ids": [
+            "S29"
+          ],
+          "text": "A piston is hung on the long process of the incus and reaches into the hole. The incus can again move the fluid of the inner ear.",
+          "photos": [
+            "piston"
+          ]
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "malleus",
+            "incus",
+            "stapes",
+            "chorda_tympani"
+          ],
+          "source_ids": [
+            "S29"
+          ],
+          "text": "A hearing aid is an alternative to surgery. Stapedotomy is preferred to removing the whole stapes, because it carries less risk to the inner ear. The chorda tympani crosses the field, so a change in taste is a known risk."
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "group": "disease",
+      "title": "Facial nerve palsy",
+      "objective": "Trace the facial nerve through the ear, link its branches to the signs of a palsy, and outline the principles of management.",
+      "nmc_codes": [
+        "EN4.16",
+        "AN40.2"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 14",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "The nerve inside the ear",
+          "structures": [
+            "facial_nerve",
+            "stapes"
+          ],
+          "source_ids": [
+            "S31"
+          ],
+          "text": "The facial nerve runs through a narrow bony canal in the ear. Its tympanic part crosses the middle ear, then it turns down through the mastoid. In some people this canal has gaps, and the nerve is easier to injure."
+        },
+        {
+          "title": "What the nerve does",
+          "structures": [
+            "facial_nerve",
+            "chorda_tympani",
+            "stapes"
+          ],
+          "source_ids": [
+            "S31"
+          ],
+          "text": "It moves the muscles of the face and the stapedius, and carries taste fibres in the chorda tympani. A palsy can therefore weaken one side of the face, stop the eye closing, change taste, and make sounds seem too loud."
+        },
+        {
+          "title": "Find the cause",
+          "structures": [
+            "facial_nerve",
+            "chorda_tympani",
+            "stapes"
+          ],
+          "source_ids": [
+            "S31"
+          ],
+          "text": "Look in the ear. Middle ear infection, cholesteatoma and injury can all cause a palsy. Bell's palsy is the name used only when no cause is found. A forehead that still moves points to a cause in the brain, such as a stroke."
+        },
+        {
+          "title": "Principles of management",
+          "structures": [
+            "facial_nerve"
+          ],
+          "source_ids": [
+            "S31"
+          ],
+          "text": "Treat the cause when there is one. In Bell's palsy, oral corticosteroids work best when started within 48 hours. Protect the eye that does not close with drops and a pad. Most patients recover completely."
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "group": "hearing",
+      "title": "The journey of sound",
       "objective": "Explain, in order, how sound in air becomes a signal in the cochlear nerve.",
-      "nmc_codes": ["PY11.3", "PY11.4", "EN1.1"], "further_reading": "Dhingra, 9th edition, Chapter 2",
+      "nmc_codes": [
+        "PY11.3",
+        "PY11.4",
+        "EN1.1"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 2",
       "review_status": "draft_needs_faculty_review",
       "label": "Schematic motion, greatly exaggerated",
       "steps": [
-        {"title": "Sound arrives", "structures": ["tympanic_membrane"], "source_ids": ["S5"], "text": "The outer ear guides sound down the canal to the eardrum."},
-        {"title": "The eardrum moves", "structures": ["tympanic_membrane", "malleus"], "source_ids": ["S5"], "text": "Pressure changes make the eardrum vibrate, and the malleus moves with it."},
-        {"title": "The chain carries the movement", "structures": ["malleus", "incus", "stapes"], "source_ids": ["S5", "S6"], "text": "The movement passes from malleus to incus to stapes."},
-        {"title": "From air to fluid", "structures": ["stapes", "scala_vestibuli"], "source_ids": ["S5", "S8"], "text": "The stapes pushes at the oval window and moves the fluid of the inner ear. Sound does not pass easily from air to fluid. The middle ear helps by matching the two. Textbooks give different figures for this effect, so your teacher will tell you which to learn."},
-        {"title": "A wave along the membrane", "structures": ["scala_vestibuli", "scala_tympani"], "source_ids": ["S5"], "text": "Fluid movement makes the basilar membrane flex like a wave. See the drawing beside the model."},
-        {"title": "Pitch has a place", "structures": ["scala_vestibuli", "scala_tympani"], "source_ids": ["S5"], "text": "High notes act most near the base, close to the oval window. Low notes travel further towards the apex. Move the slider and watch the drawing."},
-        {"title": "The nerve signal", "structures": ["cochlear_nerve"], "source_ids": ["S5"], "text": "Where the membrane moves, hair cells bend and signal. The cochlear nerve carries that signal towards the brain."}
+        {
+          "title": "Sound arrives",
+          "structures": [
+            "external_auditory_canal",
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S5",
+            "S33"
+          ],
+          "text": "The outer ear guides sound down the canal to the eardrum. The drawing shows sound as places where air is pressed together and places where it is thin.",
+          "drawing": "canal"
+        },
+        {
+          "title": "The eardrum moves",
+          "structures": [
+            "tympanic_membrane",
+            "malleus"
+          ],
+          "source_ids": [
+            "S5",
+            "S8"
+          ],
+          "text": "Pressure changes make the eardrum vibrate. The handle of the malleus is attached to it and moves with it.",
+          "motion": true
+        },
+        {
+          "title": "The chain carries the movement",
+          "structures": [
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S8"
+          ],
+          "text": "The malleus and the incus turn together, and the stapes moves in and out like a piston. This simple picture fits low notes. At high notes the movement is more complex.",
+          "motion": true
+        },
+        {
+          "title": "From air to fluid",
+          "structures": [
+            "stapes",
+            "scala_vestibuli"
+          ],
+          "source_ids": [
+            "S5",
+            "S8"
+          ],
+          "text": "The stapes pushes at the oval window and moves the fluid of the inner ear. Sound does not pass easily from air to fluid. The middle ear helps by matching the two.",
+          "motion": true
+        },
+        {
+          "title": "A wave along the membrane",
+          "structures": [
+            "scala_vestibuli",
+            "scala_tympani"
+          ],
+          "source_ids": [
+            "S32",
+            "S33"
+          ],
+          "text": "The moving fluid starts a wave on the basilar membrane. It travels from the base of the cochlea towards the apex. The drawing shows the cochlea unrolled.",
+          "drawing": "cochlea"
+        },
+        {
+          "title": "Pitch has a place",
+          "structures": [
+            "scala_vestibuli",
+            "scala_tympani"
+          ],
+          "source_ids": [
+            "S33",
+            "S32"
+          ],
+          "text": "High notes move the membrane most near the base, close to the oval window. Low notes move it most near the apex. Move the slider and watch the drawing.",
+          "drawing": "cochlea_pitch"
+        },
+        {
+          "title": "The nerve signal",
+          "structures": [
+            "cochlear_nerve",
+            "scala_vestibuli",
+            "scala_tympani"
+          ],
+          "source_ids": [
+            "S32"
+          ],
+          "text": "Where the membrane moves, the hair bundles on top of the hair cells are bent. Bending towards the tallest hairs opens channels, and the cell signals to the cochlear nerve.",
+          "drawing": "haircell",
+          "see_through": [
+            "scala_vestibuli",
+            "scala_tympani"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "group": "anatomy",
+      "title": "Finding your way in the middle ear",
+      "objective": "Identify the tympanic membrane, the three ossicles and the chorda tympani, and state their order from lateral to medial.",
+      "nmc_codes": [
+        "AN40.2",
+        "EN1.1"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 1",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "The eardrum",
+          "structures": [
+            "tympanic_membrane"
+          ],
+          "source_ids": [
+            "S5",
+            "S22"
+          ],
+          "text": "Start here. The tympanic membrane is the thin wall between the outer and the middle ear. Everything you see behind it sits in the middle ear or deeper.",
+          "photos": [
+            "normal"
+          ]
+        },
+        {
+          "title": "Three small bones",
+          "structures": [
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S8"
+          ],
+          "text": "The malleus is attached to the eardrum. The incus is in the middle. The stapes fits into the oval window of the inner ear. Turn the model and see how each touches the next."
+        },
+        {
+          "title": "A nerve between the bones",
+          "structures": [
+            "chorda_tympani",
+            "malleus",
+            "incus"
+          ],
+          "source_ids": [
+            "S6",
+            "S29"
+          ],
+          "text": "The chorda tympani passes between the malleus and the incus. Turn the model until you can see it cross. This position is why it can be stretched or injured during ear surgery."
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "group": "anatomy",
+      "title": "The ossicles up close",
+      "objective": "Name the main parts of each ossicle and the two joints between them.",
+      "nmc_codes": [
+        "AN40.2"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 1",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "Malleus",
+          "structures": [
+            "malleus"
+          ],
+          "source_ids": [
+            "S8"
+          ],
+          "text": "Look for the head, the neck, the short process and the handle. The handle is the part fixed to the eardrum. These parts are not marked on the model until faculty confirms their positions."
+        },
+        {
+          "title": "Incus",
+          "structures": [
+            "incus",
+            "malleus"
+          ],
+          "source_ids": [
+            "S8"
+          ],
+          "text": "The incus has a body with a short process and a long process. Its joint with the malleus is a synovial joint, shaped like a saddle.",
+          "see_through": [
+            "malleus"
+          ]
+        },
+        {
+          "title": "Stapes",
+          "structures": [
+            "stapes",
+            "incus"
+          ],
+          "source_ids": [
+            "S8"
+          ],
+          "text": "The stapes has a head, a neck, two legs called crura, and a footplate. The end of the long process of the incus meets the head of the stapes.",
+          "see_through": [
+            "incus"
+          ]
+        },
+        {
+          "title": "Two muscles you cannot see here",
+          "structures": [
+            "malleus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S8",
+            "S6"
+          ],
+          "text": "The tensor tympani attaches to the malleus and is supplied by the mandibular nerve. The stapedius attaches to the stapes and is supplied by the facial nerve. This dataset has no model of either muscle."
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "group": "anatomy",
+      "title": "Inside the cochlea",
+      "objective": "Tell the two scalae apart and state which window relates to each end of the pathway.",
+      "nmc_codes": [
+        "AN40.3",
+        "PY11.3"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapters 1 and 2",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "Two fluid channels",
+          "structures": [
+            "scala_vestibuli",
+            "scala_tympani"
+          ],
+          "source_ids": [
+            "S2",
+            "S32"
+          ],
+          "text": "The data names one of these models scala tympani and the other scala vestibuli. The second one may include more than its name says, so faculty must confirm it. The channel between them, the scala media, holds the organ of Corti. It is not in this data, so look for it in the drawing.",
+          "drawing": "cochlea"
+        },
+        {
+          "title": "Two windows",
+          "structures": [
+            "stapes",
+            "scala_vestibuli",
+            "scala_tympani"
+          ],
+          "source_ids": [
+            "S5",
+            "S33"
+          ],
+          "text": "Vibration enters at the oval window, where the stapes sits. Pressure is released at the round window. The round window membrane is not modelled here. It is marked in the drawing.",
+          "drawing": "cochlea"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "group": "anatomy",
+      "title": "Important neighbours",
+      "objective": "Describe the relation of the facial nerve, the carotid artery and the dura to the ear.",
+      "nmc_codes": [
+        "AN40.2"
+      ],
+      "further_reading": "Dhingra, 9th edition, Chapter 1",
+      "review_status": "draft_needs_faculty_review",
+      "steps": [
+        {
+          "title": "Facial nerve",
+          "structures": [
+            "facial_nerve",
+            "stapes"
+          ],
+          "source_ids": [
+            "S31",
+            "S2"
+          ],
+          "text": "The facial nerve passes through the middle ear. Follow it past the stapes. In this specimen the nerve may look thinner than in life, because the tissue was dried during preparation."
+        },
+        {
+          "title": "Carotid artery and dura",
+          "structures": [
+            "carotid_artery",
+            "dura",
+            "malleus",
+            "incus",
+            "stapes"
+          ],
+          "source_ids": [
+            "S2"
+          ],
+          "text": "A major artery and the covering of the brain lie beside the ear. Notice how little space separates them from the ossicles.",
+          "see_through": [
+            "dura"
+          ]
+        }
       ]
     }
   ]

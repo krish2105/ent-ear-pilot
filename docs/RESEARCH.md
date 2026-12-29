@@ -53,6 +53,28 @@ These are inspiration only. Do not copy interfaces, artwork, text or models.
 | S14 | [Dresden middle ear OCT set](https://www.nature.com/articles/s41597-024-03000-0) | Healthy and diseased ears, segmented, CC BY 4.0 |
 | S15 | [Otoscopy images on Figshare](https://doi.org/10.6084/m9.figshare.11886630) | Reported as CC BY 4.0. Confirm which images the licence covers before use |
 
+## Sources of the disease and hearing lessons
+Read on 29 December 2026. What was read of each (full text or abstract) is noted in `data/sources.json`. Texts were written in our own words.
+
+| ID | Source | Used in |
+|---|---|---|
+| S14 | [The Dresden in vivo OCT dataset for automatic middle ear segmentation, Scientific Data, 2024](https://doi.org/10.1038/s41597-024-03000-0) | D4 |
+| S22 | [Otitis media, Nature Reviews Disease Primers, 2016](https://doi.org/10.1038/nrdp.2016.63) | D2, D3, D4, L1 |
+| S23 | [Acute Otitis Externa: Rapid Evidence Review, American Family Physician, 2023](https://pubmed.ncbi.nlm.nih.gov/36791445/) | D1 |
+| S24 | [Approach to otitis externa, Canadian Family Physician, 2024](https://doi.org/10.46747/cfp.7010617) | D1 |
+| S25 | [Otitis Externa, Deutsches Ärzteblatt International, 2019](https://doi.org/10.3238/arztebl.2019.0224) | D1 |
+| S26 | [Chronic Suppurative Otitis Media: A Comprehensive Review, Cureus, 2023](https://doi.org/10.7759/cureus.43729) | D4 |
+| S27 | [Topical antibiotics for chronic suppurative otitis media, Cochrane review, 2025](https://doi.org/10.1002/14651858.CD013051.pub3) | D4 |
+| S28 | [Mechanistic and translational approaches to middle-ear cholesteatoma, Exploration of Targeted Anti-tumor Therapy, 2026](https://doi.org/10.37349/etat.2026.1002359) | D5 |
+| S29 | [Update on stapes surgery, Acta Otorhinolaryngologica Italica, 2025](https://doi.org/10.14639/0392-100X-suppl.1_3-45-2025-A1336) | D6, L1 |
+| S30 | [Degree of tinnitus improvement with stapes surgery, Brazilian Journal of Otorhinolaryngology, 2018](https://doi.org/10.1016/j.bjorl.2017.12.005) | D6 |
+| S31 | [Bell's Palsy: A Review, Cureus, 2022](https://doi.org/10.7759/cureus.30186) | D7, L4 |
+| S32 | [Hair Cell Transduction, Tuning, and Synaptic Transmission in the Mammalian Cochlea, Comprehensive Physiology, 2017](https://doi.org/10.1002/cphy.c160049) | L3, L5 |
+| S33 | [Mass and Stiffness Impact on the Middle Ear and the Cochlear Partition, Journal of Audiology and Otology, 2015](https://doi.org/10.7874/jao.2015.19.1.1) | L3, L5 |
+| S34 | [Microbiology of Active Mucosal Chronic Otitis Media, Idukki, Kerala, Indian Journal of Otolaryngology, 2023](https://doi.org/10.1007/s12070-023-03605-8) | D4 |
+| S35 | [Unexplained Conductive Hearing Loss With Intact Tympanic Membrane: A Systematic Review, Ear, Nose and Throat Journal, 2024](https://doi.org/10.1177/01455613241262129) | D6 |
+| S36 | [Systemic antibiotics for chronic suppurative otitis media, Cochrane review, 2021](https://doi.org/10.1002/14651858.CD013052.pub2) | D4 |
+
 ## Dark mode
 | ID | Source | Read | Finding |
 |---|---|---|---|

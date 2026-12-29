@@ -27,10 +27,10 @@ Checked on 29 December 2026 in installed Chrome on macOS: `npm run test:e2e`, 33
 - [x] One missing model file does not break the page. Also checked with all model files missing
 
 ## Phase 3: learning
-- [ ] Each lesson has an objective, NMC code, source and review status
-- [ ] "Schematic motion" label is visible throughout the animation
-- [ ] No number or claim without a source
-- [ ] Reduced-motion version works
+- [x] Each lesson has an objective, NMC code, source and review status. All 12 lessons and 54 steps checked, in the data (`lessons.test.ts`) and on the screen (`lessons.spec.ts`)
+- [x] "Schematic motion" label is visible throughout the animation. Sampled 12 times during play, over the three steps where the model moves
+- [x] No number or claim without a source. Every step names at least one source with a link, and the app refuses to start if one is missing. That the sources are read correctly still needs a faculty member
+- [x] Reduced-motion version works. A still moved position replaces the animation, and two pictures 0.4 s apart were identical
 
 ## Phase 4: assessment
 - [ ] Spotters never ask about an unavailable structure

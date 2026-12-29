@@ -1,10 +1,10 @@
-import { Canvas, useThree } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { EffectComposer, N8AO, ToneMapping } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import { useEffect } from 'react'
 import { LabelTracker } from '../explorer/Labels'
 import { available, type Manifest } from '../registry'
-import { useEar } from '../state/store'
+import { reducedMotion, stepOf, useEar } from '../state/store'
 import { CameraRig } from './CameraRig'
 import { Lights } from './Lights'
 import { UP } from './scene'
@@ -23,6 +23,15 @@ function Effects() {
   )
 }
 
+/** Asks for new pictures while the model moves, and for one more when it stops. */
+function Play() {
+  const { invalidate } = useThree()
+  const playing = useEar(s => s.moving && !!stepOf(s)?.motion), at = useEar(s => s.at), lesson = useEar(s => s.lesson)
+  useEffect(() => invalidate(), [playing, at, lesson, invalidate])
+  useFrame(() => { if (playing && !reducedMotion()) invalidate() })
+  return null
+}
+
 export default function Stage({ manifest }: { manifest: Manifest }) {
   return (
     <Canvas frameloop="demand" dpr={[1, 2]} shadows="percentage" flat
@@ -32,6 +41,7 @@ export default function Stage({ manifest }: { manifest: Manifest }) {
       onPointerMissed={() => { const s = useEar.getState(); if (!s.measuring) s.select(null) }}>
       <Lights />
       {available.map(s => <Structure key={s.id} id={s.id} manifest={manifest} />)}
+      <Play />
       <CameraRig />
       <LabelTracker />
       <Effects />

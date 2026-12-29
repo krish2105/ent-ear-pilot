@@ -1,6 +1,6 @@
 // One store. The model, the list, the search and the labels all call select().
 import { create } from 'zustand'
-import { available, byId, HIDDEN_AT_START } from '../registry'
+import { available, byId, HIDDEN_AT_START, lessonById, type Step } from '../registry'
 
 export type Axis = 'x' | 'y' | 'z'
 export type Look = 'specimen' | 'study'
@@ -9,7 +9,9 @@ export type Panel = 'cut' | 'views' | null
 export type Point = [number, number, number]
 export type Clip = { on: boolean; at: number; flip: boolean }
 export type Bounds = { min: Point; max: Point }
-export type CameraMove = { kind: 'view'; view: number } | { kind: 'focus'; id: string } | { kind: 'start' }
+export type CameraMove = { kind: 'view'; view: number } | { kind: 'focus'; id: string } | { kind: 'group'; ids: string[] } | { kind: 'start' }
+
+export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const startVisible = () => Object.fromEntries(available.map(s => [s.id, !HIDDEN_AT_START.includes(s.id)]))
 const noClip = (): Record<Axis, Clip> => ({
@@ -26,12 +28,18 @@ const start = () => ({
   points: [] as Point[],
   labels: true,
   panel: null as Panel,
+  context: [] as string[],          // in a lesson: drawn faintly, only to show where things lie
+  moving: false,
 })
 
 export type State = ReturnType<typeof start> & {
   theme: Theme
   look: Look
   classroom: boolean
+  learning: boolean                 // the lessons are open
+  lesson: string | null
+  at: number                        // step of the lesson, from 0
+  pitch: number                     // 0 low, 1 high. Drives the drawing only.
   loaded: Record<string, boolean>
   failed: Record<string, boolean>
   bounds: Bounds
@@ -47,16 +55,37 @@ export type State = ReturnType<typeof start> & {
   addPoint: (point: Point) => void
   setClassroom: (on: boolean) => void
   step: (by: 1 | -1) => void
+  setLearning: (on: boolean) => void
+  openLesson: (id: string | null) => void
+  toStep: (at: number) => void
+  setMoving: (on: boolean) => void
   reset: () => void
 }
 
 export const hasModel = (id: string | null): id is string => !!id && byId[id]?.status === 'available'
+
+export const stepOf = (s: Pick<State, 'lesson' | 'at'>): Step | null => (s.lesson && lessonById[s.lesson]?.steps[s.at]) || null
+
+/** What the model shows for a step: its own structures clearly, the usual ones faintly around them. */
+function sceneOf(step: Step) {
+  const usual = startVisible()
+  const context = available.map(a => a.id).filter(id => usual[id] && !step.structures.includes(id))
+  return {
+    context,
+    visible: Object.fromEntries(available.map(a => [a.id, step.structures.includes(a.id) || context.includes(a.id)])),
+    ghost: Object.fromEntries([...context, ...step.see_through ?? []].map(id => [id, true])),
+  }
+}
 
 export const useEar = create<State>()((set, get) => ({
   ...start(),
   theme: 'dark',
   look: 'specimen',
   classroom: false,
+  learning: false,
+  lesson: null,
+  at: 0,
+  pitch: 0.5,
   loaded: {},
   failed: {},
   bounds: { min: [-12, -12, -12], max: [12, 12, 12] },
@@ -92,10 +121,11 @@ export const useEar = create<State>()((set, get) => ({
   goTo: request => set(s => ({ move: { request, serial: s.move.serial + 1 } })),
   setClip: (axis, change) => set(s => ({ clip: { ...s.clip, [axis]: { ...s.clip[axis], ...change } } })),
   // Distances mean nothing once parts are moved, so the two never run together.
-  setExploded: on => set(on ? { exploded: true, measuring: false, points: [] } : { exploded: false }),
-  setMeasuring: on => set(on ? { measuring: true, points: [], exploded: false } : { measuring: false, points: [] }),
+  setExploded: on => set(on ? { exploded: true, measuring: false, points: [], moving: false } : { exploded: false }),
+  setMeasuring: on => set(on ? { measuring: true, points: [], exploded: false, moving: false } : { measuring: false, points: [] }),
   addPoint: point => set(s => ({ points: s.points.length >= 2 ? [point] : [...s.points, point] })),
   setClassroom: on => {
+    if (get().learning) get().setLearning(false)
     set({ classroom: on, panel: null, measuring: false, points: [] })
     if (on && !hasModel(get().selected)) get().step(1)
   },
@@ -105,7 +135,31 @@ export const useEar = create<State>()((set, get) => ({
     get().select(next.id)
     get().goTo({ kind: 'focus', id: next.id })
   },
+  setLearning: on => {
+    set({ ...start(), learning: on, lesson: null, at: 0, classroom: false })
+    get().goTo({ kind: 'start' })
+  },
+  openLesson: id => {
+    if (id && lessonById[id]) {
+      set({ lesson: id, learning: true, classroom: false, moving: false })
+      return get().toStep(0)
+    }
+    set({ ...start(), lesson: null, at: 0 })
+    get().goTo({ kind: 'start' })
+  },
+  // The page asks the camera to move once the panels of the new step are in place.
+  toStep: at => {
+    const step = stepOf({ lesson: get().lesson, at })
+    if (step) set({ ...start(), ...sceneOf(step), labels: get().labels, moving: get().moving, at })
+  },
+  setMoving: on => set(on ? { moving: true, exploded: false, measuring: false, points: [] } : { moving: false }),
   reset: () => {
+    const { lesson, at } = get(), step = stepOf({ lesson, at })
+    if (step) {
+      set({ moving: false })
+      get().toStep(at)
+      return get().goTo({ kind: 'group', ids: step.structures })
+    }
     set(start())
     get().goTo({ kind: 'start' })
   },
