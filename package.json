@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "assets:inspect": "python pipeline/inspect_meshes.py",
     "assets:build": "python pipeline/build_assets.py",
+    "assets:review": "node pipeline/review/render.mjs",
     "assets:test": "python -m pytest pipeline -q"
   },
   "dependencies": {

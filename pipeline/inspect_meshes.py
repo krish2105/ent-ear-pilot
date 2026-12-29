@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import trimesh
 from scipy.spatial import cKDTree
 
 from common import ROOT, load_mesh, load_structures, sha256, visual_kind
@@ -24,11 +25,16 @@ from common import ROOT, load_mesh, load_structures, sha256, visual_kind
 # Structures that touch or nearly touch in a real ear. A large gap here means
 # the files do not share a frame, or a file is mislabelled.
 NEIGHBOURS = [
+    ("facial_nerve", "chorda_tympani"),
+    ("chorda_tympani", "tympanic_membrane"),
     ("tympanic_membrane", "malleus"),
     ("malleus", "incus"),
     ("incus", "stapes"),
     ("stapes", "scala_vestibuli"),
     ("scala_vestibuli", "scala_tympani"),
+    ("scala_tympani", "cochlear_nerve"),
+    ("cochlear_nerve", "dura"),
+    ("dura", "carotid_artery"),
 ]
 GAP_WARNING_MM = 1.5   # screening value chosen for this project, not a clinical figure
 
@@ -36,6 +42,11 @@ GAP_WARNING_MM = 1.5   # screening value chosen for this project, not a clinical
 def describe(path: Path) -> tuple[dict, np.ndarray]:
     mesh = load_mesh(path)
     low, high = mesh.bounds
+    # UV seams split vertices, which looks like holes and loose parts. Judge the
+    # shape on a copy joined by position only.
+    joined = trimesh.Trimesh(mesh.vertices, mesh.faces, process=False)
+    joined.merge_vertices(merge_tex=True, merge_norm=True)
+    watertight, parts = bool(joined.is_watertight), int(joined.body_count)
     return {
         "file": path.name,
         "sha256": sha256(path),
@@ -45,8 +56,10 @@ def describe(path: Path) -> tuple[dict, np.ndarray]:
         "min_mm": [round(float(v), 3) for v in low],
         "max_mm": [round(float(v), 3) for v in high],
         "surface_colour": visual_kind(mesh),
-        "watertight": bool(mesh.is_watertight),
-        "loose_parts": int(mesh.body_count),
+        "watertight": watertight,
+        "loose_parts": parts,
+        # Holes that go right through, like the arch of the stapes (genus).
+        "through_holes": (2 * parts - int(joined.euler_number)) // 2 if watertight else None,
     }, np.asarray(mesh.vertices)
 
 
@@ -79,12 +92,13 @@ def main() -> int:
                     "missing_files": missing}, indent=2), encoding="utf-8")
 
     lines = ["# Mesh inspection", "",
-             "| Structure | File | Triangles | Size (mm) | Colour | Watertight | Loose parts |",
-             "|---|---|---|---|---|---|---|"]
+             "| Structure | File | Triangles | Size (mm) | Colour | Watertight | Loose parts | Through holes |",
+             "|---|---|---|---|---|---|---|---|"]
     for key, r in results.items():
         size = " x ".join(f"{v:.1f}" for v in r["size_mm"])
         lines.append(f"| {key} | {r['file']} | {r['triangles']} | {size} | "
-                     f"{r['surface_colour']} | {r['watertight']} | {r['loose_parts']} |")
+                     f"{r['surface_colour']} | {r['watertight']} | {r['loose_parts']} | "
+                     f"{r['through_holes']} |")
     lines += ["", "## Neighbour gaps", "", "| Pair | Gap (mm) | OK |", "|---|---|---|"]
     lines += [f"| {g['pair'][0]} / {g['pair'][1]} | {g['nearest_vertex_gap_mm']} | {g['ok']} |"
               for g in gaps]

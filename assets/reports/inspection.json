@@ -1,0 +1,362 @@
+{
+  "meshes": {
+    "tympanic_membrane": {
+      "file": "TympanicMembrane.ply",
+      "sha256": "8630b7745cd259462668b6c524be1a7ae9e197d67edebbbaf059c4e7ae767775",
+      "vertices": 3982,
+      "triangles": 7960,
+      "size_mm": [
+        9.535,
+        5.932,
+        8.713
+      ],
+      "min_mm": [
+        17.9,
+        21.275,
+        29.212
+      ],
+      "max_mm": [
+        27.435,
+        27.207,
+        37.926
+      ],
+      "surface_colour": "vertex_colour",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 0
+    },
+    "malleus": {
+      "file": "Malleus.ply",
+      "sha256": "3342f8436333da6a94089ff243d997d9dd6c83900513ffe12f154a5255a6601d",
+      "vertices": 2000,
+      "triangles": 3996,
+      "size_mm": [
+        7.315,
+        3.232,
+        3.751
+      ],
+      "min_mm": [
+        22.741,
+        22.651,
+        32.224
+      ],
+      "max_mm": [
+        30.056,
+        25.883,
+        35.975
+      ],
+      "surface_colour": "vertex_colour",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 0
+    },
+    "incus": {
+      "file": "Incus.ply",
+      "sha256": "899e454d194870fd9c8b441766cc63d6573229b3cdf0c74f524b01f632886269",
+      "vertices": 2000,
+      "triangles": 3996,
+      "size_mm": [
+        6.279,
+        3.698,
+        4.998
+      ],
+      "min_mm": [
+        23.527,
+        20.983,
+        28.918
+      ],
+      "max_mm": [
+        29.805,
+        24.681,
+        33.916
+      ],
+      "surface_colour": "vertex_colour",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 0
+    },
+    "stapes": {
+      "file": "Stapes.ply",
+      "sha256": "b3dce1b78ab5d4e8f66526acb1ed504623275bd9f0a31c072621419ea2e7036e",
+      "vertices": 1000,
+      "triangles": 2000,
+      "size_mm": [
+        2.373,
+        3.953,
+        3.494
+      ],
+      "min_mm": [
+        23.699,
+        18.369,
+        33.725
+      ],
+      "max_mm": [
+        26.072,
+        22.322,
+        37.218
+      ],
+      "surface_colour": "vertex_colour",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 1
+    },
+    "chorda_tympani": {
+      "file": "ChordaTympani.ply",
+      "sha256": "49b1c526a8ef9e1552ad8f25ebed1b6ff9705077f8f75d60f8b9748d4985fe28",
+      "vertices": 3000,
+      "triangles": 5996,
+      "size_mm": [
+        9.993,
+        5.327,
+        5.159
+      ],
+      "min_mm": [
+        16.111,
+        18.618,
+        28.46
+      ],
+      "max_mm": [
+        26.104,
+        23.946,
+        33.618
+      ],
+      "surface_colour": "vertex_colour",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 0
+    },
+    "facial_nerve": {
+      "file": "FacialisT.obj",
+      "sha256": "6e5d53a084b3f6554d13ca9f1e237567d4e6a56736203a86c63d3cec58d2fe39",
+      "vertices": 10454,
+      "triangles": 19996,
+      "size_mm": [
+        20.465,
+        6.892,
+        13.046
+      ],
+      "min_mm": [
+        9.365,
+        16.765,
+        28.523
+      ],
+      "max_mm": [
+        29.83,
+        23.657,
+        41.569
+      ],
+      "surface_colour": "uv",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 0
+    },
+    "scala_vestibuli": {
+      "file": "ScalaVestibuli.ply",
+      "sha256": "1b11eaef984b0ed1502bb2e012a449ae5d4f05364d71b532b2f5cbb6275d8479",
+      "vertices": 10000,
+      "triangles": 20008,
+      "size_mm": [
+        13.037,
+        12.596,
+        15.632
+      ],
+      "min_mm": [
+        20.477,
+        10.624,
+        29.384
+      ],
+      "max_mm": [
+        33.514,
+        23.22,
+        45.016
+      ],
+      "surface_colour": "vertex_colour",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 3
+    },
+    "scala_tympani": {
+      "file": "ScalaTympani.ply",
+      "sha256": "1c89139de3a139c5e10c4b8c4ab9722d5a6f50b5f0e441e37de986c6951a038c",
+      "vertices": 7988,
+      "triangles": 15972,
+      "size_mm": [
+        7.526,
+        4.886,
+        9.215
+      ],
+      "min_mm": [
+        20.434,
+        17.92,
+        35.98
+      ],
+      "max_mm": [
+        27.96,
+        22.806,
+        45.195
+      ],
+      "surface_colour": "vertex_colour",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 0
+    },
+    "cochlear_nerve": {
+      "file": "CochlearNerve.ply",
+      "sha256": "3c97a401f9d1afbd2585cdab2e016525d92366c08c7c39bcd941acfe51e26446",
+      "vertices": 7998,
+      "triangles": 15992,
+      "size_mm": [
+        12.705,
+        15.839,
+        18.273
+      ],
+      "min_mm": [
+        19.687,
+        6.238,
+        36.912
+      ],
+      "max_mm": [
+        32.392,
+        22.078,
+        55.185
+      ],
+      "surface_colour": "vertex_colour",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 0
+    },
+    "carotid_artery": {
+      "file": "Carotis.ply",
+      "sha256": "9f955e39662253449dcf1fa8b4554e61ac7dfc3f024b3c8532a972c37b7c039d",
+      "vertices": 10000,
+      "triangles": 19996,
+      "size_mm": [
+        15.154,
+        9.626,
+        12.755
+      ],
+      "min_mm": [
+        13.685,
+        18.511,
+        40.123
+      ],
+      "max_mm": [
+        28.839,
+        28.137,
+        52.878
+      ],
+      "surface_colour": "vertex_colour",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 0
+    },
+    "dura": {
+      "file": "Dura.obj",
+      "sha256": "a3bd78c48b07c716ae3a03efcdc376332d3a4a90a21aec4cad17a275854b2a5a",
+      "vertices": 26277,
+      "triangles": 49948,
+      "size_mm": [
+        65.88,
+        72.007,
+        49.173
+      ],
+      "min_mm": [
+        -3.333,
+        -12.078,
+        5.069
+      ],
+      "max_mm": [
+        62.547,
+        59.93,
+        54.242
+      ],
+      "surface_colour": "uv",
+      "watertight": true,
+      "loose_parts": 1,
+      "through_holes": 0
+    }
+  },
+  "neighbour_gaps": [
+    {
+      "pair": [
+        "facial_nerve",
+        "chorda_tympani"
+      ],
+      "nearest_vertex_gap_mm": 0.011,
+      "ok": true
+    },
+    {
+      "pair": [
+        "chorda_tympani",
+        "tympanic_membrane"
+      ],
+      "nearest_vertex_gap_mm": 0.418,
+      "ok": true
+    },
+    {
+      "pair": [
+        "tympanic_membrane",
+        "malleus"
+      ],
+      "nearest_vertex_gap_mm": 0.025,
+      "ok": true
+    },
+    {
+      "pair": [
+        "malleus",
+        "incus"
+      ],
+      "nearest_vertex_gap_mm": 0.007,
+      "ok": true
+    },
+    {
+      "pair": [
+        "incus",
+        "stapes"
+      ],
+      "nearest_vertex_gap_mm": 0.094,
+      "ok": true
+    },
+    {
+      "pair": [
+        "stapes",
+        "scala_vestibuli"
+      ],
+      "nearest_vertex_gap_mm": 0.031,
+      "ok": true
+    },
+    {
+      "pair": [
+        "scala_vestibuli",
+        "scala_tympani"
+      ],
+      "nearest_vertex_gap_mm": 0.006,
+      "ok": true
+    },
+    {
+      "pair": [
+        "scala_tympani",
+        "cochlear_nerve"
+      ],
+      "nearest_vertex_gap_mm": 0.011,
+      "ok": true
+    },
+    {
+      "pair": [
+        "cochlear_nerve",
+        "dura"
+      ],
+      "nearest_vertex_gap_mm": 0.023,
+      "ok": true
+    },
+    {
+      "pair": [
+        "dura",
+        "carotid_artery"
+      ],
+      "nearest_vertex_gap_mm": 0.037,
+      "ok": true
+    }
+  ],
+  "missing_files": []
+}

@@ -14,12 +14,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 import trimesh
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from common import load_structures, surface_deviation  # noqa: E402
 
-CHAIN = ["tympanic_membrane", "malleus", "incus", "stapes", "scala_vestibuli", "scala_tympani"]
+CHAIN = ["facial_nerve", "chorda_tympani", "tympanic_membrane", "malleus", "incus", "stapes",
+         "scala_vestibuli", "scala_tympani", "cochlear_nerve", "dura", "carotid_artery"]
 
 
 def run(script, *args, env=None):
@@ -49,6 +51,8 @@ def test_registry_is_consistent():
     assert len(ids) == len(set(ids))
     for item in items:
         assert (item["status"] == "available") == bool(item.get("source_file"))
+        if item["status"] == "inside_other_mesh":
+            assert next(i for i in items if i["id"] == item["inside"])["status"] == "available"
 
 
 def test_inspection_passes_on_shared_frame(source, tmp_path):
@@ -81,10 +85,44 @@ def test_build_keeps_relative_positions_and_limits(source, tmp_path):
             assert info["triangles"] < manifest["structures"][key]["source_triangles"]
             small = trimesh.load(out / info["file"], process=False, force="mesh")
             assert small.visual.kind == "vertex"      # colour survived
+            small.merge_vertices(merge_tex=True, merge_norm=True)
+            assert small.is_watertight                # a closed surface stays closed
     # sRGB 200,180,150 must arrive as linear light, about 147,116,78.
     high = trimesh.load(out / "malleus.high.glb", process=False, force="mesh")
     assert np.allclose(high.visual.vertex_colors[0][:3], [147, 116, 78], atol=2)
     assert np.allclose(centres["incus"] - centres["malleus"], [1, 0, 0], atol=1e-4)
+
+
+def textured_ball(folder):
+    """Overwrite the facial nerve stand-in with a closed UV-mapped test sphere."""
+    item = next(s for s in load_structures() if s["id"] == "facial_nerve")
+    ball = trimesh.creation.uv_sphere(radius=0.5, count=[16, 16])
+    ball.apply_translation([40, 5, -7])
+    # Give every triangle its own vertices, as UV seams do in the real OBJ files.
+    points, faces = ball.triangles.reshape(-1, 3), np.arange(len(ball.faces) * 3).reshape(-1, 3)
+    split = trimesh.Trimesh(points, faces, process=False)
+    split.visual = trimesh.visual.TextureVisuals(uv=np.random.default_rng(1).random((len(points), 2)))
+    split.export(folder / item["source_file"])
+    Image.new("RGB", (2048, 2048), (200, 180, 90)).save(folder / item["texture_file"])
+
+
+def test_inspection_sees_through_uv_seams(source, tmp_path):
+    textured_ball(source)
+    run("inspect_meshes.py", "--source", source, "--reports", tmp_path / "r")
+    found = json.loads((tmp_path / "r" / "inspection.json").read_text())["meshes"]["facial_nerve"]
+    assert (found["watertight"], found["loose_parts"], found["through_holes"]) == (True, 1, 0)
+
+
+def test_build_embeds_the_texture(source, tmp_path):
+    textured_ball(source)
+    result = run("build_assets.py", "--source", source, "--out", tmp_path / "m")
+    assert result.returncode == 0, result.stdout + result.stderr
+    for lod, side in (("high", 2048), ("medium", 1024), ("low", 512)):
+        mesh = trimesh.load(tmp_path / "m" / f"facial_nerve.{lod}.glb", process=False, force="mesh")
+        image = mesh.visual.material.baseColorTexture
+        assert image.size == (side, side)
+        assert np.allclose(image.getpixel((9, 9)), (200, 180, 90), atol=3)
+        assert mesh.visual.material.metallicFactor == 0
 
 
 def test_mirror_transform_is_refused(source, tmp_path):

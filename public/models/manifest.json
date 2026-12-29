@@ -1,0 +1,445 @@
+{
+  "scene_unit": "millimetre",
+  "vertex_colour_encoding": "linear (converted from assumed sRGB source)",
+  "unit_status": "assumed until checked against the source documentation",
+  "shared_transform_row_major": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -29.60666
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      -23.926
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -30.126950687
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "orientation_verified": false,
+  "laterality": "unknown",
+  "structures": {
+    "tympanic_membrane": {
+      "label": "Tympanic membrane",
+      "source_file": "TympanicMembrane.ply",
+      "source_sha256": "8630b7745cd259462668b6c524be1a7ae9e197d67edebbbaf059c4e7ae767775",
+      "source_triangles": 7960,
+      "lods": {
+        "high": {
+          "file": "tympanic_membrane.high.glb",
+          "triangles": 7960,
+          "bytes": 208328,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "tympanic_membrane.medium.glb",
+          "triangles": 3980,
+          "bytes": 104784,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00114,
+            "p95_mm": 0.0032,
+            "max_mm": 0.00849
+          }
+        },
+        "low": {
+          "file": "tympanic_membrane.low.glb",
+          "triangles": 1590,
+          "bytes": 42636,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00363,
+            "p95_mm": 0.00924,
+            "max_mm": 0.0258
+          }
+        }
+      }
+    },
+    "malleus": {
+      "label": "Malleus",
+      "source_file": "Malleus.ply",
+      "source_sha256": "3342f8436333da6a94089ff243d997d9dd6c83900513ffe12f154a5255a6601d",
+      "source_triangles": 3996,
+      "lods": {
+        "high": {
+          "file": "malleus.high.glb",
+          "triangles": 3996,
+          "bytes": 105220,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "malleus.medium.glb",
+          "triangles": 1998,
+          "bytes": 53228,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00183,
+            "p95_mm": 0.00512,
+            "max_mm": 0.01283
+          }
+        },
+        "low": {
+          "file": "malleus.low.glb",
+          "triangles": 798,
+          "bytes": 22024,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00511,
+            "p95_mm": 0.01266,
+            "max_mm": 0.02664
+          }
+        }
+      }
+    },
+    "incus": {
+      "label": "Incus",
+      "source_file": "Incus.ply",
+      "source_sha256": "899e454d194870fd9c8b441766cc63d6573229b3cdf0c74f524b01f632886269",
+      "source_triangles": 3996,
+      "lods": {
+        "high": {
+          "file": "incus.high.glb",
+          "triangles": 3996,
+          "bytes": 105216,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "incus.medium.glb",
+          "triangles": 1998,
+          "bytes": 53228,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00167,
+            "p95_mm": 0.0048,
+            "max_mm": 0.01192
+          }
+        },
+        "low": {
+          "file": "incus.low.glb",
+          "triangles": 798,
+          "bytes": 22020,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00465,
+            "p95_mm": 0.01212,
+            "max_mm": 0.03737
+          }
+        }
+      }
+    },
+    "stapes": {
+      "label": "Stapes",
+      "source_file": "Stapes.ply",
+      "source_sha256": "b3dce1b78ab5d4e8f66526acb1ed504623275bd9f0a31c072621419ea2e7036e",
+      "source_triangles": 2000,
+      "lods": {
+        "high": {
+          "file": "stapes.high.glb",
+          "triangles": 2000,
+          "bytes": 53260,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "stapes.medium.glb",
+          "triangles": 1000,
+          "bytes": 27220,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00288,
+            "p95_mm": 0.00798,
+            "max_mm": 0.01735
+          }
+        },
+        "low": {
+          "file": "stapes.low.glb",
+          "triangles": 398,
+          "bytes": 11560,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00877,
+            "p95_mm": 0.0226,
+            "max_mm": 0.04374
+          }
+        }
+      }
+    },
+    "chorda_tympani": {
+      "label": "Chorda tympani",
+      "source_file": "ChordaTympani.ply",
+      "source_sha256": "49b1c526a8ef9e1552ad8f25ebed1b6ff9705077f8f75d60f8b9748d4985fe28",
+      "source_triangles": 5996,
+      "lods": {
+        "high": {
+          "file": "chorda_tympani.high.glb",
+          "triangles": 5996,
+          "bytes": 157252,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "chorda_tympani.medium.glb",
+          "triangles": 2998,
+          "bytes": 79248,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00133,
+            "p95_mm": 0.00359,
+            "max_mm": 0.00894
+          }
+        },
+        "low": {
+          "file": "chorda_tympani.low.glb",
+          "triangles": 1198,
+          "bytes": 32444,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00331,
+            "p95_mm": 0.00847,
+            "max_mm": 0.03096
+          }
+        }
+      }
+    },
+    "facial_nerve": {
+      "label": "Facial nerve (CN VII)",
+      "source_file": "FacialisT.obj",
+      "source_sha256": "6e5d53a084b3f6554d13ca9f1e237567d4e6a56736203a86c63d3cec58d2fe39",
+      "source_triangles": 19996,
+      "lods": {
+        "high": {
+          "file": "facial_nerve.high.glb",
+          "triangles": 19996,
+          "bytes": 778760,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "facial_nerve.medium.glb",
+          "triangles": 19996,
+          "bytes": 650560,
+          "sampled_deviation": {
+            "max_mm": 0.0,
+            "note": "UV mesh kept at full resolution"
+          }
+        },
+        "low": {
+          "file": "facial_nerve.low.glb",
+          "triangles": 19996,
+          "bytes": 605064,
+          "sampled_deviation": {
+            "max_mm": 0.0,
+            "note": "UV mesh kept at full resolution"
+          }
+        }
+      }
+    },
+    "scala_vestibuli": {
+      "label": "Scala vestibuli (name under review)",
+      "source_file": "ScalaVestibuli.ply",
+      "source_sha256": "1b11eaef984b0ed1502bb2e012a449ae5d4f05364d71b532b2f5cbb6275d8479",
+      "source_triangles": 20008,
+      "lods": {
+        "high": {
+          "file": "scala_vestibuli.high.glb",
+          "triangles": 20008,
+          "bytes": 521408,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "scala_vestibuli.medium.glb",
+          "triangles": 10004,
+          "bytes": 261240,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.0025,
+            "p95_mm": 0.00672,
+            "max_mm": 0.02044
+          }
+        },
+        "low": {
+          "file": "scala_vestibuli.low.glb",
+          "triangles": 4000,
+          "bytes": 105136,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00677,
+            "p95_mm": 0.01687,
+            "max_mm": 0.04896
+          }
+        }
+      }
+    },
+    "scala_tympani": {
+      "label": "Scala tympani",
+      "source_file": "ScalaTympani.ply",
+      "source_sha256": "1c89139de3a139c5e10c4b8c4ab9722d5a6f50b5f0e441e37de986c6951a038c",
+      "source_triangles": 15972,
+      "lods": {
+        "high": {
+          "file": "scala_tympani.high.glb",
+          "triangles": 15972,
+          "bytes": 416624,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "scala_tympani.medium.glb",
+          "triangles": 7986,
+          "bytes": 208936,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00113,
+            "p95_mm": 0.00314,
+            "max_mm": 0.00904
+          }
+        },
+        "low": {
+          "file": "scala_tympani.low.glb",
+          "triangles": 3194,
+          "bytes": 84336,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00333,
+            "p95_mm": 0.00867,
+            "max_mm": 0.02612
+          }
+        }
+      }
+    },
+    "cochlear_nerve": {
+      "label": "Cochlear nerve",
+      "source_file": "CochlearNerve.ply",
+      "source_sha256": "3c97a401f9d1afbd2585cdab2e016525d92366c08c7c39bcd941acfe51e26446",
+      "source_triangles": 15992,
+      "lods": {
+        "high": {
+          "file": "cochlear_nerve.high.glb",
+          "triangles": 15992,
+          "bytes": 417148,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "cochlear_nerve.medium.glb",
+          "triangles": 7996,
+          "bytes": 209196,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00156,
+            "p95_mm": 0.00468,
+            "max_mm": 0.01281
+          }
+        },
+        "low": {
+          "file": "cochlear_nerve.low.glb",
+          "triangles": 7996,
+          "bytes": 209196,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00156,
+            "p95_mm": 0.00468,
+            "max_mm": 0.01281
+          }
+        }
+      }
+    },
+    "carotid_artery": {
+      "label": "Internal carotid artery",
+      "source_file": "Carotis.ply",
+      "source_sha256": "9f955e39662253449dcf1fa8b4554e61ac7dfc3f024b3c8532a972c37b7c039d",
+      "source_triangles": 19996,
+      "lods": {
+        "high": {
+          "file": "carotid_artery.high.glb",
+          "triangles": 19996,
+          "bytes": 521244,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "carotid_artery.medium.glb",
+          "triangles": 9998,
+          "bytes": 261252,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00098,
+            "p95_mm": 0.00292,
+            "max_mm": 0.00842
+          }
+        },
+        "low": {
+          "file": "carotid_artery.low.glb",
+          "triangles": 3998,
+          "bytes": 105248,
+          "sampled_deviation": {
+            "samples_each_way": 20000,
+            "mean_mm": 0.00277,
+            "p95_mm": 0.00743,
+            "max_mm": 0.02028
+          }
+        }
+      }
+    },
+    "dura": {
+      "label": "Dura",
+      "source_file": "Dura.obj",
+      "source_sha256": "a3bd78c48b07c716ae3a03efcdc376332d3a4a90a21aec4cad17a275854b2a5a",
+      "source_triangles": 49948,
+      "lods": {
+        "high": {
+          "file": "dura.high.glb",
+          "triangles": 49948,
+          "bytes": 1911536,
+          "sampled_deviation": {
+            "max_mm": 0.0
+          }
+        },
+        "medium": {
+          "file": "dura.medium.glb",
+          "triangles": 49948,
+          "bytes": 1605060,
+          "sampled_deviation": {
+            "max_mm": 0.0,
+            "note": "UV mesh kept at full resolution"
+          }
+        },
+        "low": {
+          "file": "dura.low.glb",
+          "triangles": 49948,
+          "bytes": 1497152,
+          "sampled_deviation": {
+            "max_mm": 0.0,
+            "note": "UV mesh kept at full resolution"
+          }
+        }
+      }
+    }
+  }
+}

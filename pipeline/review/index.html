@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Asset review sheets</title>
+<style>
+  body { margin: 0; font: 15px/1.4 "Archivo Variable", system-ui, sans-serif; background: #888 }
+  #sheet { display: inline-block; padding: 16px; background: #F4F6F5; color: #16211F }
+  #sheet h1 { font-size: 20px; margin: 0 0 10px; font-weight: 600 }
+  #grid { display: grid; gap: 8px }
+  figure { margin: 0; position: relative }
+  figure img { display: block }
+  figcaption { position: absolute; left: 10px; top: 8px; font-size: 14px }
+  ul { position: absolute; left: 10px; top: 34px; margin: 0; padding: 0; list-style: none; font-size: 13px }
+  li i { display: inline-block; width: 11px; height: 11px; margin-right: 6px }
+  #credit { margin: 10px 0 0; font-size: 13px; color: #4C5B57 }
+</style>
+<div id="sheet"><h1></h1><div id="grid"></div><p id="credit"></p></div>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js",
+               "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module" src="./review.js"></script>
